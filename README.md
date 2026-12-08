@@ -1,8 +1,8 @@
-# Liv Laga Fotball Akademi
+# Liv Laga Fotball
 
 **Vi ser hele spilleren.** Karakter bygger lag. Mer enn fotball. Det er mennesker.
 
-Nettsiden til Liv Laga Fotball Akademi – verdibasert spillerutvikling for breddefotballen.
+Nettsiden til Liv Laga Fotball – verdibasert spillerutvikling for breddefotballen.
 
 ## Sider
 
@@ -11,7 +11,7 @@ Nettsiden til Liv Laga Fotball Akademi – verdibasert spillerutvikling for bred
 | `index.html` | Forside – hva, for hvem, hvorfor (kort) |
 | `om-oss.html` | Om oss – bakgrunn som spiller og trener, hvorfor breddefotballen |
 | `hva-ser-vi-etter.html` | Hva ser vi etter? – lagspilleren, x-faktor i karakter |
-| `akademi.html` | Liv Laga Fotball Akademi (under utvikling) |
+| `akademi.html` | Akademiet (under utvikling) |
 | `spillerprofiler.html` | Eksempler på spillerkort og mobilprofil |
 | `kontakt.html` | E-post, skjema, registrer interesse |
 
