@@ -43,7 +43,7 @@ var LIV_LAGA_EPOST = "";
       new FormData(skjema).forEach(function (verdi, navn) {
         if (String(verdi).trim()) linjer.push(navn + ": " + verdi);
       });
-      var emne = skjema.getAttribute("data-skjema") + " – Liv Laga Fotball Akademi";
+      var emne = skjema.getAttribute("data-skjema") + " – Liv Laga Fotball";
       window.location.href = "mailto:" + LIV_LAGA_EPOST +
         "?subject=" + encodeURIComponent(emne) +
         "&body=" + encodeURIComponent(linjer.join("\n"));
