@@ -542,3 +542,11 @@ p { margin: 0 0 1em; }
 .stiftelse-punkter span { color: rgba(255,255,255,.85); font-size: .95rem; }
 .seksjon-mork .tekst p { color: rgba(255,255,255,.88); }
 .seksjon-mork .tekst strong { color: var(--hvit); }
+/* Faddere og rådgivere */
+.sporsmal-liste { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .5rem; }
+.sporsmal-liste li { padding: .7rem 1rem; border-left: 4px solid var(--gronn-lys); background: var(--hvit); border-radius: 0 10px 10px 0; font-weight: 600; color: var(--gronn-mork); }
+.fadder-boks { padding: 1.3rem 1.4rem; border-radius: 14px; background: var(--gronn-mork); color: #e8efe9; margin-bottom: 1.4rem; }
+.fadder-boks p { margin: 0 0 .6rem; }
+.fadder-boks p:last-child { margin: 0; }
+.fadder-boks strong { color: var(--gronn-lys); }
+.fadder-ikke { font-size: 1.25rem; font-weight: 800; color: var(--hvit); }
