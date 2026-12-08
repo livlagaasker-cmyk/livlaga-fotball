@@ -23,7 +23,7 @@
 
 // Kontaktskjema: lager en ferdig utfylt e-post til Liv Laga Fotball.
 // Skriv inn e-postadressen her når den er klar:
-var LIV_LAGA_EPOST = "";
+var LIV_LAGA_EPOST = "livlagaasker@gmail.com";
 
 (function () {
   document.querySelectorAll("[data-epost-vis]").forEach(function (el) {
