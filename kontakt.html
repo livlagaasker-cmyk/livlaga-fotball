@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Liv Laga Fotball Akademi</title>
+  <meta name="description" content="Ta kontakt med Liv Laga Fotball Akademi, eller registrer interesse som spiller, trener, klubb eller observatør.">
+  <meta property="og:title" content="Kontakt – Liv Laga Fotball Akademi">
+  <meta property="og:description" content="Ta kontakt med Liv Laga Fotball Akademi, eller registrer interesse som spiller, trener, klubb eller observatør.">
+  <meta name="theme-color" content="#0b2e23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+  <header class="topp">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Liv Laga Fotball Akademi – til forsiden">
+        <svg viewBox="0 0 60 50" aria-hidden="true" fill="currentColor">
+  <circle cx="14" cy="10" r="5.2" fill="#1d5a43"/><circle cx="46" cy="10" r="5.2" fill="#1d5a43"/>
+  <circle cx="30" cy="7" r="6" fill="#7fb874"/>
+  <path d="M30 15c-6 0-9 5-9 11v6h4l2 16h6l2-16h4v-6c0-6-3-11-9-11z" fill="#7fb874"/>
+  <path d="M14 18c-5 0-8 4-8 9l-4 9 4 2 4-7 1 17h5l2-12M46 18c5 0 8 4 8 9l4 9-4 2-4-7-1 17h-5l-2-12" fill="none" stroke="#1d5a43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 24l-6-4M39 24l6-4" stroke="#7fb874" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
+        <span class="logo-navn"><strong>LIV LAGA</strong><span>Fotball Akademi</span></span>
+      </a>
+      <button class="meny-knapp" type="button" aria-expanded="false" aria-controls="meny">
+        <span class="strek" aria-hidden="true"></span><span class="tekst">Meny</span>
+      </button>
+      <nav class="meny" id="meny" aria-label="Hovedmeny">
+        <ul>
+        <li><a href="index.html">Hjem</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="hva-ser-vi-etter.html">Hva ser vi etter?</a></li>
+        <li><a href="akademi.html">Akademi</a></li>
+        <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="innhold">
+    <section class="sidetopp">
+      <div class="wrap">
+        <p class="stikkord">Kontakt</p>
+        <h1>Ta kontakt</h1>
+        <p>Spiller, trener, klubb eller observatør? Vi vil gjerne høre fra deg.</p>
+      </div>
+    </section>
+
+    <section class="seksjon">
+      <div class="wrap to-kol topp-justert">
+        <div class="kontakt-boks">
+          <h2>E-post</h2>
+          <p>Skriv til oss direkte:</p>
+          <p class="kontakt-epost" data-epost-vis>E-postadressen kommer snart</p>
+          <h2 style="margin-top:2rem">Send en melding</h2>
+          <form class="skjema" data-skjema="Melding fra nettsiden">
+            <label>Navn<input name="Navn" autocomplete="name" required></label>
+            <label>E-post<input name="E-post" type="email" autocomplete="email" required></label>
+            <label>Melding<textarea name="Melding" rows="5" required></textarea></label>
+            <button class="knapp knapp-mork" type="submit">Send melding <span class="pil" aria-hidden="true">→</span></button>
+            <p class="skjema-svar" role="status"></p>
+          </form>
+        </div>
+
+        <div class="kontakt-boks" id="interesse">
+          <h2>Registrer interesse</h2>
+          <p>Vil du bli en del av Liv Laga Fotball Akademi? Fortell oss litt om deg.</p>
+          <form class="skjema" data-skjema="Registrer interesse">
+            <fieldset>
+              <legend>Jeg er</legend>
+              <div class="valg">
+                <label><input type="radio" name="Rolle" value="Spiller" required> Spiller</label>
+                <label><input type="radio" name="Rolle" value="Trener"> Trener</label>
+                <label><input type="radio" name="Rolle" value="Klubb"> Klubb</label>
+                <label><input type="radio" name="Rolle" value="Observatør"> Observatør</label>
+              </div>
+            </fieldset>
+            <label>Navn<input name="Navn" autocomplete="name" required></label>
+            <label>E-post<input name="E-post" type="email" autocomplete="email" required></label>
+            <div class="to-felt">
+              <label>Klubb<input name="Klubb"></label>
+              <label>Divisjon<select name="Divisjon">
+                <option value="">Velg</option>
+                <option>2. divisjon</option><option>3. divisjon</option><option>4. divisjon</option><option>5. divisjon eller lavere</option><option>Annet</option>
+              </select></label>
+            </div>
+            <label>Posisjon (for spillere)<input name="Posisjon"></label>
+            <label>Fortell litt om deg<textarea name="Om meg" rows="4"></textarea></label>
+            <button class="knapp knapp-mork" type="submit">Registrer interesse <span class="pil" aria-hidden="true">→</span></button>
+            <p class="skjema-svar" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <div class="wrap">
+      <p class="bunn-hand">Mer enn fotball. Det er mennesker.</p>
+      <div class="bunn-rad">
+        <div>
+          <strong style="color:#fff">Liv Laga Fotball Akademi</strong><br>
+          <small>Vi ser hele spilleren. Karakter bygger lag.</small>
+        </div>
+        <nav aria-label="Bunnmeny">
+          <ul>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="hva-ser-vi-etter.html">Hva ser vi etter?</a></li>
+          <li><a href="akademi.html">Akademi</a></li>
+          <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/meny.js"></script>
+</body>
+</html>
