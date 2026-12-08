@@ -561,3 +561,16 @@ p { margin: 0 0 1em; }
 @media (max-width: 1100px) { .medlem-rad { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 860px) { .medlem-rad { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .medlem-rad { grid-template-columns: 1fr; } }
+/* Utdanning og karriere */
+.fag-liste { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.fag-liste li { padding: .45rem .9rem; border-radius: 999px; background: var(--gronn-lysere); color: var(--gronn-mork); font-weight: 600; font-size: .95rem; }
+.bro-tittel { margin: 2.4rem 0 .8rem; text-align: center; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gronn-midt); }
+.bro { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.bro li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1.2rem .8rem; border-radius: 14px; background: var(--gronn-mork); color: var(--hvit); font-weight: 700; font-size: 1.05rem; text-align: center; }
+.bro li span { font-size: 2rem; }
+.bro li + li::before { content: ""; position: absolute; left: -1rem; top: 50%; width: 1rem; height: 3px; background: var(--gronn-lys); }
+.bro-slutt { text-align: center; margin-top: 1.6rem; }
+@media (max-width: 860px) {
+  .bro { grid-template-columns: repeat(2, 1fr); }
+  .bro li:nth-child(3)::before { display: none; }
+}
