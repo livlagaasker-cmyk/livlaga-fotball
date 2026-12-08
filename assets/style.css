@@ -577,3 +577,24 @@ p { margin: 0 0 1em; }
 /* Nytt merke (forslag C) */
 .logo .logo-merke { width: 48px; height: 48px; flex: none; }
 @media (max-width: 860px) { .logo .logo-merke { width: 40px; height: 40px; } }
+/* Om oss: hvem vi er */
+.vei-boks { background: var(--hvit); border-radius: 16px; padding: 1.4rem 1.5rem; box-shadow: 0 8px 24px rgba(11,46,35,.07); margin-bottom: 1.4rem; }
+.vei-boks h3 { margin: 0 0 .4rem; font-size: 1.25rem; color: var(--gronn-mork); }
+.vei-boks p { margin: 0 0 .8rem; }
+.vei-boks p:last-child { margin: 0; }
+.vei-liste { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .6rem; }
+.vei-liste li { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.vei-liste span { padding: .6rem .8rem; border-radius: 10px; background: var(--gronn-lysere); color: var(--gronn-mork); font-size: .95rem; }
+.vei-liste span + span { background: var(--gronn-mork); color: var(--hvit); }
+.ikke-som { margin: 1.4rem 0; padding-left: 1.2rem; border-left: 4px solid var(--gronn-lys); }
+.ikke-som p { margin: .2rem 0; font-size: 1.25rem; }
+.ikke-som strong { color: var(--gronn-lys); }
+.derfor { text-align: center; }
+.derfor .rekke { justify-items: center; }
+.derfor-intro { margin: 2rem 0 .3rem; color: var(--tekst-svak); }
+.derfor-slagord { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.15; color: var(--gronn-mork); }
+.derfor-slagord span { color: var(--gronn-midt); }
+.derfor-stikkord { margin: 1rem 0 0; font-size: .85rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--gronn-midt); }
+@media (max-width: 520px) { .vei-liste li { grid-template-columns: 1fr; } }
+.seksjon-mork .tekst a:not(.knapp) { color: var(--gronn-lys); }
+.tekst.derfor p.derfor-slagord { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
