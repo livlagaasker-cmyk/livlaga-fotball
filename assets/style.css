@@ -425,3 +425,5 @@ p { margin: 0 0 1em; }
 @media (max-width: 560px) {
   .verdier.fire, .veikart.fem { grid-template-columns: 1fr; }
 }
+.seksjon-mork .lagspiller li { color: var(--tekst); }
+.tekst .merke + h2 { margin-top: 0; }
