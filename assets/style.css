@@ -598,3 +598,11 @@ p { margin: 0 0 1em; }
 @media (max-width: 520px) { .vei-liste li { grid-template-columns: 1fr; } }
 .seksjon-mork .tekst a:not(.knapp) { color: var(--gronn-lys); }
 .tekst.derfor p.derfor-slagord { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+/* Filmen på forsiden */
+.film-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.4rem; align-items: center; }
+.film { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--gronn-mork); box-shadow: 0 20px 50px rgba(11,46,35,.18); aspect-ratio: 16 / 9; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-merke { position: absolute; left: .8rem; bottom: .8rem; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; }
+.film-tekst h2 { margin-top: .2rem; }
+.tekst p.film-slagord { margin-top: 1rem; font-size: 1.6rem; font-weight: 800; color: var(--gronn-mork); }
+@media (max-width: 860px) { .film-wrap { grid-template-columns: 1fr; gap: 1.2rem; } }
