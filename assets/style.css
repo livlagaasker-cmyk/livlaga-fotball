@@ -574,3 +574,6 @@ p { margin: 0 0 1em; }
   .bro { grid-template-columns: repeat(2, 1fr); }
   .bro li:nth-child(3)::before { display: none; }
 }
+/* Nytt merke (forslag C) */
+.logo .logo-merke { width: 48px; height: 48px; flex: none; }
+@media (max-width: 860px) { .logo .logo-merke { width: 40px; height: 40px; } }
