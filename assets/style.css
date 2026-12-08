@@ -500,3 +500,36 @@ p { margin: 0 0 1em; }
   .km-topp .nummer { display: none; }
   .km-merke { letter-spacing: .1em; font-size: .66rem; }
 }
+/* Personvern på spillerkortet */
+.km-status { margin: .8rem 0 0; display: inline-block; font-size: .8rem; font-weight: 700; padding: .25rem .7rem; border-radius: 8px; background: rgba(0,0,0,.25); color: var(--hvit); }
+.synlig { margin-top: 2rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start; }
+.synlig-tekst h3 { font-size: 1.6rem; margin: 0 0 .5rem; }
+.synlig-tekst p { color: var(--tekst-svak); }
+.synlig-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.synlig-kort { position: relative; background: var(--hvit); border: 2px solid #e3e0d7; border-radius: 14px; padding: 1.2rem; }
+.synlig-kort.valgt { border-color: var(--gronn-midt); box-shadow: 0 10px 30px rgba(29,90,67,.12); }
+.synlig-standard { position: absolute; top: .8rem; right: .8rem; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gronn-midt); color: var(--hvit); padding: .15rem .5rem; border-radius: 999px; }
+.mini-kort { width: 110px; height: 140px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; margin-bottom: 1rem; font-size: .72rem; font-weight: 700; text-align: center; padding: .5rem; }
+.mini-kort svg { width: 46px; }
+.mini-skjult { background: repeating-linear-gradient(135deg, #e9ece9 0 8px, #f3f5f3 8px 16px); color: var(--tekst-svak); border: 1.5px dashed #b9c5be; }
+.mini-skjult svg { fill: #93a39b; stroke: #93a39b; }
+.mini-apen { background: radial-gradient(ellipse at 50% 30%, #2c6b52, var(--gronn-mork) 80%); color: var(--gronn-lys); }
+.mini-apen svg { fill: rgba(255,255,255,.85); }
+.synlig-kort h4 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--gronn-mork); }
+.synlig-kort p { margin: 0 0 .6rem; font-size: .95rem; }
+.synlig-liten { font-size: .85rem !important; color: var(--tekst-svak); margin: 0 !important; }
+@media (max-width: 860px) {
+  .synlig { grid-template-columns: 1fr; gap: 1rem; }
+  .synlig-valg { grid-template-columns: 1fr; }
+  .mini-kort { float: left; width: 84px; height: 108px; margin: 0 1rem .4rem 0; }
+  .mini-kort svg { width: 34px; }
+  .synlig-kort::after { content: ""; display: block; clear: both; }
+}
+.km-foto { position: relative; flex: none; align-self: center; width: 190px; aspect-ratio: 4 / 5; margin-bottom: 1.6rem; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #3a7d61, #143f30 80%); border: 2px solid rgba(169,212,158,.35); }
+.km-foto .siluett { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 78%; fill: rgba(255,255,255,.22); }
+.km-foto span { position: absolute; top: .6rem; left: .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gronn-lys); }
+.km-foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) {
+  .km-foto { width: 110px; margin-bottom: 1.2rem; align-self: flex-start; }
+  .synlig-kort.valgt h4 { padding-right: 5.5rem; }
+}
