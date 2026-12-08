@@ -427,3 +427,76 @@ p { margin: 0 0 1em; }
 }
 .seksjon-mork .lagspiller li { color: var(--tekst); }
 .tekst .merke + h2 { margin-top: 0; }
+
+/* Fotballkortmal */
+.kortmal { background: var(--papir); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(11,46,35,.14); border: 1px solid #e3e0d7; }
+.km-topp { position: relative; display: flex; align-items: flex-end; gap: 1.5rem; padding: 1.6rem 2rem 0; background: radial-gradient(ellipse at 25% 30%, #2c6b52, var(--gronn-mork) 75%); color: var(--hvit); min-height: 230px; }
+.km-rygg { width: 190px; flex: none; align-self: flex-end; }
+.km-topp-tekst { padding-bottom: 1.6rem; }
+.km-topp .nummer { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,.88); color: var(--gronn-mork); font-weight: 800; font-size: .9rem; padding: .15rem .5rem; border-radius: 6px; }
+.km-merke { margin: 0 0 .3rem; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gronn-lys); font-weight: 700; }
+.km-navn { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.05; }
+.km-linjetekst { margin: .3rem 0 .8rem; opacity: .8; }
+.km-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.km-chips span { font-size: .78rem; font-weight: 700; padding: .2rem .65rem; border-radius: 999px; background: rgba(169,212,158,.2); color: var(--gronn-lys); }
+.km-rutenett { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1.4rem; }
+.km-blokk { background: var(--hvit); border-radius: 12px; padding: 1.2rem 1.3rem; border: 1px solid #ebe8e0; }
+.km-blokk h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.km-under { margin: .15rem 0 .9rem; font-size: .9rem; color: var(--tekst-svak); }
+.km-senere { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; background: var(--gronn-lysere); color: var(--gronn-midt); padding: .15rem .5rem; border-radius: 999px; }
+.km-dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; }
+.km-felt dt { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gronn-midt); }
+.km-felt dd { margin: .25rem 0 0; }
+.km-valgfritt { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--tekst-svak); }
+.km-linje { display: block; height: 1.3rem; border-bottom: 2px dashed #cfd8d2; }
+.km-hint { display: block; font-size: .88rem; color: var(--tekst-svak); border-bottom: 2px dashed #cfd8d2; padding-bottom: .2rem; }
+.km-reise { list-style: none; margin: 0 0 .9rem; padding: 0 0 0 1rem; border-left: 3px solid var(--gronn-lys); display: grid; gap: .6rem; }
+.km-reise li { position: relative; }
+.km-reise li::before { content: ""; position: absolute; left: -1.43rem; top: .35rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--gronn-midt); border: 2px solid var(--hvit); }
+.km-reise b { font-size: .9rem; }
+.km-tall { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.km-tall div { background: var(--papir); border-radius: 8px; padding: .5rem; text-align: center; font-size: .8rem; color: var(--tekst-svak); }
+.km-tall-verdi { display: block; font-size: 1.4rem; font-weight: 800; color: var(--gronn-mork); }
+.km-kilde { margin: .8rem 0 0; font-size: .82rem; color: var(--tekst-svak); }
+.km-verdier { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.km-verdier li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 .8rem; align-items: baseline; padding-bottom: .5rem; border-bottom: 1px solid #eeebe4; }
+.km-verdier b { color: var(--gronn-mork); }
+.km-verdier span { font-size: .88rem; color: var(--tekst-svak); }
+.km-verdier .km-sitat { grid-column: 2; font-family: var(--hand); font-size: 1.25rem; color: #b8c3bd; }
+.km-sporsmal { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.km-hand { margin: 1rem 0 0; font-family: var(--hand); font-size: 1.6rem; line-height: 1.1; color: var(--gronn-mork); }
+.km-valg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.km-valg li { font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; border: 1.5px solid var(--gronn-lys); color: var(--gronn-midt); font-weight: 600; }
+.km-valg li::before { content: "☐ "; }
+.km-valg-svak li { border-style: dashed; color: var(--tekst-svak); }
+.km-valg-svak li::before { content: ""; }
+.km-bunn { padding: 0 1.4rem 1.4rem; }
+.km-bunn p { margin: 0; padding: 1rem 1.2rem; border-radius: 12px; background: var(--gronn-lysere); font-size: .95rem; }
+@media (max-width: 860px) {
+  .km-rutenett { grid-template-columns: 1fr; padding: 1rem; gap: .8rem; }
+  .km-topp { padding: 1.2rem 1.2rem 0; gap: .8rem; min-height: 0; }
+  .km-rygg { width: 120px; }
+  .km-topp-tekst { padding-bottom: 1.2rem; }
+  .km-chips span { font-size: .72rem; }
+  .km-verdier li { grid-template-columns: 1fr; }
+  .km-verdier .km-sitat { grid-column: 1; }
+  .km-bunn { padding: 0 1rem 1rem; }
+}
+@media (max-width: 420px) {
+  .km-dl { grid-template-columns: 1fr; }
+  .km-rygg { width: 96px; }
+}
+.km-bred { grid-column: 1 / -1; }
+.km-bred .km-verdier { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+.km-rygg { width: 230px; }
+.km-topp { min-height: 270px; }
+@media (max-width: 860px) {
+  .km-bred .km-verdier { grid-template-columns: 1fr; }
+  .km-rygg { width: 130px; }
+  .km-topp { min-height: 0; }
+}
+@media (max-width: 420px) { .km-rygg { width: 110px; } }
+@media (max-width: 860px) {
+  .km-topp .nummer { display: none; }
+  .km-merke { letter-spacing: .1em; font-size: .66rem; }
+}
