@@ -677,3 +677,8 @@ p { margin: 0 0 1em; }
 .avis-innhold:has(a:nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1000px) { .avis-innhold:has(a:nth-child(4)) { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .avis-innhold:has(a:nth-child(4)) { grid-template-columns: 1fr; } }
+.avis-hovedbilde { margin: 0 0 2rem; }
+.avis-hovedbilde img { display: block; width: 100%; height: auto; border: 1px solid #d9d3c4; }
+.avis-hovedbilde figcaption, .avis-bilde figcaption { font-family: var(--font); font-size: .84rem; line-height: 1.45; color: var(--tekst-svak); padding: .55rem 0 0; border-bottom: 1px solid #d9d3c4; padding-bottom: .6rem; }
+.avis-bilde { break-inside: avoid; margin: 1.2rem 0 1.3rem; }
+.avis-bilde img { display: block; width: 100%; height: auto; border: 1px solid #d9d3c4; }
