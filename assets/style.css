@@ -610,3 +610,9 @@ p { margin: 0 0 1em; }
 .film-musikk { margin-top: 1.4rem; }
 .tekst p.film-musikk-tittel { margin: 0 0 .5rem; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gronn-midt); }
 .film-musikk iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; }
+/* Forsiden: møteplass og stiftelse */
+.stiftelse-boks { padding: 1.4rem 1.5rem; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(169,212,158,.3); }
+.seksjon-mork .stiftelse-boks p { margin: 0 0 .7rem; }
+.seksjon-mork .stiftelse-boks p:last-child { margin: 0; }
+.seksjon-mork .tekst p.stiftelse-uthevet { font-size: 1.3rem; font-weight: 800; color: var(--gronn-lys); }
+.hvem-rekke { margin-top: 1.6rem; }
