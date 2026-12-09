@@ -682,3 +682,90 @@ p { margin: 0 0 1em; }
 .avis-hovedbilde figcaption, .avis-bilde figcaption { font-family: var(--font); font-size: .84rem; line-height: 1.45; color: var(--tekst-svak); padding: .55rem 0 0; border-bottom: 1px solid #d9d3c4; padding-bottom: .6rem; }
 .avis-bilde { break-inside: avoid; margin: 1.2rem 0 1.3rem; }
 .avis-bilde img { display: block; width: 100%; height: auto; border: 1px solid #d9d3c4; }
+
+/* ===== Spillerkortet (samlekort på skrå) ===== */
+.lk-seksjon { background: radial-gradient(120% 90% at 15% 30%, #1d5a43 0%, #0b2e23 60%); color: #fff; overflow: hidden; }
+.lk-wrap { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: 3.5rem; align-items: start; }
+.lk-venstre { position: sticky; top: 100px; }
+.lk-scene { perspective: 1400px; padding: 1.5rem 0 .5rem; }
+.lk-kort { position: relative; width: 100%; max-width: 360px; aspect-ratio: 5 / 7; margin: 0 auto; transform: rotate(-6deg); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); cursor: pointer; outline: none; }
+.lk-kort:hover, .lk-kort:focus-visible { transform: rotate(-3deg) translateY(-6px) scale(1.02); }
+.lk-kort.snudd { transform: rotate(4deg) rotateY(180deg); }
+.lk-kort:focus-visible .lk-side { box-shadow: 0 0 0 4px #f3c96b, 0 30px 60px rgba(0,0,0,.5); }
+.lk-side { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
+.lk-front { background: linear-gradient(160deg, #d8b55a 0%, #8a6a1f 45%, #2a4a33 100%); padding: 9px; }
+.lk-front::before { content: ""; position: absolute; inset: 9px; border-radius: 12px; background: #0b2e23; }
+.lk-monster { position: absolute; inset: 9px; border-radius: 12px; opacity: .55;
+  background: repeating-linear-gradient(55deg, rgba(243,201,107,.0) 0 14px, rgba(243,201,107,.35) 14px 16px), repeating-linear-gradient(-55deg, rgba(169,212,158,0) 0 22px, rgba(169,212,158,.25) 22px 24px), linear-gradient(180deg, #2f6b4c, #0b2e23 70%); }
+.lk-foto { position: absolute; left: 9px; right: 9px; top: 9px; width: calc(100% - 18px); height: 70%; object-fit: cover; object-position: 45% 30%; border-radius: 12px 12px 0 0; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.lk-logo { position: absolute; top: 18px; left: 18px; width: 54px; height: 54px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.lk-eksempel { position: absolute; top: 22px; right: 18px; font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #0b2e23; background: #f3c96b; padding: .22rem .5rem; border-radius: 4px; }
+.lk-banner { position: absolute; left: 20px; top: 26%; height: 40%; width: 38px; background: linear-gradient(180deg, #f3c96b, #e0a83a); border-radius: 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.35); transform: skewY(-6deg); }
+.lk-banner span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; font-size: 1.05rem; letter-spacing: .14em; color: #0b2e23; }
+.lk-navnefelt { position: absolute; left: 9px; right: 9px; bottom: 25%; display: flex; align-items: center; gap: .7rem; padding: .6rem .9rem; background: linear-gradient(90deg, rgba(11,46,35,.92), rgba(11,46,35,.55)); border-top: 2px solid #f3c96b; }
+.lk-skjold { flex: 0 0 auto; width: 44px; height: 50px; display: grid; place-items: center; background: #a9d49e; color: #0b2e23; font-weight: 900; font-size: .8rem; clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+.lk-navn { display: grid; line-height: 1.05; min-width: 0; }
+.lk-fornavn { font-weight: 700; font-size: .95rem; color: #d6ead0; }
+.lk-etternavn { font-weight: 900; font-size: 1.55rem; text-transform: uppercase; letter-spacing: .02em; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-klubb { font-size: .74rem; color: #f3c96b; font-weight: 700; margin-top: .15rem; }
+.lk-tall { position: absolute; left: 18px; right: 96px; bottom: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.lk-tall div { border-radius: 7px; padding: .3rem .15rem .35rem; text-align: center; color: #0b2e23; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.lk-tall b { display: block; font-size: .5rem; letter-spacing: .06em; font-weight: 900; color: #fff; margin: -.3rem -.15rem .25rem; padding: .18rem 0; border-radius: 7px 7px 0 0; }
+.lk-t1 b { background: #1d5a43; } .lk-t2 b { background: #c9772f; } .lk-t3 b { background: #2f8f3e; } .lk-t4 b { background: #8a6a1f; }
+.lk-tall span { font-weight: 900; font-size: .98rem; white-space: nowrap; }
+.lk-tall small { font-size: .6rem; font-weight: 800; }
+.lk-pos { position: absolute; right: 18px; bottom: 18px; width: 70px; height: 62px; border-radius: 8px; background: linear-gradient(160deg, #c9772f, #9c5320); display: grid; place-items: center; align-content: center; gap: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.lk-pos svg { width: 30px; height: 22px; border-radius: 2px; }
+.lk-pos span { font-size: .55rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; text-align: center; line-height: 1.1; }
+.lk-glans { position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 45%, transparent 60%); background-size: 250% 100%; animation: lk-glans 5s ease-in-out infinite; pointer-events: none; mix-blend-mode: soft-light; }
+@keyframes lk-glans { 0%, 40% { background-position: 120% 0; } 70%, 100% { background-position: -60% 0; } }
+.lk-bak { transform: rotateY(180deg); background: linear-gradient(160deg, #f5efe0, #e9dfc4); color: #1b2a24; padding: 1.3rem 1.3rem 1.1rem; border: 9px solid #d8b55a; display: flex; flex-direction: column; }
+.lk-bak-topp { display: flex; align-items: center; gap: .7rem; border-bottom: 2px solid #0b2e23; padding-bottom: .6rem; margin-bottom: .7rem; }
+.lk-bak-topp div { display: grid; line-height: 1.15; }
+.lk-bak-topp b { font-size: 1.05rem; text-transform: uppercase; }
+.lk-bak-topp span { font-family: var(--hand); font-size: 1.25rem; color: #1d5a43; }
+.lk-bak-sp { font-size: .62rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #8a6a1f; margin: .5rem 0 .15rem; }
+.lk-bak-svar { font-family: var(--hand); font-size: 1.15rem; line-height: 1.15; margin: 0; color: #0b2e23; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lk-bak-liten { font-family: var(--font); font-size: .78rem; font-weight: 600; }
+.lk-gledebar { margin: .8rem 0 .2rem; height: 10px; border-radius: 99px; background: rgba(11,46,35,.15); overflow: hidden; }
+.lk-gledebar span { display: block; height: 100%; background: linear-gradient(90deg, #a9d49e, #2f8f3e); border-radius: 99px; transition: width .3s; }
+.lk-kamper { margin-top: auto; display: block; text-align: center; font-weight: 800; font-size: .82rem; color: #fff; background: #0b2e23; padding: .55rem; border-radius: 8px; text-decoration: none; }
+.lk-hint { text-align: center; font-size: .78rem; color: #a9d49e; margin-top: 1.4rem; }
+.lk-hoyre h2 { color: #fff; }
+.lk-hoyre > p { color: #d6ead0; }
+.lk-fortell { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.4rem 0 1.6rem; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(169,212,158,.3); }
+.lk-fortell p { margin: 0; flex: 1 1 220px; font-size: .92rem; color: #d6ead0; }
+.lk-stor-mik { font: inherit; font-weight: 800; border: 0; cursor: pointer; padding: .85rem 1.3rem; border-radius: 99px; background: #f3c96b; color: #0b2e23; display: inline-flex; align-items: center; gap: .5rem; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.lk-stor-mik.lytter, .lk-mik.lytter { background: #e25c3c; color: #fff; animation: lk-puls 1.2s ease-in-out infinite; }
+@keyframes lk-puls { 50% { box-shadow: 0 0 0 10px rgba(226,92,60,.25); } }
+.lk-skjema { background: var(--papir); color: var(--tekst); border-radius: 18px; padding: 1.4rem; }
+.lk-rutenett { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.lk-felt { display: grid; gap: .35rem; font-weight: 700; font-size: .88rem; }
+.lk-bred { grid-column: 1 / -1; }
+.lk-rad { display: flex; gap: .4rem; align-items: stretch; }
+.lk-rad input, .lk-rad textarea { flex: 1; min-width: 0; font: inherit; font-weight: 500; padding: .6rem .75rem; border: 1px solid #cfd8d2; border-radius: 10px; background: #fff; }
+.lk-rad textarea { resize: vertical; }
+.lk-mik { flex: 0 0 auto; width: 44px; border: 1px solid #cfd8d2; border-radius: 10px; background: #fff; cursor: pointer; font-size: 1.05rem; }
+.lk-mik:hover { background: var(--gronn-lysere); }
+.lk-felt input[type="range"] { accent-color: #2f8f3e; width: 100%; }
+.lk-felt output { font-weight: 900; color: #1d5a43; }
+.lk-liten { font-size: .82rem; color: var(--tekst-svak); margin: 1rem 0; }
+.lk-tale-feil { font-size: .85rem; color: #a3341c; margin-top: .6rem; }
+@media (max-width: 900px) {
+  .lk-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .lk-venstre { position: static; }
+  .lk-kort { max-width: 320px; }
+}
+@media (max-width: 560px) {
+  .lk-rutenett { grid-template-columns: 1fr; }
+  .lk-etternavn { font-size: 1.3rem; }
+  .lk-tall span { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-glans, .lk-stor-mik.lytter, .lk-mik.lytter { animation: none; }
+  .lk-kort { transition: none; }
+}
+.lk-hoyre .merke { background: #f3c96b; color: #0b2e23; }
+.lk-banner { height: 44%; top: 24%; width: 34px; }
+.lk-banner span { font-size: clamp(.72rem, 2.6vw, .95rem); letter-spacing: .1em; }
+.lk-seksjon { overflow: visible; overflow-x: clip; }
