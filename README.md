@@ -1,6 +1,6 @@
 # Liv Laga Fotball
 
-**Vi ser hele spilleren.** Karakter bygger lag. Mer enn fotball. Det er mennesker.
+**Vi ser hele reisen.** Karakter bygger lag. Mer enn fotball – en møteplass for glede og fellesskap.
 
 Nettsiden til Liv Laga Fotball – verdibasert spillerutvikling for breddefotballen.
 
