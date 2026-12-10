@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-labelledby="t2">
+<title id="t2">Tegning: Det samme speilet, men nå ser jenta seg selv – en blid tolvåring i grønn drakt, rød i kinnene etter trening.</title>
+<defs><linearGradient id="gullB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd97"/><stop offset=".45" stop-color="#d1a552"/><stop offset=".7" stop-color="#f1cf7e"/><stop offset="1" stop-color="#a87f36"/></linearGradient>
+<linearGradient id="glassB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f3ef"/><stop offset="1" stop-color="#c5dcd4"/></linearGradient>
+<radialGradient id="glodB" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#f3c96b" stop-opacity=".45"/><stop offset=".6" stop-color="#f3c96b" stop-opacity=".12"/><stop offset="1" stop-color="#f3c96b" stop-opacity="0"/></radialGradient>
+<linearGradient id="skinnB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="spB"><ellipse cx="210" cy="250" rx="150" ry="200"/></clipPath></defs>
+<style>
+.glod{animation:glod 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes glod{0%,100%{opacity:.75}50%{opacity:1}}
+.skinn{animation:skinn 7s ease-in-out infinite}
+@keyframes skinn{0%,55%{transform:translateX(-520px)}85%,100%{transform:translateX(520px)}}
+.manke{animation:manke 6s ease-in-out infinite;transform-origin:0 0}
+@keyframes manke{0%,100%{transform:rotate(0)}50%{transform:rotate(2.2deg) scale(1.02)}}
+.hale{animation:hale 4s ease-in-out infinite;transform-origin:0 14px}
+@keyframes hale{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.glod,.skinn,.manke,.hale{animation:none}}
+</style>
+<rect width="420" height="520" fill="#e3ecdf"/>
+<path d="M0 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M64 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M128 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M192 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M256 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M320 0 V520" stroke="#c9d8c9" stroke-width="1.5"/><path d="M384 0 V520" stroke="#c9d8c9" stroke-width="1.5"/>
+<path d="M0 0 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 64 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 128 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 192 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 256 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 320 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 384 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 448 H420" stroke="#c9d8c9" stroke-width="1.5"/><path d="M0 512 H420" stroke="#c9d8c9" stroke-width="1.5"/>
+<ellipse cx="210" cy="250" rx="168" ry="218" fill="#9c7a3a"/><ellipse cx="210" cy="250" rx="164" ry="214" fill="url(#gullB)"/><ellipse cx="210" cy="250" rx="154" ry="204" fill="#7d5f2a"/>
+<g clip-path="url(#spB)">
+  <rect x="60" y="50" width="300" height="400" fill="#d6e5dc"/>
+  <g opacity=".55"><path d="M60 50 V450" stroke="#bcd0c2" stroke-width="1.5"/><path d="M124 50 V450" stroke="#bcd0c2" stroke-width="1.5"/><path d="M188 50 V450" stroke="#bcd0c2" stroke-width="1.5"/><path d="M252 50 V450" stroke="#bcd0c2" stroke-width="1.5"/><path d="M316 50 V450" stroke="#bcd0c2" stroke-width="1.5"/></g>
+  <g transform="translate(210 230) scale(1.0)">
+  <g transform="translate(0 -18)"><path d="M-120 230 C-120 150 -80 116 -36 108 L36 108 C80 116 120 150 120 230 Z" fill="#1d5a43"/>
+  <path d="M-36 108 C-24 122 24 122 36 108 L30 104 C20 114 -20 114 -30 104 Z" fill="#fff"/></g>
+  <g transform="translate(-46 150)"><path d="M-14 -16 H14 V2 C14 12 5 18 0 21 C-5 18 -14 12 -14 2 Z" fill="#f3c96b" stroke="#fff" stroke-width="2.4"/><text x="0" y="5" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="11" fill="#0b2e23">LL</text></g>
+  <path d="M-14 66 H14 V94 C8 100 -8 100 -14 94 Z" fill="#d39a74"/>
+  <!-- hestehale bak -->
+  <path d="M40 -20 C80 -10 92 40 76 92 C70 104 60 100 60 90 C66 56 60 20 34 0 Z" fill="#6b4226"/>
+  <ellipse cx="-56" cy="8" rx="11" ry="16" fill="#e9b38e"/><ellipse cx="56" cy="8" rx="11" ry="16" fill="#e9b38e"/>
+  <ellipse cx="0" cy="6" rx="56" ry="66" fill="#e9b38e"/>
+  <path d="M-58 0 C-62 -58 -30 -76 0 -76 C34 -76 64 -58 58 0 C50 -26 30 -40 8 -42 C-14 -36 -40 -26 -58 0 Z" fill="#6b4226"/>
+  <path d="M8 -42 C24 -34 40 -24 50 -10" fill="none" stroke="#4d2e19" stroke-width="2.5" opacity=".5"/>
+  <rect x="44" y="-30" width="14" height="10" rx="4" fill="#f3c96b" transform="rotate(30 51 -25)"/>
+  <!-- bryn og øyne -->
+  <path d="M-36 -12 Q-24 -20 -12 -14 M12 -14 Q24 -20 36 -12" fill="none" stroke="#4d2e19" stroke-width="4.4" stroke-linecap="round"/>
+  <ellipse cx="-23" cy="6" rx="7" ry="8.5" fill="#2c1a0e"/><ellipse cx="23" cy="6" rx="7" ry="8.5" fill="#2c1a0e"/>
+  <circle cx="-20" cy="3" r="2.6" fill="#fff"/><circle cx="26" cy="3" r="2.6" fill="#fff"/>
+  <ellipse cx="-34" cy="28" rx="10" ry="6" fill="#ef8f78" opacity=".45"/><ellipse cx="34" cy="28" rx="10" ry="6" fill="#ef8f78" opacity=".45"/>
+  <path d="M-4 16 Q0 26 6 22" fill="none" stroke="#d39a74" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-18 38 Q0 52 18 38" fill="none" stroke="#9a4a3a" stroke-width="4" stroke-linecap="round"/>
+  <!-- svette/glød etter trening -->
+</g>
+  <g class="skinn"><path d="M90 50 L130 50 L30 450 L-10 450 Z" fill="url(#skinnB)" opacity=".6"/></g>
+</g>
+<ellipse cx="210" cy="250" rx="150" ry="200" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>
+</svg>

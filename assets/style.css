@@ -1073,3 +1073,13 @@ body.avis-preg .verdi:hover, body.avis-preg .kort:hover { transform: translateY(
 .nyby-bilde figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.6rem 1.6rem 1.2rem; background: linear-gradient(transparent, rgba(11,46,35,.82)); color: #fff; font-family: var(--hand); font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; }
 .nyby-bilde figcaption span { display: block; font-family: var(--font); font-size: .95rem; font-weight: 600; opacity: .9; margin-top: .35rem; }
 @media (max-width: 640px) { .nyby-bilde img { aspect-ratio: 4 / 4.2; object-position: 62% 50%; } .nyby-bilde-seksjon { padding-top: 1.4rem; padding-bottom: 1.4rem; } }
+
+/* Kronikk nr. 3: speilet */
+.avis-innhold:has(a:nth-child(7)) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .avis-innhold:has(a:nth-child(7)) { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .avis-innhold:has(a:nth-child(7)) { grid-template-columns: 1fr; } }
+.k3-bilde img { background: #e3ecdf; }
+.k3-speil { margin: 0; padding: 0 0 1rem; overflow: hidden; }
+.k3-speil img { display: block; width: 100%; height: auto; }
+.k3-speil figcaption { padding: .9rem 1.1rem 0; font-family: var(--serif); font-size: .98rem; line-height: 1.5; }
+.k3-speil figcaption b { display: block; color: var(--gronn-mork); }
