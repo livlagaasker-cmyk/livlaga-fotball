@@ -944,3 +944,15 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .lek-wrap { grid-template-columns: 1fr; gap: 1rem; } .lek-bilde { max-width: 520px; margin: 0 auto; } }
 .bilde-ramme { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(11,46,35,.18); }
 .bilde-ramme img { display: block; width: 100%; height: auto; }
+
+/* Kronikk nr. 2: ballmerker, punktliste og pasningsspill (10.12.2026) */
+.avis-innhold:has(a:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .avis-innhold:has(a:nth-child(6)) { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .avis-innhold:has(a:nth-child(6)) { grid-template-columns: 1fr; } }
+.avis-baller { display: inline-flex; gap: .2rem; vertical-align: -.2em; margin-left: .35rem; color: var(--gronn-mork); }
+.avis-ball { width: 1.15em; height: 1.15em; }
+.avis-innhold .avis-baller { display: inline-flex; margin-left: .3rem; }
+.avis-punkter { margin: .4rem 0 1rem; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.avis-punkter li::marker { color: var(--gronn-midt); }
+.db-intro { font-weight: 600; margin: 0 0 .6rem; }
+.db-sporsmal { margin: 0 0 1.2rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
