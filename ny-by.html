@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ny by – nytt lag – Liv Laga Fotball</title>
+  <meta name="description" content="Skal du studere, jobbe eller bo et annet sted i Norge? Lag et spillerkort som viser hvor du flytter, så kan klubbene der invitere deg til trening eller prøvespill.">
+  <meta property="og:title" content="Ny by – nytt lag – Liv Laga Fotball">
+  <meta property="og:description" content="Skal du studere, jobbe eller bo et annet sted i Norge? Lag et spillerkort som viser hvor du flytter, så kan klubbene der invitere deg til trening eller prøvespill.">
+  <meta name="theme-color" content="#0b2e23">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261210d">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+  <header class="topp">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Liv Laga Fotball – til forsiden">
+        <img class="logo-merke" src="assets/merke.svg" alt="" width="48" height="48">
+        <span class="logo-navn"><strong>LIV LAGA</strong><span>Fotball</span></span>
+      </a>
+      <button class="meny-knapp" type="button" aria-expanded="false" aria-controls="meny">
+        <span class="strek" aria-hidden="true"></span><span class="tekst">Meny</span>
+      </button>
+      <nav class="meny" id="meny" aria-label="Hovedmeny">
+        <ul>
+        <li><a href="index.html">Hjem</a></li>
+        <li><a href="om-oss.html">Om oss</a></li>
+        <li><a href="filosofi.html">Vår filosofi</a></li>
+        <li><a href="akademi.html">Akademi</a></li>
+        <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
+        <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
+        <li><a href="ny-by.html" aria-current="page">Ny by</a></li>
+        <li><a href="bli-med.html">Bli med</a></li>
+        <li><a href="avisa.html">Avisa</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="innhold">
+    <section class="sidetopp">
+      <div class="wrap">
+        <p class="stikkord">Ny by – nytt lag</p>
+        <h1>Skal du flytte? Ta med deg fotballen</h1>
+        <p>Skal du studere, jobbe eller bo et annet sted i Norge? Lag et kort som viser hvor du skal, så kan klubbene der invitere deg til trening eller prøvespill.</p>
+      </div>
+    </section>
+
+    <section class="seksjon seksjon-hvit">
+      <div class="wrap">
+        <p class="merke merke-lys">Slik virker det</p>
+        <h2>Spillerne er deltakere. Klubbene er vertskap.</h2>
+        <p class="fm-ingress">Mange slutter med fotball når de flytter – ikke fordi de vil, men fordi de ikke kjenner noen. Liv Laga står i midten: du sier hvor du skal, og klubber som vil ta imot nye spillere finner deg.</p>
+        <ol class="fm-steg"><li><b>Lag kortet</b><span>Fortell hvor du flytter, når, og hvor du skal studere eller jobbe.</span></li><li><b>Klubbene ser det</b><span>Bare klubber Liv Laga har godkjent som vertskap kan se kortet – og bare hvis du vil.</span></li><li><b>Du bestemmer</b><span>Klubben sender en invitasjon gjennom Liv Laga. Du svarer ja eller nei, og velger selv om de får e-posten din.</span></li></ol>
+        <p class="fm-klubblenke">Er du klubb? <a href="vertskap.html">Bli vertskap og ta imot nye spillere ›</a></p>
+      </div>
+    </section>
+
+    <section class="seksjon" id="kortet">
+      <div class="wrap fm-wrap">
+        <div id="fm" data-side="spiller">
+        <div class="fm-boks" data-vis-del="inn" hidden>
+          <h3>Logg inn med Liv Laga-kontoen din</h3>
+          <p>Har du ingen konto, lager vi en med en gang. Ingen passord – du får en kode på e-post.</p>
+          <div class="skjema fm-inn">
+            <label>E-post<input id="fm-epost" type="email" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no"></label>
+            <button type="button" class="knapp knapp-mork" id="fm-send">Send meg en kode <span class="pil" aria-hidden="true">→</span></button>
+            <div class="fm-kode" hidden>
+              <label>Koden fra e-posten<input id="fm-kode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
+              <button type="button" class="knapp knapp-mork" id="fm-logg-inn">Logg inn <span class="pil" aria-hidden="true">→</span></button>
+            </div>
+            <p class="fm-status" id="fm-inn-status" role="status"></p>
+          </div>
+          <p class="fm-liten">Du må være 18 år eller eldre. Kortet lagres på Liv Laga-kontoen din, og du kan slette det når du vil.</p>
+        </div>
+        <div class="fm-boks fm-laster" data-vis-del="laster"><p>Henter …</p></div>
+        <div data-vis-del="spiller" hidden>
+          <div class="fm-konto"><span>Logget inn som <b class="fm-hvem"></b></span><button type="button" class="fm-lenke fm-logg-ut">Logg ut</button></div>
+
+          <div class="fm-boks">
+            <div class="fm-boks-topp"><h3>Ditt kort</h3><span id="fm-synlig-status" class="fm-merke"></span></div>
+            <form class="skjema fm-skjema" id="fm-skjema" novalidate>
+              <div class="fm-rutenett">
+                <label>Fornavn<input name="fornavn" maxlength="40" autocomplete="given-name" required></label>
+                <label>Fødselsår<input name="fodselsaar" inputmode="numeric" maxlength="4" placeholder="2005" required></label>
+                <label>Hvor flytter du?<input name="til_sted" maxlength="60" placeholder="By eller sted, f.eks. Trondheim" required></label>
+                <label>Fra når?<input name="fra_maaned" type="month"></label>
+                <label class="fm-bred"><span>Skole, studiested eller jobb <span class="km-valgfritt">valgfritt</span></span><input name="skole" maxlength="100" placeholder="F.eks. NTNU, sykepleie"></label>
+                <label>Posisjon<select name="posisjon"><option value="">Velg</option><option>Keeper</option><option>Forsvar</option><option>Midtbane</option><option>Angrep</option><option>Flere posisjoner</option></select></label>
+                <label><span>Klubben din nå <span class="km-valgfritt">valgfritt</span></span><input name="klubb_naa" maxlength="80"></label>
+                <label><span>Nivå / divisjon <span class="km-valgfritt">valgfritt</span></span><input name="divisjon" maxlength="40" list="fm-div"><datalist id="fm-div"><option value="Eliteserien"><option value="OBOS-ligaen"><option value="PostNord-ligaen"><option value="Norsk Tipping-ligaen"><option value="4. divisjon"><option value="5. divisjon"><option value="6. divisjon"><option value="7. divisjon"><option value="Junior"><option value="Bedriftsfotball"><option value="Old boys"><option value="Har tatt en pause"></datalist></label>
+                <label>Kamper (cirka)<input name="kamper" inputmode="numeric" maxlength="4"></label>
+                <label>År med fotball<input name="aar_fotball" inputmode="numeric" maxlength="2"></label>
+                <label><span>Spilleglede: <output id="fm-glede-ut">9</output>/10</span><input name="glede" type="range" min="1" max="10" value="9"></label>
+              </div>
+              <fieldset class="fm-onsker"><legend>Hva ønsker du?</legend>
+                <label class="fm-sjekk"><input type="checkbox" name="onsker" value="prove"> Prøvespille</label><label class="fm-sjekk"><input type="checkbox" name="onsker" value="trene"> Trene med et lag</label><label class="fm-sjekk"><input type="checkbox" name="onsker" value="lag"> Finne et lag å spille på</label><label class="fm-sjekk"><input type="checkbox" name="onsker" value="sosialt"> Spille for moro og fellesskap</label>
+              </fieldset>
+              <label><span>Litt om deg – med egne ord <span class="km-valgfritt">valgfritt</span></span>
+                <textarea id="fm-om" name="om" maxlength="600" rows="4" placeholder="Hvem er du som spiller og lagkamerat? Hva ser du etter i en ny klubb?"></textarea>
+              </label>
+              <button type="button" class="fm-mik"><span aria-hidden="true">🎤</span> <span>Snakk inn</span></button>
+              <label><span>Lenke til kampene dine på fotball.no <span class="km-valgfritt">valgfritt</span></span><input name="lenke" type="url" placeholder="https://www.fotball.no/…"></label>
+              <p class="fm-liten">Ikke skriv telefonnummer eller e-post på kortet. Klubbene ser bare fornavnet ditt, alderen og det du skriver her.</p>
+              <label class="fm-sjekk fm-sjekk-stor"><input type="checkbox" name="synlig"> <span><b>Klubber som er vertskap kan se kortet mitt</b><br><small>Uten kryss er kortet skjult. Du kan endre det når du vil.</small></span></label>
+              <label class="fm-sjekk"><input type="checkbox" name="alder"> Jeg er 18 år eller eldre</label>
+              <div class="fm-knapper"><button class="knapp knapp-mork" type="submit">Lagre kortet <span class="pil" aria-hidden="true">→</span></button><button type="button" class="fm-lenke fm-rod" id="fm-slett" hidden>Slett kortet mitt</button></div>
+              <p class="fm-status" id="fm-lagre-status" role="status"></p>
+            </form>
+          </div>
+
+          <div class="fm-boks">
+            <h3>Invitasjoner fra klubber <span id="fm-innboks-antall"></span></h3>
+            <div id="fm-innboks"></div>
+            <p class="fm-liten">Logg inn her for å se om noen klubber har tatt kontakt.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon seksjon-hvit">
+      <div class="wrap to-kol">
+        <div class="tekst">
+          <p class="merke merke-lys">Vertskap</p>
+          <h2>Klubber som tar imot nye spillere</h2>
+          <p>Disse klubbene er godkjent som vertskap i Liv Laga Fotball.</p>
+          <div id="fm-vertskap"><p class="fm-tom">Henter …</p></div>
+        </div>
+        <div class="tekst">
+          <p class="merke merke-lys">Trygt</p>
+          <h2>Slik tar vi vare på kortet ditt</h2>
+          <ul class="fm-punkter">
+            <li>Kortet er skjult til du selv krysser av.</li>
+            <li>Bare klubber Liv Laga har godkjent som vertskap kan se det – ikke andre spillere eller resten av internett.</li>
+            <li>E-posten din vises aldri, før du selv sier ja til en klubb og velger å dele den.</li>
+            <li>Du kan slette kortet når du vil. Da forsvinner også invitasjonene.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Er du klubb?</h2>
+            <p>Bli vertskap og ta imot spillere som flytter til dere.</p>
+          </div>
+          <a class="knapp knapp-lys" href="vertskap.html">Bli vertskap <span class="pil" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <div class="wrap">
+      <p class="bunn-hand">Mer enn fotball.<br>En møteplass for glede og fellesskap.</p>
+      <div class="bunn-rad">
+        <div>
+          <strong style="color:#fff">Liv Laga Fotball</strong><br>
+          <small>Vi ser hele reisen. Karakter bygger lag.</small><br>
+          <small>Ideelt og uavhengig – under etablering som Stiftelsen Liv Laga Fotball.</small>
+        </div>
+        <nav aria-label="Bunnmeny">
+          <ul>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="filosofi.html">Vår filosofi</a></li>
+          <li><a href="akademi.html">Akademi</a></li>
+          <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
+          <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
+          <li><a href="ny-by.html">Ny by</a></li>
+          <li><a href="bli-med.html">Bli med</a></li>
+          <li><a href="avisa.html">Avisa</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/meny.js?v=20261210"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/formidling.js?v=20261210"></script>
+</body>
+</html>
