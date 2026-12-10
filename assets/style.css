@@ -804,3 +804,106 @@ p { margin: 0 0 1em; }
 .db-svar { font-weight: 700; color: var(--gronn-midt); margin: 0; min-height: 1.2em; }
 .db-skjema .knapp { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
 @media (max-width: 560px) { .avis-debatt { padding: 1.2rem 1rem; margin-left: -.4rem; margin-right: -.4rem; } }
+
+/* ---------- Ny by – nytt lag / Vertskap (fm-) ---------- */
+.fm-ingress { max-width: 62ch; font-size: 1.12rem; color: var(--tekst-svak); }
+.fm-steg { list-style: none; counter-reset: fmsteg; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.fm-steg li { counter-increment: fmsteg; background: var(--papir); border-radius: 14px; padding: 1.3rem 1.2rem 1.2rem; display: grid; gap: .35rem; }
+.fm-steg li::before { content: counter(fmsteg); width: 2rem; height: 2rem; border-radius: 50%; background: var(--gronn-mork); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.fm-steg b { font-size: 1.1rem; color: var(--gronn-mork); }
+.fm-steg span { color: var(--tekst-svak); font-size: .97rem; }
+.fm-wrap { max-width: 860px; }
+.fm-boks { background: var(--hvit); border: 1px solid #dfe5e1; border-radius: 16px; padding: 1.4rem 1.4rem 1.5rem; margin-bottom: 1.2rem; }
+.fm-boks h3 { font-size: 1.35rem; }
+.fm-boks-topp { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+.fm-boks-topp h3 { margin: 0; }
+.fm-laster p { margin: 0; color: var(--tekst-svak); }
+.fm-inn { max-width: 420px; }
+.fm-inn .fm-kode { display: grid; gap: 1rem; }
+.fm-konto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .92rem; color: var(--tekst-svak); margin-bottom: 1rem; }
+.fm-konto b { color: var(--tekst); }
+.fm-lenke { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--gronn-midt); text-decoration: underline; cursor: pointer; }
+.fm-rod { color: #a3341c; }
+.fm-rutenett { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fm-bred { grid-column: 1 / -1; }
+.fm-skjema input[type=range] { padding: 0; accent-color: var(--gronn-midt); }
+.fm-onsker { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fm-onsker legend { width: 100%; }
+.fm-sjekk { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: .55rem !important; font-weight: 600; }
+.fm-onsker .fm-sjekk { background: var(--papir); border-radius: 999px; padding: .45rem .9rem; font-size: .92rem; }
+.fm-sjekk input { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; accent-color: var(--gronn-midt); flex: none; }
+.fm-sjekk-stor { background: var(--gronn-lysere); border-radius: 12px; padding: .9rem 1rem; }
+.fm-sjekk-stor small { font-weight: 400; color: var(--tekst-svak); }
+.fm-mik { justify-self: start; display: inline-flex; gap: .4rem; align-items: center; border: 2px solid var(--gronn-midt); background: #fff; color: var(--gronn-mork); border-radius: 999px; padding: .4rem .9rem; font: inherit; font-weight: 700; cursor: pointer; margin-top: -.4rem; }
+.fm-mik.lytter { background: #f3c96b; border-color: #f3c96b; }
+.fm-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.fm-knapper .knapp { border: 0; cursor: pointer; font-family: inherit; }
+.fm-knapp-lys { background: #e8eee9; color: var(--gronn-mork); }
+.fm-liten { font-size: .86rem; color: var(--tekst-svak); margin: .2rem 0 0; }
+.fm-status { margin: 0; font-weight: 700; color: var(--gronn-midt); min-height: 1.2em; }
+.fm-status:empty { display: none; }
+.fm-feil { color: #a3341c !important; }
+.fm-tom { color: var(--tekst-svak); margin: .2rem 0; }
+.fm-merke { display: inline-block; font-size: .8rem; font-weight: 700; background: #eef1ef; color: var(--tekst-svak); border-radius: 999px; padding: .25rem .7rem; }
+.fm-merke-pa { background: var(--gronn-lysere); color: var(--gronn-mork); }
+.fm-f { border-top: 1px solid #e6ebe7; padding: 1rem 0 .4rem; display: grid; gap: .5rem; }
+.fm-f p { margin: 0; }
+.fm-f-hode { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.fm-dato { font-size: .8rem; color: var(--tekst-svak); }
+.fm-f-fra { font-size: .88rem; color: var(--tekst-svak); }
+.fm-f-melding { background: var(--papir); border-radius: 12px; padding: .7rem .9rem; white-space: pre-wrap; }
+.fm-f-svar { font-weight: 600; color: var(--gronn-midt); }
+.fm-f-epost a { font-weight: 700; }
+.fm-felt { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }
+.fm-felt textarea, .fm-sok input, .fm-sok select { font: inherit; padding: .65rem .8rem; border: 1px solid #cfd8d2; border-radius: var(--radius); background: #fff; width: 100%; }
+.fm-sok { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .8rem; align-items: end; margin: .6rem 0 1rem; }
+.fm-sok label { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }
+.fm-sok .knapp { border: 0; cursor: pointer; font-family: inherit; }
+.fm-treff { font-weight: 700; color: var(--gronn-midt); margin: 0 0 .8rem; }
+.fm-treff:empty { display: none; }
+.fm-resultat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.fm-resultat > .fm-tom { grid-column: 1 / -1; }
+.fm-kort { border-radius: 16px; overflow: hidden; background: var(--hvit); border: 1px solid #dfe5e1; box-shadow: 0 6px 18px rgba(11,46,35,.08); display: flex; flex-direction: column; }
+.fm-kort-topp { background: linear-gradient(150deg, var(--gronn-midt), var(--gronn-mork)); color: #fff; padding: 1rem 1.1rem .9rem; }
+.fm-kort-topp h3 { color: #fff; margin: .3rem 0 .2rem; font-size: 1.4rem; }
+.fm-kort-pos { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--gronn-lys); color: var(--gronn-mork); border-radius: 4px; padding: .15rem .45rem; }
+.fm-kort-til { margin: 0; font-size: .95rem; color: var(--gronn-lysere); }
+.fm-kort-til b { color: #fff; }
+.fm-kort-kropp { padding: .9rem 1.1rem 1.1rem; display: grid; gap: .5rem; font-size: .95rem; flex: 1; align-content: start; }
+.fm-kort-kropp p { margin: 0; }
+.fm-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.fm-chip { font-size: .78rem; font-weight: 700; background: var(--gronn-lysere); color: var(--gronn-mork); border-radius: 999px; padding: .2rem .6rem; }
+.fm-kort-om { font-family: var(--hand); font-size: 1.3rem; line-height: 1.25; color: var(--gronn-mork); }
+.fm-kort-tall { display: flex; gap: .4rem; }
+.fm-kort-tall div { flex: 1; background: var(--papir); border-radius: 10px; padding: .4rem .3rem; text-align: center; display: grid; }
+.fm-kort-tall b { font-size: 1.05rem; color: var(--gronn-mork); }
+.fm-kort-tall span { font-size: .7rem; color: var(--tekst-svak); }
+.fm-kort .knapp { border: 0; cursor: pointer; font-family: inherit; justify-self: start; margin-top: .3rem; }
+.fm-inviter-boks { display: grid; gap: .6rem; }
+.fm-sendt { font-weight: 700; color: var(--gronn-midt); }
+.fm-vent { background: #fff8e6; border-color: #f3c96b; }
+.fm-vert-liste { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .5rem; }
+.fm-vert-liste li { display: flex; justify-content: space-between; gap: 1rem; background: var(--papir); border-radius: 10px; padding: .6rem .9rem; }
+.fm-vert-liste span { color: var(--tekst-svak); }
+.fm-punkter { padding-left: 1.2rem; display: grid; gap: .5rem; }
+@media (max-width: 760px) {
+  .fm-steg { grid-template-columns: 1fr; }
+  .fm-rutenett { grid-template-columns: 1fr; }
+  .fm-sok { grid-template-columns: 1fr 1fr; }
+  .fm-sok label:first-child { grid-column: 1 / -1; }
+  .fm-sok .knapp { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+  .fm-boks { padding: 1.1rem 1rem 1.2rem; }
+}
+#fm [hidden], .fm-kode[hidden] { display: none !important; }
+.skjema .fm-sjekk input[type=checkbox] { width: 1.15rem; height: 1.15rem; padding: 0; margin: .2rem 0 0; border: 0; flex: none; }
+.fm-onsker .fm-sjekk { align-items: center; }
+.fm-onsker .fm-sjekk input[type=checkbox] { margin: 0; }
+.fm-klubblenke { margin: 1.4rem 0 0; font-weight: 600; }
+.fm-snarvei { padding: 1.6rem 0; }
+.fm-snarvei-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fm-snarvei-rad a { display: grid; gap: .2rem; background: var(--gronn-lysere); border-radius: 14px; padding: 1rem 1.2rem; text-decoration: none; color: var(--gronn-mork); }
+.fm-snarvei-rad a:hover { background: #c7e2bf; }
+.fm-snarvei-rad b { font-size: 1.15rem; }
+.fm-snarvei-rad span { color: var(--tekst); font-size: .95rem; }
+@media (max-width: 760px) { .fm-snarvei-rad { grid-template-columns: 1fr; } }
+.fm-steg li { align-content: start; }
