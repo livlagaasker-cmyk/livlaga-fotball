@@ -942,3 +942,5 @@ p { margin: 0 0 1em; }
 .lek-bilde { margin: 0; }
 .lek-bilde img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(11,46,35,.18)); }
 @media (max-width: 860px) { .lek-wrap { grid-template-columns: 1fr; gap: 1rem; } .lek-bilde { max-width: 520px; margin: 0 auto; } }
+.bilde-ramme { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(11,46,35,.18); }
+.bilde-ramme img { display: block; width: 100%; height: auto; }
