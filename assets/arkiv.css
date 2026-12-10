@@ -1,0 +1,157 @@
+/* ===== Norsk Fotballarkiv (10.12.2026) – samlekort i 70- og 80-tallsstil ===== */
+.ar-helt {
+  color: #fff;
+  background:
+    radial-gradient(ellipse 45% 70% at 85% 10%, rgba(243, 201, 107, .25), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #0b2e23, #123f30 60%, #1d5a43);
+  overflow: hidden;
+}
+.ar-helt-wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem; align-items: center; padding: 4rem 0 4.5rem; }
+.ar-helt .stikkord { color: var(--gronn-lys); }
+.ar-helt h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.02; margin: 0 0 1rem; letter-spacing: -.02em; }
+.ar-helt h1 em { font-style: normal; color: #f3c96b; }
+.ar-ingress { font-size: 1.15rem; max-width: 36rem; opacity: .95; }
+.ar-vifte { position: relative; height: 380px; }
+.ar-vifte .ar-kort { position: absolute; top: 20px; left: 50%; width: 210px; margin-left: -105px; pointer-events: none; box-shadow: 0 22px 40px rgba(0,0,0,.4); }
+.ar-vifte .ar-kort:nth-child(1) { transform: translateX(-120px) rotate(-14deg); }
+.ar-vifte .ar-kort:nth-child(2) { transform: translateX(120px) rotate(12deg); }
+.ar-vifte .ar-kort:nth-child(3) { transform: translateY(-10px) rotate(-2deg); z-index: 2; animation: ar-vipp 6s ease-in-out infinite; }
+@keyframes ar-vipp { 0%, 100% { transform: translateY(-10px) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(1.5deg); } }
+
+/* Selve samlekortet */
+.ar-kort {
+  --k1: #1d5a43; --k2: #0b2e23;
+  display: flex; flex-direction: column; align-items: stretch;
+  background: #f8f1df; color: #1b2a24; text-decoration: none;
+  border-radius: 14px; padding: .55rem .55rem .9rem;
+  border: 3px solid #fff; outline: 1px solid rgba(0,0,0,.12);
+  box-shadow: 0 6px 16px rgba(11,46,35,.14);
+  position: relative; transition: transform .25s ease, box-shadow .25s ease;
+}
+a.ar-kort:hover, a.ar-kort:focus-visible { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 18px 30px rgba(11,46,35,.22); }
+.ar-kort-topp { display: flex; justify-content: space-between; align-items: center; gap: .4rem; background: var(--k1); color: #fff; border-radius: 9px 9px 0 0; padding: .35rem .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.ar-kort-bilde {
+  display: block; position: relative; padding: .7rem .8rem .3rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(0,0,0,.035) 18px 19px),
+    linear-gradient(180deg, color-mix(in srgb, var(--k1) 22%, #fff), #f8f1df 85%);
+  border-left: 1px solid rgba(0,0,0,.08); border-right: 1px solid rgba(0,0,0,.08);
+}
+.ar-kort-bilde::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 28px; background: var(--k1); clip-path: polygon(0 50%, 100% 0, 100% 50%, 0 100%); opacity: .9; }
+.ar-trøye { display: block; width: 100%; max-width: 170px; height: auto; margin: 0 auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)); }
+.ar-kort-navn { display: block; margin: 1.15rem .3rem 0; font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.ar-kort-sted { display: block; margin: .2rem .3rem 0; font-size: .82rem; color: var(--tekst-svak); }
+.ar-kort-titler { display: flex; gap: .3rem; flex-wrap: wrap; margin: .5rem .3rem 0; }
+.ar-gull { font-size: .7rem; font-weight: 800; padding: .15rem .45rem; border-radius: 999px; background: #f3c96b; color: #3b2a05; }
+.ar-kvalik { position: absolute; top: 2.3rem; right: -.4rem; background: #c8102e; color: #fff; font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .25rem .5rem; border-radius: 4px; transform: rotate(6deg); box-shadow: 0 3px 8px rgba(0,0,0,.2); }
+.ar-kort-stor { width: min(300px, 100%); margin: 0 auto; transform: rotate(-2deg); box-shadow: 0 26px 50px rgba(0,0,0,.35); }
+.ar-kort-stor .ar-kort-navn { font-size: 1.6rem; }
+
+/* Om arkivet */
+.ar-typer { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; }
+.ar-typer li { background: #fff; border-radius: 12px; padding: .9rem 1rem; border-left: 5px solid #f3c96b; box-shadow: 0 2px 8px rgba(11,46,35,.06); }
+.ar-typer b { display: block; color: var(--gronn-mork); }
+.ar-typer span { font-size: .92rem; color: var(--tekst-svak); }
+
+/* Faner og rutenett */
+.ar-velg { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; position: sticky; top: 72px; z-index: 5; background: var(--hvit); padding: .6rem 0; }
+.ar-fane { font: inherit; font-weight: 700; font-size: .95rem; padding: .55rem 1rem; border-radius: 999px; border: 2px solid var(--gronn-midt); background: #fff; color: var(--gronn-mork); cursor: pointer; text-decoration: none; }
+.ar-fane[aria-selected="true"] { background: var(--gronn-mork); border-color: var(--gronn-mork); color: #fff; }
+.ar-div-hode { margin-bottom: 1.4rem; max-width: 46rem; }
+.ar-div-hode h2 { margin: 0 0 .3rem; }
+.ar-div-hode p { margin: 0; color: var(--tekst-svak); }
+.ar-div-blokk + .ar-div-blokk { margin-top: 3.5rem; }
+.ar-div-blokk[hidden] { display: none; }
+.ar-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.3rem 1.1rem; }
+.ar-rutenett-lite { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); max-width: 760px; }
+.ar-avdelinger { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.ar-avd { background: #fff; border-radius: 14px; padding: 1.2rem 1.3rem; box-shadow: 0 2px 10px rgba(11,46,35,.06); }
+.ar-avd h3 { margin: 0 0 .6rem; }
+.ar-navneliste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem; }
+.ar-navneliste li { display: flex; flex-direction: column; padding: .45rem .6rem; border-radius: 8px; background: #f5f3ee; }
+.ar-navneliste span { font-size: .82rem; color: var(--tekst-svak); }
+
+/* Klubbsiden */
+.ar-klubb-helt { color: #fff; background: radial-gradient(ellipse 60% 90% at 15% 30%, color-mix(in srgb, var(--k1) 45%, transparent), transparent 70%), linear-gradient(160deg, #0b2e23, #123f30); padding: 1.4rem 0 3.4rem; }
+.ar-sti { font-size: .88rem; margin-bottom: 1.6rem; opacity: .9; }
+.ar-sti a { color: var(--gronn-lys); }
+.ar-klubb-wrap { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: center; }
+.ar-klubb-helt .stikkord { color: var(--gronn-lys); }
+.ar-klubb-helt h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0; line-height: 1.05; }
+.ar-fullt { font-size: 1.1rem; opacity: .9; margin: .4rem 0 1.2rem; }
+.ar-fakta-merker { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .5rem; }
+.ar-fakta-merker li { padding-left: 1.6rem; position: relative; }
+.ar-fakta-merker li::before { content: "★"; position: absolute; left: 0; color: #f3c96b; }
+.ar-merknad { background: rgba(200, 16, 46, .18); border-left: 4px solid #ff5a6e; padding: .7rem .9rem; border-radius: 8px; }
+.ar-klubb-helt .knapp-ramme-mork { border-color: #fff; color: #fff; }
+.ar-klubb-helt .knapp-ramme-mork:hover { background: #fff; color: var(--gronn-mork); }
+.ar-to-kol { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.ar-historie p { font-size: 1.08rem; }
+.ar-baksiden { background: #f8f1df; border-radius: 16px; padding: 1.4rem 1.5rem; border: 3px dashed rgba(11,46,35,.18); position: sticky; top: 96px; }
+.ar-baksiden-tittel { font-family: var(--hand); font-size: 1.6rem; margin: 0 0 .6rem; color: var(--gronn-midt); }
+.ar-baksiden dl { margin: 0; display: grid; gap: .55rem; }
+.ar-baksiden dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(11,46,35,.1); }
+.ar-baksiden dt { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gronn-midt); padding-top: .2rem; }
+.ar-baksiden dd { margin: 0; font-weight: 600; }
+.ar-profiler h3 { margin: 1.2rem 0 .4rem; font-size: 1rem; }
+.ar-profiler ul { margin: 0; padding-left: 1.1rem; }
+.ar-under { color: var(--tekst-svak); }
+.ar-reiser { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 1rem; }
+.ar-reise { background: #fff; border-radius: 14px; padding: 1.1rem 1.2rem; box-shadow: 0 3px 12px rgba(11,46,35,.07); border-left: 5px solid #f3c96b; }
+.ar-reise-navn { margin: 0 0 .5rem; font-weight: 800; font-size: 1.1rem; color: var(--gronn-mork); }
+.ar-kjede { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.ar-steg { background: var(--gronn-lysere); color: var(--gronn-mork); font-weight: 700; font-size: .92rem; padding: .3rem .7rem; border-radius: 999px; }
+.ar-steg-start { background: var(--gronn-mork); color: #fff; }
+.ar-pil { color: var(--gronn-midt); font-weight: 800; }
+.ar-reise-notat { margin: .55rem 0 0; color: var(--tekst-svak); font-size: .95rem; }
+.ar-tom { color: var(--tekst-svak); font-style: italic; }
+.ar-ildsjeler { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: grid; gap: 1rem; }
+.ar-ildsjel { background: #fff; border-radius: 14px; padding: 1rem 1.2rem; border-top: 5px solid #f3c96b; box-shadow: 0 3px 12px rgba(11,46,35,.07); }
+.ar-ildsjel .ar-type { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gronn-midt); margin: 0; }
+.ar-ildsjel h3 { margin: .2rem 0 .4rem; }
+.ar-ildsjel .ar-av { font-size: .88rem; color: var(--tekst-svak); margin: .4rem 0 0; }
+.ar-tips { background: #fff; border-radius: 16px; padding: 1.3rem 1.4rem; box-shadow: 0 4px 16px rgba(11,46,35,.08); }
+.ar-klubbvalg { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+.ar-klubbvalg select { font: inherit; padding: .7rem .8rem; border: 1px solid #cfd8d2; border-radius: 10px; background: #fff; }
+.ar-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ar-regler { font-size: .88rem; color: var(--tekst-svak); margin: 0; }
+.ar-svar { margin: 0; font-weight: 700; color: var(--gronn-midt); }
+.ar-svar:empty { display: none; }
+.ar-svar.feil { color: #b3261e; }
+.ar-bla { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.8rem 0; }
+.ar-kilder { font-size: .9rem; color: var(--tekst-svak); border-top: 1px solid rgba(11,46,35,.12); padding-top: 1.2rem; }
+.ar-kilder ul { margin: .3rem 0 .8rem; padding-left: 1.1rem; }
+
+@media (max-width: 900px) {
+  .ar-helt-wrap { grid-template-columns: 1fr; padding: 2.6rem 0 1rem; }
+  .ar-vifte { height: 300px; transform: scale(.82); margin-top: -1rem; }
+  .ar-klubb-wrap, .ar-to-kol { grid-template-columns: 1fr; gap: 2rem; }
+  .ar-baksiden { position: static; }
+  .ar-avdelinger { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ar-rutenett { grid-template-columns: 1fr 1fr; gap: 1rem .8rem; }
+  .ar-kort-navn { font-size: 1.05rem; }
+  .ar-kort-topp { font-size: .6rem; letter-spacing: .06em; }
+  .ar-rad, .ar-navneliste { grid-template-columns: 1fr; }
+  .ar-velg { top: 64px; }
+  .ar-vifte .ar-kort { width: 180px; margin-left: -90px; }
+}
+@media (prefers-reduced-motion: reduce) { .ar-vifte .ar-kort:nth-child(3) { animation: none; } a.ar-kort:hover { transform: none; } }
+.ar-helt h1 { color: #fff; }
+.ar-helt .ar-tilfeldig { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.75); font: inherit; font-weight: 700; cursor: pointer; }
+.ar-helt .ar-tilfeldig:hover { background: #fff; color: var(--gronn-mork); }
+.ar-kvalik { top: 3rem; }
+.ar-klubb-helt h1 { color: #fff; }
+@media (max-width: 560px) {
+  .ar-velg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+  .ar-velg::-webkit-scrollbar { display: none; }
+  .ar-fane { flex: none; font-size: .88rem; padding: .45rem .85rem; }
+}
+
+/* Stikkord under «Fra løkka til toppen» */
+.ar-helt .ar-ingress{font-size:1.25rem;line-height:1.5;font-weight:700}
+.ar-stikk{list-style:none;margin:1rem 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.ar-stikk li{padding:.35rem .8rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.92rem;font-weight:700;color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:600px){.ar-helt .ar-ingress{font-size:1.1rem}.ar-stikk li{font-size:.85rem}}
