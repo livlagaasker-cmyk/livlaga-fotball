@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Debatt – styring – Liv Laga Fotball</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261210j">
+  <link rel="stylesheet" href="assets/style.css?v=20261210k">
   <style>
     body { background: var(--papir); }
     .adm { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
@@ -45,7 +45,7 @@
     <section class="adm-boks" id="skriv" hidden>
       <h2>Skriv som Liv Laga</h2>
       <label>Sak
-        <select id="ny-sak"><option value="kronikk">Kronikk nr. 1: Klubbens sjel kan ikke kjøpes</option><option value="ryggraden">Kommentar: De ble aldri stjerner</option><option value="kronikk2">Kronikk nr. 2: Hva kan norsk fotball lære av fortiden?</option></select>
+        <select id="ny-sak"><option value="kronikk">Kronikk nr. 1: Klubbens sjel kan ikke kjøpes</option><option value="ryggraden">Kommentar: De ble aldri stjerner</option><option value="kronikk2">Kronikk nr. 2: Hva kan norsk fotball lære av fortiden?</option><option value="kronikk3">Kronikk nr. 3: Speil, speil på veggen der</option></select>
       </label>
       <label>Type
         <select id="ny-type"><option value="sporsmal">Spørsmål til leserne (vises øverst)</option><option value="svar">Svar / kommentar fra Liv Laga</option></select>
@@ -66,7 +66,7 @@
   (function () {
     var sb = window.supabase.createClient("https://bukohtyltelhyjbcfopm.supabase.co", "sb_publishable_8GkD3rU5CqvxOcE0OE9TAA_3JE1zeov");
     var $ = function (id) { return document.getElementById(id); };
-    var SAKER = { kronikk: "Kronikk nr. 1", ryggraden: "De ble aldri stjerner", kronikk2: "Kronikk nr. 2" };
+    var SAKER = { kronikk: "Kronikk nr. 1", ryggraden: "De ble aldri stjerner", kronikk2: "Kronikk nr. 2", kronikk3: "Kronikk nr. 3" };
 
     function vis(inne) {
       $("logginn").hidden = inne; $("skriv").hidden = !inne; $("alle").hidden = !inne;
