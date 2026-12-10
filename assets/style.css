@@ -934,3 +934,11 @@ p { margin: 0 0 1em; }
   .meny a { padding: .5rem .45rem; font-size: .9rem; }
   .logo-navn strong { font-size: 1.3rem; }
 }
+
+/* Filmer i Avisa og lek-bildet på Vår filosofi (10.12.2026) */
+.avis-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #e9e4d8; border: 1px solid #d9d3c4; }
+.lek-seksjon { background: var(--gronn-lysere); overflow: hidden; }
+.lek-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.4rem; align-items: center; }
+.lek-bilde { margin: 0; }
+.lek-bilde img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(11,46,35,.18)); }
+@media (max-width: 860px) { .lek-wrap { grid-template-columns: 1fr; gap: 1rem; } .lek-bilde { max-width: 520px; margin: 0 auto; } }
