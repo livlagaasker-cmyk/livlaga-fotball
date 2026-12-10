@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261210b">
+  <link rel="stylesheet" href="assets/style.css?v=20261210c">
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -200,6 +200,20 @@
               </div>
             </aside>
           </div>
+
+          <section class="avis-debatt" data-sak="ryggraden" aria-labelledby="debatt-ryggraden">
+            <h2 id="debatt-ryggraden">Debatt: Hva mener du?</h2>
+            <p class="db-antall">Laster kommentarer …</p>
+            <ul class="db-liste"></ul>
+            <form class="db-skjema" novalidate>
+              <label>Navn<input name="navn" maxlength="40" autocomplete="name" required></label>
+              <label>Din kommentar<textarea name="tekst" maxlength="1500" placeholder="Spilte du på et akademi? Hva tok du med deg videre?" required></textarea></label>
+              <label class="db-felle" aria-hidden="true">Nettside<input name="nettside" tabindex="-1" autocomplete="off"></label>
+              <div class="db-rad"><p class="db-regler">Navnet ditt vises sammen med kommentaren. Ikke skriv lenker, telefonnummer eller e-post. Upassende innlegg fjernes.</p><span class="db-teller">0 / 1500</span></div>
+              <button class="knapp knapp-mork" type="submit">Publiser kommentaren <span class="pil" aria-hidden="true">→</span></button>
+              <p class="db-svar" role="status"></p>
+            </form>
+          </section>
         </article>
         <article class="avis-sak avis-sak-ny" id="lokka">
           <p class="avis-stikk">Historie · Klubbene</p>
@@ -395,6 +409,20 @@
               </div>
             </aside>
           </div>
+
+          <section class="avis-debatt" data-sak="kronikk" aria-labelledby="debatt-kronikk">
+            <h2 id="debatt-kronikk">Debatt: Hva mener du?</h2>
+            <p class="db-antall">Laster kommentarer …</p>
+            <ul class="db-liste"></ul>
+            <form class="db-skjema" novalidate>
+              <label>Navn<input name="navn" maxlength="40" autocomplete="name" required></label>
+              <label>Din kommentar<textarea name="tekst" maxlength="1500" placeholder="Er du enig eller uenig? Har du selv opplevd dette?" required></textarea></label>
+              <label class="db-felle" aria-hidden="true">Nettside<input name="nettside" tabindex="-1" autocomplete="off"></label>
+              <div class="db-rad"><p class="db-regler">Navnet ditt vises sammen med kommentaren. Ikke skriv lenker, telefonnummer eller e-post. Upassende innlegg fjernes.</p><span class="db-teller">0 / 1500</span></div>
+              <button class="knapp knapp-mork" type="submit">Publiser kommentaren <span class="pil" aria-hidden="true">→</span></button>
+              <p class="db-svar" role="status"></p>
+            </form>
+          </section>
         </article>
       </div>
     </section>
@@ -426,5 +454,6 @@
   </footer>
 
   <script src="assets/meny.js?v=20261210"></script>
+  <script src="assets/kommentarer.js?v=20261210"></script>
 </body>
 </html>
