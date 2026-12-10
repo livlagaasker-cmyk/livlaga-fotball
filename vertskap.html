@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261210d">
+  <link rel="stylesheet" href="assets/style.css?v=20261210e">
 </head>
 <body>
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
@@ -35,6 +35,7 @@
         <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
         <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
         <li><a href="ny-by.html">Ny by</a></li>
+        <li><a href="fellesskap.html">Vertskap</a></li>
         <li><a href="bli-med.html">Bli med</a></li>
         <li><a href="avisa.html">Avisa</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
@@ -80,7 +81,7 @@
         </div>
         <div class="fm-boks fm-laster" data-vis-del="laster"><p>Henter …</p></div>
         <div class="fm-boks" data-vis-del="registrer" hidden>
-          <div class="fm-konto"><span>Logget inn som <b class="fm-hvem"></b></span><button type="button" class="fm-lenke fm-logg-ut">Logg ut</button></div>
+          <div class="fm-innlogget" role="status"><span class="fm-hake" aria-hidden="true">✓</span><span class="fm-inn-tekst"><b>Du er logget inn</b><small class="fm-hvem"></small></span><button type="button" class="fm-lenke fm-logg-ut">Logg ut</button></div>
           <h3>Registrer klubben som vertskap</h3>
           <form class="skjema fm-skjema" id="fm-klubb-skjema" novalidate>
             <div class="fm-rutenett">
@@ -98,7 +99,7 @@
         </div>
 
         <div data-vis-del="klubb" hidden>
-          <div class="fm-konto"><span><b id="fm-klubb-navn"></b> · <span class="fm-hvem"></span></span><span><button type="button" class="fm-lenke" id="fm-endre-klubb">Endre</button> · <button type="button" class="fm-lenke fm-logg-ut">Logg ut</button></span></div>
+          <div class="fm-innlogget" role="status"><span class="fm-hake" aria-hidden="true">✓</span><span class="fm-inn-tekst"><b>Du er logget inn</b><small><span id="fm-klubb-navn"></span> · <span class="fm-hvem"></span></small></span><span class="fm-inn-knapper"><button type="button" class="fm-lenke" id="fm-endre-klubb">Endre klubben</button><button type="button" class="fm-lenke fm-logg-ut">Logg ut</button></span></div>
           <div class="fm-boks fm-vent" id="fm-klubb-ventende" hidden>
             <h3>Takk! Klubben venter på godkjenning</h3>
             <p>Liv Laga sjekker at klubben er ekte før dere får se spillerkortene. Det tar som regel en dag eller to. Kom tilbake hit og logg inn igjen.</p>
@@ -174,6 +175,7 @@
           <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
           <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
           <li><a href="ny-by.html">Ny by</a></li>
+          <li><a href="fellesskap.html">Vertskap</a></li>
           <li><a href="bli-med.html">Bli med</a></li>
           <li><a href="avisa.html">Avisa</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
@@ -185,6 +187,6 @@
 
   <script src="assets/meny.js?v=20261210"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/formidling.js?v=20261210"></script>
+  <script src="assets/formidling.js?v=20261210b"></script>
 </body>
 </html>

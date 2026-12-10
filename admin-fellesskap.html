@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vertskap og fellesskap – styring – Liv Laga Fotball</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=20261210e">
+  <style>
+    body { background: var(--papir); }
+    .adm { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+    .adm h1 { font-size: 1.8rem; margin: 0 0 .3rem; color: var(--gronn-mork); }
+    .adm-boks { background: #fff; border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.2rem 0; border: 1px solid #dfe5e1; }
+    .adm label { display: grid; gap: .3rem; font-weight: 700; font-size: .9rem; margin-bottom: .7rem; }
+    .adm input, .adm textarea, .adm select { font: inherit; font-weight: 400; padding: .6rem .75rem; border: 1px solid #cfd8d2; border-radius: 10px; }
+    .adm textarea { min-height: 90px; }
+    .adm button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 99px; padding: .55rem 1rem; border: 0; background: var(--gronn-mork); color: #fff; }
+    .adm button.lys { background: #e8eee9; color: var(--gronn-mork); }
+    .adm button.rod { background: #a3341c; }
+    .adm-rad { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .adm-kom { border-top: 1px solid #e6ebe7; padding: .8rem 0; }
+    .adm-kom.skjult { opacity: .55; }
+    .adm-kom p { margin: .2rem 0; white-space: pre-wrap; }
+    .adm-meta { font-size: .8rem; color: var(--tekst-svak); }
+    .adm-flagg { font-size: .72rem; font-weight: 800; background: #f3c96b; color: #0b2e23; border-radius: 4px; padding: .1rem .4rem; margin-left: .3rem; }
+    .adm-status { font-weight: 700; color: var(--gronn-midt); min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <main class="adm">
+    <p><a href="fellesskap.html">← Til Vertskap og fellesskap</a> · <a href="admin-vertskap.html">Klubber</a> · <a href="admin-debatt.html">Debatt i Avisa</a></p>
+    <h1>Vertskap og fellesskap – styring</h1>
+    <p>Her godkjenner Liv Laga privatpersoner, familier, tidligere spillere, ildsjeler, klubbmedlemmer og klubber som vil være vertskap. Godkjenn bare folk du har grunn til å stole på – gjerne etter en prat eller en anbefaling fra en klubb. Liv Laga er ikke megler eller utleier. Bare livlagaasker@gmail.com får tilgang.</p>
+
+    <section class="adm-boks" id="logginn">
+      <h2>Logg inn</h2>
+      <label>E-post<input id="epost" type="email" value="livlagaasker@gmail.com" autocomplete="email"></label>
+      <div class="adm-rad"><button id="send-kode" type="button">Send kode på e-post</button></div>
+      <label style="margin-top:1rem">Koden fra e-posten<input id="kode" inputmode="numeric" autocomplete="one-time-code"></label>
+      <div class="adm-rad"><button id="logg-inn" type="button">Logg inn</button></div>
+      <p class="adm-status" id="status-inn"></p>
+    </section>
+
+    <section class="adm-boks" id="tall" hidden>
+      <h2>Tall</h2>
+      <p id="tall-tekst"></p>
+      <div class="adm-rad"><button id="logg-ut" type="button" class="lys">Logg ut</button></div>
+    </section>
+
+    <section class="adm-boks" id="alle" hidden>
+      <h2>Vertskap</h2>
+      <div id="liste"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    var sb = window.supabase.createClient("https://bukohtyltelhyjbcfopm.supabase.co", "sb_publishable_8GkD3rU5CqvxOcE0OE9TAA_3JE1zeov");
+    var $ = function (id) { return document.getElementById(id); };
+    function vis(inne) { $("logginn").hidden = inne; $("tall").hidden = !inne; $("alle").hidden = !inne; if (inne) last(); }
+    $("send-kode").onclick = async function () {
+      $("status-inn").textContent = "Sender …";
+      var r = await sb.auth.signInWithOtp({ email: $("epost").value.trim(), options: { shouldCreateUser: false } });
+      $("status-inn").textContent = r.error ? r.error.message : "Koden er sendt. Sjekk e-posten.";
+    };
+    $("logg-inn").onclick = async function () {
+      var r = await sb.auth.verifyOtp({ email: $("epost").value.trim(), token: $("kode").value.trim(), type: "email" });
+      if (r.error) { $("status-inn").textContent = r.error.message; return; }
+      vis(true);
+    };
+    $("logg-ut").onclick = async function () { await sb.auth.signOut(); vis(false); };
+
+    function el(tag, cls, tekst) { var e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
+
+    var TILBUD = { hybel: "Hybel", rom: "Rom", bofellesskap: "Bofellesskap", leilighet: "Leilighet", midlertidig: "Midlertidig bosted", mentor: "Mentor", kontakt: "Lokal kontaktperson" };
+    var TYPER = { privatperson: "Privatperson", familie: "Familie", tidligere_spiller: "Tidligere spiller", ildsjel: "Ildsjel", klubbmedlem: "Klubbmedlem", klubb: "Fotballklubb" };
+    async function last() {
+      var t = await sb.rpc("fotball_admin_fellesskap_tall");
+      if (!t.error) {
+        var d = t.data;
+        $("tall-tekst").textContent = d.verter + " vertskap (" + d.godkjente + " godkjent) · " + d.behov + " spillere har lagt inn behov · " + d.klubbehov + " klubbehov · " + d.kontakter + " forespørsler (" + d.ja + " sa ja)";
+      } else { $("tall-tekst").textContent = t.error.message; }
+      var r = await sb.rpc("fotball_admin_verter");
+      var liste = $("liste"); liste.innerHTML = "";
+      if (r.error) { liste.textContent = r.error.message; return; }
+      if (!r.data.length) { liste.textContent = "Ingen har registrert seg som vertskap ennå."; return; }
+      r.data.forEach(function (v) {
+        var d = el("div", "adm-kom");
+        var meta = el("p", "adm-meta", new Date(v.opprettet).toLocaleString("nb-NO") + " · " + v.epost);
+        var f = el("span", "adm-flagg", v.godkjent ? "Godkjent" : "Venter"); if (v.godkjent) f.style.background = "#d6ead0"; meta.appendChild(f);
+        if (!v.aktiv) meta.appendChild(el("span", "adm-flagg", "Pause"));
+        d.appendChild(meta);
+        d.appendChild(el("p", "", v.navn + " (" + (TYPER[v.type] || v.type) + ") – " + v.sted + (v.omrade ? ", " + v.omrade : "")));
+        d.appendChild(el("p", "", "Tilbyr: " + v.tilbud.map(function (x) { return TILBUD[x] || x; }).join(", ")));
+        if (v.om) d.appendChild(el("p", "", v.om));
+        var rad = el("div", "adm-rad");
+        var b1 = el("button", v.godkjent ? "lys" : "", v.godkjent ? "Trekk tilbake godkjenningen" : "Godkjenn som vertskap");
+        b1.onclick = async function () { await sb.from("fotball_verter").update({ godkjent: !v.godkjent }).eq("bruker", v.bruker); last(); };
+        var b2 = el("button", "rod", "Slett");
+        b2.onclick = async function () {
+          if (b2.dataset.sikker !== "1") { b2.dataset.sikker = "1"; b2.textContent = "Trykk igjen for å slette vertskapet"; return; }
+          await sb.from("fotball_verter").delete().eq("bruker", v.bruker); last();
+        };
+        rad.appendChild(b1); rad.appendChild(b2); d.appendChild(rad);
+        liste.appendChild(d);
+      });
+    }
+    sb.auth.getSession().then(function (r) { vis(!!(r.data && r.data.session)); });
+  })();
+  </script>
+</body>
+</html>
