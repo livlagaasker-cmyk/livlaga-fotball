@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Arkivet – styring – Liv Laga Fotball</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=20261210k">
+  <style>
+    body { background: var(--papir); }
+    .adm { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+    .adm h1 { font-size: 1.8rem; margin: 0 0 .3rem; color: var(--gronn-mork); }
+    .adm-boks { background: #fff; border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.2rem 0; border: 1px solid #dfe5e1; }
+    .adm label { display: grid; gap: .3rem; font-weight: 700; font-size: .9rem; margin-bottom: .7rem; }
+    .adm input, .adm textarea, .adm select { font: inherit; font-weight: 400; padding: .6rem .75rem; border: 1px solid #cfd8d2; border-radius: 10px; }
+    .adm textarea { min-height: 90px; }
+    .adm button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 99px; padding: .55rem 1rem; border: 0; background: var(--gronn-mork); color: #fff; }
+    .adm button.lys { background: #e8eee9; color: var(--gronn-mork); }
+    .adm button.rod { background: #a3341c; }
+    .adm-rad { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .adm-kom { border-top: 1px solid #e6ebe7; padding: .8rem 0; }
+    .adm-kom.skjult { opacity: .55; }
+    .adm-kom p { margin: .2rem 0; white-space: pre-wrap; }
+    .adm-meta { font-size: .8rem; color: var(--tekst-svak); }
+    .adm-flagg { font-size: .72rem; font-weight: 800; background: #f3c96b; color: #0b2e23; border-radius: 4px; padding: .1rem .4rem; margin-left: .3rem; }
+    .adm-status { font-weight: 700; color: var(--gronn-midt); min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <main class="adm">
+    <p><a href="arkiv.html">← Til Norsk Fotballarkiv</a> · <a href="admin-debatt.html">Debatt – styring</a></p>
+    <h1>Norsk Fotballarkiv – tips</h1>
+    <p>Her kommer tipsene om ildsjeler, frivillige, historier og spillerreiser. Ingenting vises på klubbkortet før du trykker «Godkjenn». E-posten til den som sendte vises bare her. Bare livlagaasker@gmail.com får tilgang.</p>
+    <section class="adm-boks" id="logginn">
+      <h2>Logg inn</h2>
+      <label>E-post<input id="epost" type="email" value="livlagaasker@gmail.com" autocomplete="email"></label>
+      <div class="adm-rad"><button id="send-kode" type="button">Send kode på e-post</button></div>
+      <label style="margin-top:1rem">Koden fra e-posten<input id="kode" inputmode="numeric" autocomplete="one-time-code"></label>
+      <div class="adm-rad"><button id="logg-inn" type="button">Logg inn</button></div>
+      <p class="adm-status" id="status-inn"></p>
+    </section>
+    <section class="adm-boks" id="alle" hidden>
+      <div class="adm-rad" style="justify-content:space-between"><h2>Tips til arkivet</h2><button id="logg-ut" type="button" class="lys">Logg ut</button></div>
+      <div id="liste"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    var sb = window.supabase.createClient("https://bukohtyltelhyjbcfopm.supabase.co", "sb_publishable_8GkD3rU5CqvxOcE0OE9TAA_3JE1zeov");
+    var $ = function (id) { return document.getElementById(id); };
+    var KLUBB = {"bodo-glimt": "Bodø/Glimt", "viking": "Viking", "rosenborg": "Rosenborg", "lillestrom": "Lillestrøm", "tromso": "Tromsø", "molde": "Molde", "brann": "Brann", "sarpsborg-08": "Sarpsborg 08", "fredrikstad": "Fredrikstad", "kfum-oslo": "KFUM Oslo", "valerenga": "Vålerenga", "hamkam": "HamKam", "sandefjord": "Sandefjord", "kristiansund": "Kristiansund", "stromsgodset": "Strømsgodset", "haugesund": "Haugesund", "kongsvinger": "Kongsvinger", "stabaek": "Stabæk", "hodd": "Hødd", "odd": "Odd", "bryne": "Bryne", "egersund": "Egersund", "lyn": "Lyn", "ranheim": "Ranheim", "sandnes-ulf": "Sandnes Ulf", "strommen": "Strømmen", "moss": "Moss", "sogndal": "Sogndal", "aalesund": "Aalesund", "start": "Start", "jerv": "Jerv", "eidsvold-turn": "Eidsvold Turn", "annen": "Annen klubb"};
+    var TYPER = { ildsjel: "Ildsjelkort", frivillig: "Frivillighetskort", historie: "Historiekort", spiller: "Spillerkort", annet: "Annet" };
+    function vis(inne) { $("logginn").hidden = inne; $("alle").hidden = !inne; if (inne) last(); }
+    $("send-kode").onclick = async function () {
+      $("status-inn").textContent = "Sender …";
+      var r = await sb.auth.signInWithOtp({ email: $("epost").value.trim(), options: { shouldCreateUser: false } });
+      $("status-inn").textContent = r.error ? r.error.message : "Koden er sendt. Sjekk e-posten.";
+    };
+    $("logg-inn").onclick = async function () {
+      var r = await sb.auth.verifyOtp({ email: $("epost").value.trim(), token: $("kode").value.trim(), type: "email" });
+      if (r.error) { $("status-inn").textContent = r.error.message; return; }
+      vis(true);
+    };
+    $("logg-ut").onclick = async function () { await sb.auth.signOut(); vis(false); };
+    async function last() {
+      var r = await sb.rpc("fotball_admin_arkiv");
+      var liste = $("liste"); liste.innerHTML = "";
+      if (r.error) { liste.textContent = r.error.message; return; }
+      if (!r.data.length) { liste.textContent = "Ingen tips ennå."; return; }
+      r.data.forEach(function (t) {
+        var d = document.createElement("div"); d.className = "adm-kom" + (t.godkjent ? "" : " skjult");
+        var meta = document.createElement("p"); meta.className = "adm-meta";
+        meta.textContent = (KLUBB[t.klubb] || t.klubb) + " · " + (TYPER[t.type] || t.type) + " · " + new Date(t.opprettet).toLocaleString("nb-NO") + " · fra " + t.innsender + (t.kontakt ? " (" + t.kontakt + ")" : "");
+        var f = document.createElement("span"); f.className = "adm-flagg"; f.textContent = t.godkjent ? "Vises på kortet" : "Venter"; meta.appendChild(f);
+        var h = document.createElement("p"); h.style.fontWeight = "800"; h.textContent = t.tittel;
+        var tx = document.createElement("p"); tx.textContent = t.tekst;
+        var rad = document.createElement("div"); rad.className = "adm-rad";
+        var b1 = document.createElement("button"); b1.className = t.godkjent ? "lys" : ""; b1.textContent = t.godkjent ? "Skjul igjen" : "Godkjenn";
+        b1.onclick = async function () { await sb.rpc("fotball_admin_arkiv_godkjenn", { p_id: t.id, p_godkjent: !t.godkjent }); last(); };
+        var b2 = document.createElement("button"); b2.className = "rod"; b2.textContent = "Slett";
+        b2.onclick = async function () {
+          if (b2.dataset.sikker !== "1") { b2.dataset.sikker = "1"; b2.textContent = "Trykk igjen for å slette"; return; }
+          await sb.rpc("fotball_admin_arkiv_slett", { p_id: t.id }); last();
+        };
+        rad.appendChild(b1); rad.appendChild(b2);
+        if (t.klubb !== "annen") { var a = document.createElement("a"); a.href = "arkiv-" + t.klubb + ".html"; a.textContent = "Se klubbkortet"; rad.appendChild(a); }
+        d.appendChild(meta); d.appendChild(h); d.appendChild(tx); d.appendChild(rad);
+        liste.appendChild(d);
+      });
+    }
+    sb.auth.getSession().then(function (r) { vis(!!(r.data && r.data.session)); });
+  })();
+  </script>
+</body>
+</html>
