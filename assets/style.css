@@ -907,3 +907,30 @@ p { margin: 0 0 1em; }
 .fm-snarvei-rad span { color: var(--tekst); font-size: .95rem; }
 @media (max-width: 760px) { .fm-snarvei-rad { grid-template-columns: 1fr; } }
 .fm-steg li { align-content: start; }
+/* Tydelig «Du er logget inn» (forslag 10.12.2026) */
+.fm-innlogget { display: flex; align-items: center; gap: .8rem; background: var(--gronn-lysere); border: 2px solid #9fcd93; border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1rem; scroll-margin-top: 90px; }
+.fm-hake { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--gronn-midt); color: #fff; font-weight: 800; font-size: 1.2rem; display: grid; place-items: center; }
+.fm-inn-tekst { display: grid; flex: 1; min-width: 0; }
+.fm-inn-tekst b { color: var(--gronn-mork); font-size: 1.08rem; }
+.fm-inn-tekst small { color: var(--tekst-svak); overflow-wrap: anywhere; }
+.fm-inn-knapper { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: flex-end; }
+.fm-innlogget.fm-ny { animation: fm-ny 1.6s ease-out; }
+@keyframes fm-ny { 0% { box-shadow: 0 0 0 0 rgba(47,143,62,.55); } 100% { box-shadow: 0 0 0 14px rgba(47,143,62,0); } }
+@media (prefers-reduced-motion: reduce) { .fm-innlogget.fm-ny { animation: none; } }
+.fm-innlogget { flex-wrap: wrap; }
+.fm-inn-tekst { flex: 1 1 11rem; }
+.fm-inn-knapper { margin-left: auto; }
+@media (max-width: 560px) { .fm-inn-knapper { flex-basis: 100%; justify-content: flex-start; padding-left: 3rem; } }
+/* Menyen med 11 punkter: ingen ord brytes på PC */
+@media (min-width: 1101px) {
+  .logo { flex: none; }
+  .meny a { white-space: nowrap; }
+}
+@media (min-width: 1101px) and (max-width: 1340px) {
+  .meny ul { gap: .05rem; }
+  .meny a { padding: .5rem .6rem; font-size: .94rem; }
+}
+@media (min-width: 1101px) and (max-width: 1180px) {
+  .meny a { padding: .5rem .45rem; font-size: .9rem; }
+  .logo-navn strong { font-size: 1.3rem; }
+}

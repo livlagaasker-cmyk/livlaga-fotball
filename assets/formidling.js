@@ -1,6 +1,16 @@
 /* Liv Laga Fotball – spillere som flytter (deltakere) og klubber (vertskap).
    Samme Liv Laga-konto (e-post og kode). Data i Supabase med radsikkerhet. */
 (function () {
+  var nyInnlogget = false;
+  function visInnlogget() {
+    if (!nyInnlogget) return;
+    nyInnlogget = false;
+    var el = Array.prototype.filter.call(document.querySelectorAll(".fm-innlogget"), function (e) { return e.offsetParent; })[0];
+    if (!el) return;
+    var b = el.querySelector("b"); if (b) b.textContent = "Du er logget inn – velkommen!";
+    el.classList.add("fm-ny");
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   var rot = document.getElementById("fm");
   if (!rot || !window.supabase) return;
   var SIDE = rot.getAttribute("data-side"); // "spiller" eller "klubb"
@@ -44,6 +54,7 @@
       this.disabled = false;
       if (r.error) return status($("#fm-inn-status"), feil(r.error), false);
       status($("#fm-inn-status"), "");
+      nyInnlogget = true;
     });
     $$(".fm-logg-ut").forEach(function (b) { b.addEventListener("click", function () { sb.auth.signOut(); }); });
   }
@@ -71,6 +82,7 @@
     kort = r.data || null;
     fyllSkjema(kort);
     vis("spiller");
+    visInnlogget();
     $("#fm-slett").hidden = !kort;
     oppdaterSynlig();
     visInnboks();
@@ -185,11 +197,12 @@
     klubb = r.data || null;
     var f = $("#fm-klubb-skjema");
     if (klubb) ["navn", "sted", "kontaktperson", "rolle", "lag", "om"].forEach(function (n) { if (klubb[n] != null) f.elements[n].value = klubb[n]; });
-    if (!klubb) { vis("registrer"); return; }
+    if (!klubb) { vis("registrer"); visInnlogget(); return; }
     $("#fm-klubb-navn").textContent = klubb.navn;
     $("#fm-klubb-ventende").hidden = klubb.godkjent;
     $("#fm-klubb-godkjent").hidden = !klubb.godkjent;
     vis("klubb");
+    visInnlogget();
     if (klubb.godkjent) {
       var s = $("#fm-sok-sted"); if (!s.value) s.value = klubb.sted;
       await visSendt();

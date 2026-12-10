@@ -1,0 +1,56 @@
+/* Liv Laga Fotball – Vertskap og fellesskap (bygger på fm-klassene i style.css) */
+.fs-verdier { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
+.fs-verdier span { background: var(--gronn-lysere); color: var(--gronn-mork); font-weight: 700; font-size: .88rem; border-radius: 999px; padding: .3rem .8rem; }
+.fs-finn { background: var(--gronn-mork); color: #fff; border-radius: 18px; padding: 1.8rem 1.8rem 1.6rem; }
+.fs-finn-tittel { color: var(--gronn-lys); font-weight: 700; margin: 0 0 .8rem; }
+.fs-finn ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.fs-finn li { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; }
+.fs-finn li::before { content: "✓ "; color: var(--gronn-lys); }
+.fs-finn-slagord { font-family: var(--hand); font-size: 1.8rem; color: var(--gronn-lys); margin: 1.2rem 0 0; }
+.fs-roller { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.4rem; }
+.fs-rolle { background: var(--hvit); border: 1px solid #dfe5e1; border-radius: 16px; padding: 1.3rem 1.3rem 1rem; }
+.fs-rolle h3 { margin: .4rem 0 .3rem; font-size: 1.35rem; }
+.fs-rolle p { margin: 0 0 .5rem; color: var(--tekst-svak); }
+.fs-rolle ul { padding-left: 1.1rem; margin: 0; display: grid; gap: .3rem; font-size: .96rem; }
+.fs-ikon { font-size: 1.8rem; }
+.fs-viktig { background: #fff8e6; border: 2px solid #f3c96b; border-radius: 16px; padding: 1.5rem 1.6rem; }
+.fs-viktig h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.fs-rad { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.fs-faner { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.fs-faner button { font: inherit; font-weight: 700; border: 2px solid var(--gronn-midt); background: #fff; color: var(--gronn-mork); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.fs-faner button[aria-selected="true"] { background: var(--gronn-mork); border-color: var(--gronn-mork); color: #fff; }
+#fs [hidden], .fs-kode[hidden] { display: none !important; }
+.fs-inn .fs-kode, .fm-inn .fs-kode { display: grid; gap: 1rem; }
+.fs-kort-linje { background: var(--papir); border-radius: 12px; padding: .7rem .9rem; margin: .2rem 0 .8rem; }
+.fs-sok { grid-template-columns: 2fr 1fr auto; }
+#fs-finn-spiller { grid-template-columns: 1fr auto; }
+.fs-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.fs-liste > .fm-tom { grid-column: 1 / -1; }
+.fs-person { border: 1px solid #dfe5e1; border-radius: 16px; overflow: hidden; background: #fff; display: grid; gap: .5rem; align-content: start; padding-bottom: 1rem; box-shadow: 0 6px 18px rgba(11,46,35,.07); }
+.fs-person > :not(.fs-person-topp) { margin-left: 1rem; margin-right: 1rem; }
+.fs-person p { margin-top: 0; margin-bottom: 0; }
+.fs-person-topp { background: linear-gradient(150deg, var(--gronn-midt), var(--gronn-mork)); color: #fff; padding: .9rem 1rem .8rem; }
+.fs-person-topp h4 { color: #fff; margin: .3rem 0 .15rem; font-size: 1.25rem; }
+.fs-type { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gronn-lys); color: var(--gronn-mork); border-radius: 4px; padding: .15rem .45rem; }
+.fs-sted { margin: 0; font-size: .92rem; color: var(--gronn-lysere); }
+.fs-lapp .fs-sted { color: var(--tekst-svak); }
+.fs-om { font-size: .95rem; color: var(--tekst-svak); white-space: pre-wrap; }
+.fs-chip-lys { background: #eef1ef !important; color: var(--tekst-svak) !important; }
+.fs-person .knapp { border: 0; cursor: pointer; font-family: inherit; justify-self: start; }
+.fs-kontakt-boks { display: grid; gap: .6rem; }
+.fs-behovrad { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem; align-items: center; }
+.fs-behovrad input[type=text], .fs-behovrad input:not([type]) { font: inherit; padding: .6rem .8rem; border: 1px solid #cfd8d2; border-radius: var(--radius); }
+.fs-tavle { display: grid; gap: .8rem; margin-top: .6rem; }
+.fs-lapp { background: #fffdf6; border: 1px solid #ece3c7; border-radius: 4px; padding: .9rem 1rem; box-shadow: 0 3px 8px rgba(0,0,0,.06); transform: rotate(-.4deg); }
+.fs-lapp:nth-child(even) { transform: rotate(.5deg); }
+.fs-lapp h4 { margin: 0; font-size: 1.1rem; color: var(--gronn-mork); }
+.fs-lapp p { margin: .35rem 0 0; }
+@media (max-width: 860px) {
+  .fs-roller { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .fs-sok, #fs-finn-spiller { grid-template-columns: 1fr; }
+  .fs-sok .knapp { justify-self: stretch; justify-content: center; }
+  .fs-behovrad { grid-template-columns: 1fr; gap: .3rem; }
+  .fs-faner button { flex: 1 1 100%; }
+}
