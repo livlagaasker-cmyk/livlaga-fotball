@@ -956,3 +956,112 @@ p { margin: 0 0 1em; }
 .avis-punkter li::marker { color: var(--gronn-midt); }
 .db-intro { font-weight: 600; margin: 0 0 .6rem; }
 .db-sporsmal { margin: 0 0 1.2rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
+
+/* ===== Levende sider (10.12.2026) ===== */
+body.avis-preg { --serif: "Libre Baskerville", Georgia, "Times New Roman", serif; }
+body.avis-preg main .seksjon h2, body.avis-preg .sidetopp h1 { font-family: var(--serif); letter-spacing: -.015em; }
+body.avis-preg main .seksjon h2 { line-height: 1.15; }
+
+/* Rullegardin: teksten rulles ned i fast tempo når den kommer fram */
+html.js-rull .rull { clip-path: inset(0 0 100% 0); opacity: .12; }
+html.js-rull .rull.rull-pa { animation: rull-ned var(--rull-tid, .6s) cubic-bezier(.25, .7, .3, 1) forwards; }
+@keyframes rull-ned {
+  0% { clip-path: inset(0 0 100% 0); opacity: .12; transform: translateY(-5px); }
+  100% { clip-path: inset(-80px -80px -80px -80px); opacity: 1; transform: none; }
+}
+html.js-rull h2.rull .ord, html.js-rull h2.rull-pa .ord { display: inline-block; }
+html.js-rull h2.rull-pa .ord { animation: ord-opp .6s cubic-bezier(.2, .8, .3, 1.25) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes ord-opp { 0% { transform: translateY(.5em); opacity: 0; } 100% { transform: none; opacity: 1; } }
+html.js-rull .rull-pa .nr { animation: nr-pop .5s .25s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes nr-pop { 0% { transform: scale(.3); } 100% { transform: scale(1); } }
+
+/* Forsiden: navnet glimter, filmen står øverst, merket går rundt */
+.helt h1 {
+  background: linear-gradient(110deg, #fff 0%, #fff 38%, #f3c96b 47%, #e9f4e4 53%, #fff 62%, #fff 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: glans 7s ease-in-out infinite;
+}
+.helt h1 em {
+  background: linear-gradient(110deg, #a9d49e 0%, #a9d49e 38%, #ffffff 50%, #a9d49e 62%, #a9d49e 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: glans 7s ease-in-out .9s infinite;
+}
+@keyframes glans { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0% 0; } }
+.helt .wrap:has(.helt-film) { grid-template-columns: 1fr 1.1fr; gap: 2.6rem; padding: 3.2rem 0 3.6rem; }
+.helt-film { position: relative; }
+.helt-film .film { box-shadow: 0 30px 60px rgba(0,0,0,.45); border: 3px solid rgba(255,255,255,.14); }
+.film-merke-tekst { position: absolute; right: .8rem; bottom: .8rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 6px; background: rgba(11,46,35,.78); color: #fff; }
+.merke-levende { position: absolute; left: -46px; bottom: -70px; width: 175px; z-index: 2; }
+.merke-levende svg, .helt-bilde .merke-levende svg { width: 100%; height: auto; margin: 0; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); }
+.merke-ring { transform-origin: 200px 200px; transform-box: view-box; animation: ring-rundt 32s linear infinite; }
+@keyframes ring-rundt { to { transform: rotate(360deg); } }
+.helt-film .hand-sitat { margin: 1.4rem 0 0 auto; padding-left: 140px; text-align: right; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.musikk-seksjon .film-wrap { grid-template-columns: 1fr; }
+.musikk-seksjon .film-tekst { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.6rem; align-items: center; }
+.musikk-seksjon .film-tekst > * { grid-column: 1; }
+.musikk-seksjon .film-musikk { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+@media (max-width: 860px) {
+  .helt .wrap:has(.helt-film) { grid-template-columns: 1fr; padding: 2.4rem 0 3rem; gap: 1.8rem; }
+  .merke-levende { width: 118px; left: -6px; bottom: -58px; }
+  .helt-bilde .merke-levende svg { width: 100%; }
+  .helt-film .hand-sitat { padding-left: 110px; margin-top: .9rem; }
+  .musikk-seksjon .film-tekst { grid-template-columns: 1fr; }
+  .musikk-seksjon .film-musikk { grid-column: 1; grid-row: auto; margin-top: 1.2rem; }
+}
+
+/* Hvem er Liv Laga Fotball – som en avisside */
+.avis-hjem { background: #f7f4ec; color: var(--tekst); }
+.avis-hjem-linje { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 3px double var(--gronn-mork); border-bottom: 1px solid var(--gronn-mork); padding: .45rem 0; font-size: .74rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gronn-mork); }
+.avis-hjem-stikk { margin: 1.6rem 0 .4rem; font-size: .8rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--gronn-midt); }
+.avis-hjem .avis-hjem-tittel { font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.07; color: var(--gronn-mork); margin: 0 0 1.4rem; max-width: 20ch; }
+.avis-hjem-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2.6rem; align-items: start; border-top: 1px solid #d9d3c4; padding-top: 1.6rem; }
+.avis-hjem-tekst { column-count: 2; column-gap: 2.2rem; column-rule: 1px solid #d9d3c4; font-family: var(--serif); font-size: 1rem; line-height: 1.75; }
+.avis-hjem-tekst p { margin: 0 0 1rem; break-inside: avoid-column; }
+.avis-hjem-tekst strong { color: var(--gronn-mork); }
+.avis-hjem-sitat { column-span: all; margin: .6rem 0 1.4rem; padding: 1rem 0; border-top: 3px solid var(--gronn-mork); border-bottom: 1px solid var(--gronn-mork); font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.35; text-align: center; color: var(--gronn-mork); }
+.avis-hjem-tekst .knapper { column-span: all; font-family: var(--font); }
+.knapp-ramme-mork { border: 2px solid var(--gronn-mork); color: var(--gronn-mork); background: transparent; }
+.knapp-ramme-mork:hover { background: var(--gronn-mork); color: #fff; }
+.avis-hjem-boks { background: #fff; border-top: 4px solid var(--gronn-mork); padding: 1.2rem 1.3rem 1.3rem; box-shadow: 0 1px 0 #d9d3c4; }
+.avis-hjem-boks p { margin: 0 0 .8rem; }
+.avis-hjem-boks-tittel { font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gronn-midt); }
+.avis-hjem-uthevet { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; line-height: 1.2; color: var(--gronn-mork); }
+@media (max-width: 900px) { .avis-hjem-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .avis-hjem-tekst { column-count: 1; } }
+
+/* Vår filosofi: maskotene løper inn øverst */
+.lek-topp { overflow: hidden; }
+.lek-topp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.sidetopp p.lek-topp-hand { font-family: var(--hand); font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--gronn-lys); margin-top: 1rem !important; transform: rotate(-3deg); }
+.lek-lop { position: relative; margin: 0; }
+.lek-lop img { display: block; width: 100%; max-width: 520px; height: auto; margin-left: auto; position: relative; z-index: 1;
+  animation: lek-inn 1.7s cubic-bezier(.3, .7, .4, 1) both, lek-hopp 3.4s ease-in-out 2s infinite; }
+.lek-skygge { position: absolute; left: 18%; right: 12%; bottom: 2%; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.35), transparent); animation: skygge 3.4s ease-in-out 2s infinite; }
+@keyframes lek-inn {
+  0% { transform: translate(-90px, 0); opacity: 0; }
+  12% { transform: translate(-78px, -12px); opacity: 1; }
+  25% { transform: translate(-64px, 0); }
+  37% { transform: translate(-50px, -12px); }
+  50% { transform: translate(-36px, 0); }
+  62% { transform: translate(-24px, -10px); }
+  75% { transform: translate(-12px, 0); }
+  87% { transform: translate(-5px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes lek-hopp { 0%, 66%, 100% { transform: translateY(0); } 74% { transform: translateY(-12px); } 82% { transform: translateY(0); } 89% { transform: translateY(-6px); } }
+@keyframes skygge { 0%, 66%, 100% { transform: scaleX(1); opacity: 1; } 74% { transform: scaleX(.85); opacity: .7; } 82% { transform: scaleX(1); opacity: 1; } }
+@media (max-width: 760px) { .lek-topp-wrap { grid-template-columns: 1fr; } .lek-lop img { max-width: 380px; margin: 0 auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .merke-ring, .lek-lop img, .lek-skygge { animation: none; }
+  .helt h1, .helt h1 em { animation: none; }
+}
+
+/* Slik drives vi: veikartet tegnes steg for steg */
+.veikart li { position: relative; overflow: hidden; }
+html.js-rull .veikart li::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--gronn-lys), #f3c96b); transition: width .9s .35s cubic-bezier(.3,.7,.3,1); }
+html.js-rull .veikart li.rull-pa::before { width: 100%; }
+html.js-rull .veikart li.rull-pa { box-shadow: 0 0 0 1px rgba(169,212,158,.35), 0 12px 28px rgba(0,0,0,.18); }
+body.avis-preg .verdi, body.avis-preg .kort { transition: transform .25s ease, box-shadow .25s ease; }
+body.avis-preg .verdi:hover, body.avis-preg .kort:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(11,46,35,.14); }
+@media (prefers-reduced-motion: reduce) { body.avis-preg .verdi:hover, body.avis-preg .kort:hover { transform: none; } }
