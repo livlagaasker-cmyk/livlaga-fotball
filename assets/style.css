@@ -776,3 +776,31 @@ p { margin: 0 0 1em; }
 .avis-roller { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .4rem; }
 .avis-roller li { font-size: .92rem; padding-left: 1.1rem; position: relative; }
 .avis-roller li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--gronn-midt); }
+
+/* ===== Debatt: åpne kommentarer i Avisa ===== */
+.avis-debatt { max-width: 760px; margin: 2.6rem 0 0; padding: 1.6rem 1.6rem 1.4rem; background: var(--hvit); border-top: 4px solid var(--gronn-mork); }
+.avis-debatt h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--gronn-mork); margin: 0 0 .3rem; }
+.db-antall { font-size: .85rem; color: var(--tekst-svak); margin: 0 0 1.1rem; }
+.db-liste { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: .9rem; }
+.db-kom { padding: .9rem 1rem; background: var(--papir); border-radius: 10px; border-left: 3px solid #d9d3c4; }
+.db-kom.db-ll { border-left-color: var(--gronn-midt); background: #eef6eb; }
+.db-kom.db-sporsmal { border-left: 0; background: var(--gronn-mork); color: #fff; }
+.db-sporsmal .db-topp span { color: #a9d49e; }
+.db-sporsmal .db-tekst { font-family: var(--serif); font-size: 1.15rem; }
+.db-merke { font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #f3c96b; margin: 0 0 .3rem; }
+.db-topp { margin: 0 0 .35rem; font-size: .88rem; }
+.db-topp span { color: var(--tekst-svak); }
+.db-tekst { margin: 0 0 .4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.db-rapporter { font: inherit; font-size: .75rem; color: var(--tekst-svak); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.db-rapporter:disabled { text-decoration: none; cursor: default; }
+.db-skjema { display: grid; gap: .7rem; }
+.db-skjema label { display: grid; gap: .3rem; font-weight: 700; font-size: .9rem; }
+.db-skjema input, .db-skjema textarea { font: inherit; font-weight: 400; padding: .65rem .8rem; border: 1px solid #cfd8d2; border-radius: 10px; background: #fff; }
+.db-skjema textarea { min-height: 120px; resize: vertical; }
+.db-felle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.db-rad { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.db-teller { font-size: .78rem; color: var(--tekst-svak); }
+.db-regler { font-size: .8rem; color: var(--tekst-svak); margin: 0; }
+.db-svar { font-weight: 700; color: var(--gronn-midt); margin: 0; min-height: 1.2em; }
+.db-skjema .knapp { justify-self: start; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 560px) { .avis-debatt { padding: 1.2rem 1rem; margin-left: -.4rem; margin-right: -.4rem; } }
