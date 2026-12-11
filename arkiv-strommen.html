@@ -11,12 +11,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261210k">
-  <link rel="stylesheet" href="stil/meny.css?v=20261210">
-  <link rel="stylesheet" href="stil/bane.css?v=20261211b">
+  <link rel="stylesheet" href="stil/meny.css?v=20261211">
+  <link rel="stylesheet" href="stil/bane.css?v=20261211c">
+  <link rel="stylesheet" href="stil/typografi.css?v=20261211">
   <script src="stil/skrivemaskin.js?v=20261211" defer></script>
-  <link rel="stylesheet" href="stil/arkiv.css?v=20261210b">
+  <link rel="stylesheet" href="stil/arkiv.css?v=20261211">
   <link rel="canonical" href="https://livlagafotball.no/arkiv-strommen.html">
 </head>
 <body>
@@ -43,7 +44,7 @@
         <li><a href="fellesskap.html">Vertskap</a></li>
         <li><a href="bli-med.html">Velkommen inn</a></li>
         <li><a href="avisa.html">Avisa</a></li>
-        <li><a href="arkiv.html">Arkivet</a></li>
+        <li><a href="arkiv.html">Klubbene</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
       </nav>
@@ -53,16 +54,36 @@
   <main id="innhold">
     <section class="ar-klubb-helt" style="--k1:#d0112b">
       <div class="wrap">
-        <nav class="ar-sti" aria-label="Brødsmuler"><a href="arkiv.html">Norsk Fotballarkiv</a> <span aria-hidden="true">›</span> <a href="arkiv.html#klubbene">OBOS-ligaen</a> <span aria-hidden="true">›</span> <span>Strømmen</span></nav>
+        <nav class="ar-sti" aria-label="Brødsmuler"><a href="arkiv.html">Klubbene</a> <span aria-hidden="true">›</span> <a href="arkiv.html#klubbene">OBOS-ligaen</a> <span aria-hidden="true">›</span> <span>Strømmen</span></nav>
         <div class="ar-klubb-wrap">
           <div class="ar-klubb-kort"><div class="ar-kort ar-kort-stor" style="--k1:#d0112b;--k2:#ffffff" data-div="OBOS-ligaen">
   <span class="ar-kort-topp"><span class="ar-nr">Nr. 26</span><span class="ar-div">OBOS-ligaen</span></span>
-  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 200" role="img" aria-label="Drakt i klubbens farger">
-  <defs><clipPath id="tstrommen"><path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z"/></clipPath></defs>
-  <path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z" fill="#d0112b" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-  <g clip-path="url(#tstrommen)"><path d="M34 62 L54 92 L74 80 L70 30 Z M206 62 L186 92 L166 80 L170 30 Z" fill="#ffffff" opacity=".18"/></g>
-  <path d="M98 18 Q120 34 142 18 L138 14 Q120 26 102 14 Z" fill="#ffffff"/>
-  <path d="M40 70 L54 92 M200 70 L186 92" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 240" role="img" aria-label="Drakt i klubbens farger">
+  <defs>
+    <clipPath id="tstrommen"><path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z"/></clipPath>
+    <linearGradient id="tstrommens" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="tstrommenv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+    <pattern id="tstrommenp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#fff" opacity=".05"/></pattern>
+    <pattern id="tstrommenm" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0 L16 8 L8 16 L0 8 Z M8 4 L12 8 L8 12 L4 8 Z" fill="#000" opacity=".09"/></pattern>
+  </defs>
+  <ellipse cx="120" cy="226" rx="70" ry="6" fill="#000" opacity=".18"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="#d0112b"/>
+  <g clip-path="url(#tstrommen)">
+    
+    <rect width="240" height="240" fill="url(#tstrommenp)"/>
+    <path d="M36 58 L18 92 C28 99 40 104 52 106 L62 88 C60 74 56 62 50 52 Z" fill="#000" opacity=".06"/><path d="M204 58 L222 92 C212 99 200 104 188 106 L178 88 C180 74 184 62 190 52 Z" fill="#000" opacity=".08"/>
+    <path d="M18 92 C28 99 40 104 52 106 L55 99 C43 97 31 92 22 86 Z" fill="#ffffff"/>
+    <path d="M222 92 C212 99 200 104 188 106 L185 99 C197 97 209 92 218 86 Z" fill="#ffffff"/>
+    <path d="M62 88 L66 120 L63 214 L70 214 L72 120 Z M178 88 L174 120 L177 214 L170 214 L168 120 Z" fill="#000" opacity=".07"/>
+    <path d="M50 52 C56 62 60 74 62 88 M190 52 C184 62 180 74 178 88" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/>
+    <path d="M70 120 C82 140 84 180 80 212 L92 212 C94 180 90 140 78 118 Z M170 120 C158 140 156 180 160 212 L148 212 C146 180 150 140 162 118 Z" fill="#000" opacity=".035"/>
+    <rect width="240" height="240" fill="url(#tstrommens)"/>
+    <rect width="240" height="240" fill="url(#tstrommenv)"/>
+  </g>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26 L150 28 C143 41 133 49 120 49 C107 49 97 41 90 28 Z" fill="#ffffff"/>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>
+  <path d="M104 30 C109 36 114 38 120 38 C126 38 131 36 136 30 C131 33 126 34 120 34 C114 34 109 33 104 30 Z" fill="#000" opacity=".28"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/>
   
   
 </svg></span>
@@ -144,12 +165,32 @@
         <div class="ar-div-hode"><h2>Utforsk videre</h2><p>Fra klubb til klubb. Fra historie til historie.</p></div>
         <div class="ar-rutenett ar-rutenett-lite"><a class="ar-kort" href="arkiv-sogndal.html" style="--k1:#111111;--k2:#111111" data-div="OBOS-ligaen">
   <span class="ar-kort-topp"><span class="ar-nr">Nr. 28</span><span class="ar-div">OBOS-ligaen</span></span>
-  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 200" role="img" aria-label="Drakt i klubbens farger">
-  <defs><clipPath id="tsogndal"><path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z"/></clipPath></defs>
-  <path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z" fill="#ffffff" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-  <g clip-path="url(#tsogndal)"><path d="M34 62 L54 92 L74 80 L70 30 Z M206 62 L186 92 L166 80 L170 30 Z" fill="#111111" opacity=".18"/></g>
-  <path d="M98 18 Q120 34 142 18 L138 14 Q120 26 102 14 Z" fill="#111111"/>
-  <path d="M40 70 L54 92 M200 70 L186 92" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 240" role="img" aria-label="Drakt i klubbens farger">
+  <defs>
+    <clipPath id="tsogndal"><path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z"/></clipPath>
+    <linearGradient id="tsogndals" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="tsogndalv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+    <pattern id="tsogndalp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#000" opacity=".035"/></pattern>
+    <pattern id="tsogndalm" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0 L16 8 L8 16 L0 8 Z M8 4 L12 8 L8 12 L4 8 Z" fill="#000" opacity=".09"/></pattern>
+  </defs>
+  <ellipse cx="120" cy="226" rx="70" ry="6" fill="#000" opacity=".18"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="#ffffff"/>
+  <g clip-path="url(#tsogndal)">
+    
+    <rect width="240" height="240" fill="url(#tsogndalp)"/>
+    <path d="M36 58 L18 92 C28 99 40 104 52 106 L62 88 C60 74 56 62 50 52 Z" fill="#000" opacity=".06"/><path d="M204 58 L222 92 C212 99 200 104 188 106 L178 88 C180 74 184 62 190 52 Z" fill="#000" opacity=".08"/>
+    <path d="M18 92 C28 99 40 104 52 106 L55 99 C43 97 31 92 22 86 Z" fill="#111111"/>
+    <path d="M222 92 C212 99 200 104 188 106 L185 99 C197 97 209 92 218 86 Z" fill="#111111"/>
+    <path d="M62 88 L66 120 L63 214 L70 214 L72 120 Z M178 88 L174 120 L177 214 L170 214 L168 120 Z" fill="#000" opacity=".07"/>
+    <path d="M50 52 C56 62 60 74 62 88 M190 52 C184 62 180 74 178 88" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/>
+    <path d="M70 120 C82 140 84 180 80 212 L92 212 C94 180 90 140 78 118 Z M170 120 C158 140 156 180 160 212 L148 212 C146 180 150 140 162 118 Z" fill="#000" opacity=".035"/>
+    <rect width="240" height="240" fill="url(#tsogndals)"/>
+    <rect width="240" height="240" fill="url(#tsogndalv)"/>
+  </g>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26 L150 28 C143 41 133 49 120 49 C107 49 97 41 90 28 Z" fill="#111111"/>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>
+  <path d="M104 30 C109 36 114 38 120 38 C126 38 131 36 136 30 C131 33 126 34 120 34 C114 34 109 33 104 30 Z" fill="#000" opacity=".28"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>
   
   
 </svg></span>
@@ -159,12 +200,32 @@
   
 </a><a class="ar-kort" href="arkiv-aalesund.html" style="--k1:#f08a1c;--k2:#1f3f8f" data-div="OBOS-ligaen">
   <span class="ar-kort-topp"><span class="ar-nr">Nr. 29</span><span class="ar-div">OBOS-ligaen</span></span>
-  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 200" role="img" aria-label="Drakt i klubbens farger">
-  <defs><clipPath id="taalesund"><path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z"/></clipPath></defs>
-  <path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z" fill="#f08a1c" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-  <g clip-path="url(#taalesund)"><path d="M34 62 L54 92 L74 80 L70 30 Z M206 62 L186 92 L166 80 L170 30 Z" fill="#1f3f8f" opacity=".18"/></g>
-  <path d="M98 18 Q120 34 142 18 L138 14 Q120 26 102 14 Z" fill="#1f3f8f"/>
-  <path d="M40 70 L54 92 M200 70 L186 92" stroke="#1f3f8f" stroke-width="5" stroke-linecap="round"/>
+  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 240" role="img" aria-label="Drakt i klubbens farger">
+  <defs>
+    <clipPath id="taalesund"><path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z"/></clipPath>
+    <linearGradient id="taalesunds" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="taalesundv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+    <pattern id="taalesundp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#fff" opacity=".05"/></pattern>
+    <pattern id="taalesundm" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0 L16 8 L8 16 L0 8 Z M8 4 L12 8 L8 12 L4 8 Z" fill="#000" opacity=".09"/></pattern>
+  </defs>
+  <ellipse cx="120" cy="226" rx="70" ry="6" fill="#000" opacity=".18"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="#f08a1c"/>
+  <g clip-path="url(#taalesund)">
+    
+    <rect width="240" height="240" fill="url(#taalesundp)"/>
+    <path d="M36 58 L18 92 C28 99 40 104 52 106 L62 88 C60 74 56 62 50 52 Z" fill="#000" opacity=".06"/><path d="M204 58 L222 92 C212 99 200 104 188 106 L178 88 C180 74 184 62 190 52 Z" fill="#000" opacity=".08"/>
+    <path d="M18 92 C28 99 40 104 52 106 L55 99 C43 97 31 92 22 86 Z" fill="#1f3f8f"/>
+    <path d="M222 92 C212 99 200 104 188 106 L185 99 C197 97 209 92 218 86 Z" fill="#1f3f8f"/>
+    <path d="M62 88 L66 120 L63 214 L70 214 L72 120 Z M178 88 L174 120 L177 214 L170 214 L168 120 Z" fill="#000" opacity=".07"/>
+    <path d="M50 52 C56 62 60 74 62 88 M190 52 C184 62 180 74 178 88" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/>
+    <path d="M70 120 C82 140 84 180 80 212 L92 212 C94 180 90 140 78 118 Z M170 120 C158 140 156 180 160 212 L148 212 C146 180 150 140 162 118 Z" fill="#000" opacity=".035"/>
+    <rect width="240" height="240" fill="url(#taalesunds)"/>
+    <rect width="240" height="240" fill="url(#taalesundv)"/>
+  </g>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26 L150 28 C143 41 133 49 120 49 C107 49 97 41 90 28 Z" fill="#1f3f8f"/>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>
+  <path d="M104 30 C109 36 114 38 120 38 C126 38 131 36 136 30 C131 33 126 34 120 34 C114 34 109 33 104 30 Z" fill="#000" opacity=".28"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/>
   
   
 </svg></span>
@@ -174,12 +235,32 @@
   
 </a><a class="ar-kort" href="arkiv-start.html" style="--k1:#f6d21e;--k2:#111111" data-div="OBOS-ligaen">
   <span class="ar-kort-topp"><span class="ar-nr">Nr. 30</span><span class="ar-div">OBOS-ligaen</span></span>
-  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 200" role="img" aria-label="Drakt i klubbens farger">
-  <defs><clipPath id="tstart"><path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z"/></clipPath></defs>
-  <path d="M70 30 L98 18 Q120 34 142 18 L170 30 L206 62 L186 92 L166 80 L166 176 Q120 186 74 176 L74 80 L54 92 L34 62 Z" fill="#f6d21e" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-  <g clip-path="url(#tstart)"><path d="M34 62 L54 92 L74 80 L70 30 Z M206 62 L186 92 L166 80 L170 30 Z" fill="#111111" opacity=".18"/></g>
-  <path d="M98 18 Q120 34 142 18 L138 14 Q120 26 102 14 Z" fill="#111111"/>
-  <path d="M40 70 L54 92 M200 70 L186 92" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+  <span class="ar-kort-bilde"><svg class="ar-trøye" viewBox="0 0 240 240" role="img" aria-label="Drakt i klubbens farger">
+  <defs>
+    <clipPath id="tstart"><path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z"/></clipPath>
+    <linearGradient id="tstarts" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="tstartv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+    <pattern id="tstartp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#000" opacity=".035"/></pattern>
+    <pattern id="tstartm" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0 L16 8 L8 16 L0 8 Z M8 4 L12 8 L8 12 L4 8 Z" fill="#000" opacity=".09"/></pattern>
+  </defs>
+  <ellipse cx="120" cy="226" rx="70" ry="6" fill="#000" opacity=".18"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="#f6d21e"/>
+  <g clip-path="url(#tstart)">
+    
+    <rect width="240" height="240" fill="url(#tstartp)"/>
+    <path d="M36 58 L18 92 C28 99 40 104 52 106 L62 88 C60 74 56 62 50 52 Z" fill="#000" opacity=".06"/><path d="M204 58 L222 92 C212 99 200 104 188 106 L178 88 C180 74 184 62 190 52 Z" fill="#000" opacity=".08"/>
+    <path d="M18 92 C28 99 40 104 52 106 L55 99 C43 97 31 92 22 86 Z" fill="#111111"/>
+    <path d="M222 92 C212 99 200 104 188 106 L185 99 C197 97 209 92 218 86 Z" fill="#111111"/>
+    <path d="M62 88 L66 120 L63 214 L70 214 L72 120 Z M178 88 L174 120 L177 214 L170 214 L168 120 Z" fill="#000" opacity=".07"/>
+    <path d="M50 52 C56 62 60 74 62 88 M190 52 C184 62 180 74 178 88" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/>
+    <path d="M70 120 C82 140 84 180 80 212 L92 212 C94 180 90 140 78 118 Z M170 120 C158 140 156 180 160 212 L148 212 C146 180 150 140 162 118 Z" fill="#000" opacity=".035"/>
+    <rect width="240" height="240" fill="url(#tstarts)"/>
+    <rect width="240" height="240" fill="url(#tstartv)"/>
+  </g>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26 L150 28 C143 41 133 49 120 49 C107 49 97 41 90 28 Z" fill="#111111"/>
+  <path d="M96 26 C102 36 110 42 120 42 C130 42 138 36 144 26" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>
+  <path d="M104 30 C109 36 114 38 120 38 C126 38 131 36 136 30 C131 33 126 34 120 34 C114 34 109 33 104 30 Z" fill="#000" opacity=".28"/>
+  <path d="M96 26 C88 28 76 31 66 35 C54 40 44 47 36 58 L18 92 C28 99 40 104 52 106 L62 88 C64 120 64 160 63 214 C96 222 144 222 177 214 C176 160 176 120 178 88 L188 106 C200 104 212 99 222 92 L204 58 C196 47 186 40 174 35 C164 31 152 28 144 26 C138 36 130 42 120 42 C110 42 102 36 96 26 Z" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>
   
   
 </svg></span>
@@ -215,7 +296,7 @@
           <li><a href="fellesskap.html">Vertskap</a></li>
           <li><a href="bli-med.html">Velkommen inn</a></li>
           <li><a href="avisa.html">Avisa</a></li>
-          <li><a href="arkiv.html">Arkivet</a></li>
+          <li><a href="arkiv.html">Klubbene</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </nav>
