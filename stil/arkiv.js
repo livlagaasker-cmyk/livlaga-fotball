@@ -120,7 +120,25 @@
         "\n\nHilsen " + (navn || "") + (alder ? " (" + alder + " år)" : "") +
         "\n\n– Sendt via Norsk Fotballarkiv hos Liv Laga Fotball (livlagafotball.no)";
       var emne = "Jeg vil gjerne " + rolle + " – via Liv Laga Fotball";
-      location.href = "mailto:" + f.getAttribute("data-epost") + "?subject=" + encodeURIComponent(emne) + "&body=" + encodeURIComponent(tekst);
+      location.href = "mailto:" + f.getAttribute("data-epost") + "?cc=" + encodeURIComponent(window.LIV_LAGA_EPOST || "livlagaasker@gmail.com") + "&subject=" + encodeURIComponent(emne) + "&body=" + encodeURIComponent(tekst);
+    });
+  });
+
+  // Fortell historien med stemmen (tale til tekst)
+  var Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
+  document.querySelectorAll(".ar-mik").forEach(function (mk) {
+    if (!Tale) { mk.hidden = true; return; }
+    var aktiv = null;
+    mk.addEventListener("click", function () {
+      if (aktiv) { aktiv.stop(); return; }
+      var felt = mk.closest("form").querySelector("textarea[name=tekst]");
+      var start = felt.value ? felt.value.replace(/\s*$/, " ") : "";
+      var r = new Tale(); r.lang = "nb-NO"; r.continuous = true; r.interimResults = true;
+      r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; felt.value = start + t; };
+      r.onend = function () { aktiv = null; mk.classList.remove("lytter"); mk.querySelector(".ar-mik-tekst").textContent = "Fortell med stemmen"; };
+      r.onerror = r.onend;
+      aktiv = r; mk.classList.add("lytter"); mk.querySelector(".ar-mik-tekst").textContent = "Jeg lytter … trykk for å stoppe";
+      r.start();
     });
   });
 })();

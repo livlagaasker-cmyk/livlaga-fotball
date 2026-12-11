@@ -302,3 +302,32 @@ body.avis-preg .sidetopp h1.fly-tittel, .sidetopp h1.fly-tittel { letter-spacing
 @media (max-width: 760px) { .roller-sma .verdier { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .roller-sma .verdier { grid-template-columns: 1fr; } }
 .bm-lenker { padding: 1.6rem 0 2.4rem; }
+
+/* Spillerkort: send til en klubb (kopi til Liv Laga) */
+.lk-til-klubb { margin: 0 auto; max-width: 380px; display: grid; gap: .6rem; padding: 1rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(169,212,158,.35); }
+.lk-til-tittel { margin: 0; font-weight: 800; color: #f3c96b; }
+.lk-velg { display: grid; gap: .25rem; font-size: .85rem; font-weight: 700; color: #d6ead0; }
+.lk-mitt .lk-velg select { font: inherit; font-weight: 500; color: #0b2e23; background: #fff; border: 0; border-radius: 10px; padding: .55rem .7rem; width: 100%; }
+.lk-til-klubb .lk-send-klubb { justify-self: stretch; justify-content: center; }
+.lk-til-klubb .lk-liten-lys { margin: 0; }
+.lk-send-ll { display: block; margin: .9rem auto 0; font: inherit; font-size: .88rem; font-weight: 600; color: #d6ead0; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+/* Spillerkort: korte valg på baksiden (spillertype, der jeg trives best, kontrakt) */
+.lk-bak-valg { padding: 1rem 1.05rem .9rem; overflow-y: auto; }
+.lk-bak-valg .lk-bak-topp { padding-bottom: .45rem; margin-bottom: .3rem; }
+.lk-mitt .lk-bak-valg .lk-bak-sp { margin: .4rem 0 .2rem; }
+.kk-chips { display: flex; flex-wrap: wrap; gap: .25rem; }
+.kk-chip { position: relative; cursor: pointer; }
+.kk-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.kk-chip span { display: inline-block; font-size: .72rem; font-weight: 700; color: #0b2e23; background: rgba(255,255,255,.6); border: 1px solid rgba(138,106,31,.45); border-radius: 99px; padding: .2rem .55rem; }
+.kk-chip input:checked + span { background: #1d5a43; color: #fff; border-color: #1d5a43; }
+.kk-chip input:focus-visible + span { outline: 2px solid #f3c96b; outline-offset: 1px; }
+.lk-omme-tittel { display: flex !important; align-items: center; gap: .4rem; }
+.lk-mik-liten { font-size: .85rem; line-height: 1; border: 0; background: #f3c96b; border-radius: 99px; padding: .2rem .45rem; cursor: pointer; }
+.lk-mik-liten.lytter { background: #e25c3c; }
+.lk-mitt .lk-bak-valg textarea.kk-hand { min-height: 2.6em; }
+.lk-banner-tom span { opacity: .55; }
+.lk-kontrakt { position: absolute; top: 22px; right: 16px; z-index: 2; font-size: .58rem; font-weight: 900; letter-spacing: .12em; color: #0b2e23; background: #f3c96b; padding: .25rem .5rem; border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.lk-kontrakt.lk-fri { background: #a9d49e; }
+.lk-kontrakt[hidden] { display: none; }
+.lk-banner.lk-banner-lang span { font-size: clamp(.6rem, 2.1vw, .74rem); letter-spacing: .06em; }

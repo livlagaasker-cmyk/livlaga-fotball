@@ -93,3 +93,23 @@ a.kk:hover .kk-glans, .kk-stor .kk-glans { background-position: -40% 0; }
 .kk-tall.kk-tall-lav { grid-template-columns: .95fr 1.5fr 1fr 1.1fr; gap: 1.1cqw; }
 .kk-tall-lav .kk-t b { font-size: 1.85cqw; letter-spacing: 0; }
 .kk-tall-lav .kk-t i.kk-i-lang { hyphens: auto; overflow-wrap: anywhere; }
+
+/* Klubbsiden 11.12: kortet i fokus, «Utforsk videre» rett under, enkel spillerkort-del */
+.ar-utforsk { padding-top: 2.4rem; padding-bottom: 2.2rem; }
+.ar-reise-seksjon { padding-top: 2.4rem; }
+.ar-lag-kort { margin: 1.2rem 0 1.6rem; }
+.ar-reise-seksjon .ar-kilder { margin-top: 2rem; font-size: .82rem; }
+.ar-mik { font: inherit; font-weight: 700; font-size: .9rem; border: 1px solid #cfd8d2; background: #fff; color: #0b2e23; border-radius: 99px; padding: .55rem 1rem; cursor: pointer; justify-self: start; }
+.ar-mik.lytter { background: #e25c3c; color: #fff; border-color: #e25c3c; }
+@media (max-width: 560px) { .ar-utforsk .ar-rutenett-lite > :nth-child(3) { display: none; } }
+
+/* Klubbsiden 11.12 (2): bare kortet, historien og «Ta kontakt». Kildene sammenfoldet, bla i brødsmulelinja */
+.ar-kilder-mini { margin-top: 1rem; font-size: .8rem; color: rgba(255,255,255,.7); }
+.ar-kilder-mini summary { cursor: pointer; font-weight: 600; }
+.ar-kilder-mini ul { margin: .4rem 0; padding-left: 1.1rem; }
+.ar-kilder-mini a { color: #a9d49e; }
+.ar-kilder-mini p { margin: .3rem 0 0; }
+.ar-bla-mini { float: right; display: inline-flex; gap: 1rem; }
+.ar-bla-mini a { color: #a9d49e; text-decoration: none; font-weight: 600; }
+.ar-bla-mini a:hover { text-decoration: underline; }
+@media (max-width: 560px) { .ar-bla-mini { float: none; display: flex; justify-content: space-between; margin-top: .4rem; } }
