@@ -200,3 +200,12 @@ a.ar-kort:hover::after, a.ar-kort:focus-visible::after { background-position: -2
 .ar-trøye { max-width: 180px; filter: drop-shadow(0 10px 10px rgba(0,0,0,.22)); transform: translateZ(18px); }
 .ar-kort-stor { transform: rotateX(4deg) rotate(-2deg); }
 @media (prefers-reduced-motion: reduce) { .ar-kort, a.ar-kort:hover { transform: none; } .ar-kort::after { transition: none; } }
+
+/* 2. divisjon: avdelingene som egne rader med kort */
+.ar-avd-tittel { margin: 1.6rem 0 .8rem; font-size: 1.15rem; letter-spacing: .02em; }
+.ar-avd-tittel:first-of-type { margin-top: .4rem; }
+.ar-avdelinger-en { grid-template-columns: 1fr; margin-top: 2rem; }
+.ar-nye .ar-navneliste { grid-template-columns: repeat(4, 1fr); }
+.ar-nye-tekst { margin: -.2rem 0 .8rem; color: var(--tekst-svak); font-size: .95rem; }
+@media (max-width: 900px) { .ar-nye .ar-navneliste { grid-template-columns: 1fr 1fr; } }
+.ar-kort-topp span { white-space: nowrap; }
