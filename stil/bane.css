@@ -1,0 +1,89 @@
+/* Liv Laga Fotball – fotballbaner, mål og filmer i toppene (11.12.2026) */
+
+/* Hjem: en svakt opptegnet bane i perspektiv i stedet for gress-stripene */
+.helt::after {
+  inset: 0; height: auto;
+  background:
+    url(bane-hjem.svg) center bottom / cover no-repeat,
+    linear-gradient(180deg, rgba(24, 66, 38, 0) 35%, rgba(24, 66, 38, .6));
+}
+
+/* Om oss: banen sett ovenfra, med midtsirkel og straffefelt */
+.sidetopp.bane-om {
+  background:
+    url(bane-om.svg) right center / cover no-repeat,
+    radial-gradient(ellipse 50% 80% at 90% 0%, rgba(255, 196, 120, .22), transparent 60%),
+    linear-gradient(160deg, var(--gronn) 0%, var(--gronn-mork) 100%);
+}
+
+/* Vår filosofi: et skyggelagt fotballmål med nett bak maskotene */
+.sidetopp.maal-topp {
+  background:
+    url(maal-filosofi.svg) center / 100% 100% no-repeat,
+    radial-gradient(ellipse 50% 80% at 90% 0%, rgba(255, 196, 120, .18), transparent 60%),
+    linear-gradient(160deg, var(--gronn) 0%, var(--gronn-mork) 100%);
+}
+.lek-lop .lek-bilde { position: relative; display: block; width: 100%; max-width: 520px; margin-left: auto;
+  animation: lek-inn 1.7s cubic-bezier(.3, .7, .4, 1) both; }
+.lek-lop .lek-bilde img { max-width: none; margin: 0; animation: none; }
+.lek-lop .lek-bilde img.lek-maskoter { display: block; width: 100%; height: auto; position: relative; z-index: 1;
+  animation: lek-vugg 6s ease-in-out 1.8s infinite; }
+.lek-lop .lek-bilde img.lek-ball { position: absolute; z-index: 2; left: 38%; top: 80.4%; width: 16%; height: auto;
+  transform-origin: 50% 100%; animation: ball-hopp 1.6s 1.7s infinite; }
+.lek-lop .lek-ball-skygge { position: absolute; z-index: 1; left: 39.5%; width: 13%; top: 97.5%; height: 4%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .38), transparent);
+  animation: ball-skygge 1.6s 1.7s infinite; }
+@media (max-width: 760px) { .lek-lop .lek-bilde { max-width: 380px; margin: 0 auto; } }
+@keyframes lek-vugg {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+@keyframes ball-hopp {
+  0% { transform: translateY(0) scale(1.06, .92); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  8% { transform: translateY(-10%) scale(.97, 1.04); }
+  45% { transform: translateY(-135%) rotate(-12deg); animation-timing-function: cubic-bezier(.6, 0, .85, .4); }
+  92% { transform: translateY(-2%) rotate(-20deg); }
+  100% { transform: translateY(0) scale(1.06, .92) rotate(-20deg); }
+}
+@keyframes ball-skygge {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  45% { transform: scaleX(.55); opacity: .35; }
+}
+
+/* Akademiet: filmen til høyre, som bak en blank speilplate */
+.akademi-topp-wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2.6rem; align-items: center; }
+.speilfilm { margin: 0; perspective: 1200px; }
+.speilfilm-ramme { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9;
+  background: #0b2a1d;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .65), 0 0 0 6px rgba(255, 255, 255, .05), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transform: rotateY(-6deg) rotateX(2deg);
+  -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgba(255, 255, 255, .22));
+}
+.speilfilm-ramme video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.speilfilm-glans { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .08) 22%, transparent 38%, transparent 70%, rgba(255, 255, 255, .06) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .10), transparent 30%);
+  mix-blend-mode: screen; }
+.akademi-topp { padding-bottom: 5rem; }
+@media (max-width: 900px) {
+  .akademi-topp-wrap { grid-template-columns: 1fr; gap: 1.8rem; }
+  .speilfilm-ramme { transform: none; }
+  .akademi-topp { padding-bottom: 4rem; }
+}
+
+/* Velkommen inn: fotballer som svever i bakgrunnen */
+.sidetopp.ballfilm-topp { position: relative; overflow: hidden; background: #0b2a1d; padding: 5.5rem 0 5rem; }
+.ballfilm-topp .ballfilm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ballfilm-topp::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(11, 42, 29, .92) 0%, rgba(11, 42, 29, .78) 45%, rgba(11, 42, 29, .35) 100%); }
+.ballfilm-topp .wrap { position: relative; z-index: 2; }
+@media (max-width: 760px) {
+  .ballfilm-topp::before { background: linear-gradient(180deg, rgba(11, 42, 29, .80), rgba(11, 42, 29, .88)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lek-lop .lek-bilde, .lek-lop .lek-bilde img.lek-maskoter, .lek-lop .lek-bilde img.lek-ball, .lek-lop .lek-ball-skygge { animation: none; }
+}
