@@ -24,6 +24,7 @@
     el.appendChild(plass);
     el.appendChild(ut);
     if (rolig) { skrevet.textContent = tekst; return; }
+    var fart = parseFloat(el.getAttribute("data-skriv-fart") || "1") || 1;
     var i = 0;
     function neste() {
       if (i <= tekst.length) {
@@ -33,7 +34,7 @@
         var vent = 85 + Math.random() * 70;
         if (t === " ") vent += 60;
         if (t === "." || t === ",") vent += 380;
-        setTimeout(neste, vent);
+        setTimeout(neste, vent / fart);
       } else {
         setTimeout(function () {
           el.classList.add("skriv-blekner");
