@@ -150,7 +150,7 @@ a.ar-kort:hover, a.ar-kort:focus-visible { transform: translateY(-6px) rotate(-1
   .ar-fane { flex: none; font-size: .88rem; padding: .45rem .85rem; }
 }
 
-/* Stikkord under «Fra løkka til toppen» */
+/* Stikkord under «Fra toppen til løkka» */
 .ar-helt .ar-ingress{font-size:1.25rem;line-height:1.5;font-weight:700}
 .ar-stikk{list-style:none;margin:1rem 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
 .ar-stikk li{padding:.35rem .8rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.92rem;font-weight:700;color:#fff;background:rgba(255,255,255,.08)}
