@@ -1,0 +1,17 @@
+/* Ja/Nei under kronikkene */
+.jn-inn { margin: .2rem 0 1rem; color: #4a5a53; }
+.jn-liste { list-style: none; margin: 0 0 1.4rem; padding: 0; counter-reset: jn; display: grid; gap: .7rem; }
+.jn { counter-increment: jn; background: #fff; border: 1px solid rgba(11, 46, 35, .12); border-radius: 12px; padding: .9rem 1rem; }
+.jn-spm { margin: 0 0 .6rem; font-family: var(--serif, Georgia, serif); font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.jn-spm::before { content: counter(jn) ". "; color: #1f6b47; }
+.jn-knapper { display: flex; gap: .5rem; }
+.jn-knapper button { flex: 0 0 auto; min-width: 5.5rem; min-height: 44px; padding: .5rem 1.2rem; border-radius: 999px;
+  border: 1.5px solid #1f6b47; background: #fff; color: #1f6b47; font: 600 1rem var(--font, sans-serif); cursor: pointer; }
+.jn-knapper button:hover { background: #eef5f0; }
+.jn-knapper button.valgt { background: #1f6b47; color: #fff; }
+.jn-resultat { margin-top: .7rem; }
+.jn-stolpe { height: 10px; border-radius: 999px; background: #e7d9c4; overflow: hidden; }
+.jn-ja { display: block; height: 100%; width: 0; background: #1f6b47; border-radius: 999px; transition: width .6s ease; }
+.jn-tall { margin: .35rem 0 0; font-size: .9rem; color: #4a5a53; }
+.jn-over { margin: 0 0 .8rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .jn-ja { transition: none; } }

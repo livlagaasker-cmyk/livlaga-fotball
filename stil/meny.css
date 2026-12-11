@@ -13,3 +13,12 @@
   .meny a { padding: .4rem .32rem; font-size: .83rem; }
   .logo-navn span { font-size: .75rem; }
 }
+
+/* Mobil og nettbrett: menyen i to kolonner, så alt får plass og Hjem står rett under logoen (11.12.2026) */
+@media (max-width: 1100px) {
+  .meny ul { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .6rem 1rem 1rem; }
+  .meny li { margin: 0; }
+  .meny a { display: flex; align-items: center; min-height: 3.1rem; padding: .7rem .9rem; font-size: 1rem;
+    border-radius: 10px; background: #fff; border: 1px solid rgba(11, 46, 35, .1); }
+  .meny a[aria-current="page"] { border-color: transparent; }
+}

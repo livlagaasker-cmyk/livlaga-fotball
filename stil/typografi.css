@@ -1,0 +1,40 @@
+/* Liv Laga Fotball – redaksjonell typografi (11.12.2026)
+   Brødtekst i en lett, ren skrift som i nettavisene. Overskrifter i avisas serif, lettere og mindre tunge. */
+:root {
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+}
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  letter-spacing: -.003em;
+  color: #1f2b26;
+}
+p, li { font-weight: 400; }
+b, strong { font-weight: 600; }
+
+/* Overskrifter som i avisa */
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.1; }
+h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.2; }
+h3 { font-family: var(--font); font-weight: 600; font-size: 1.1rem; letter-spacing: -.005em; }
+.sidetopp h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+.sidetopp p { font-size: 1.12rem; line-height: 1.6; }
+.helt h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.05; }
+.helt .slagord { font-family: var(--serif); font-weight: 700; }
+.helt .ingress { font-size: 1.08rem; line-height: 1.65; }
+
+/* Merkevaren, menyen og knappene beholder sitt preg */
+.logo-navn, .logo-navn strong { font-family: "Figtree", var(--font); }
+.meny a { font-weight: 500; }
+.knapp { font-weight: 600; }
+.stikkord { font-family: var(--font); font-weight: 500; }
+
+/* Skrivemaskinoverskriftene får avisas serif og rolig tempo */
+.skriv { font-family: var(--serif); font-weight: 700; }
