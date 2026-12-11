@@ -67,7 +67,7 @@
     linear-gradient(115deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .08) 22%, transparent 38%, transparent 70%, rgba(255, 255, 255, .06) 100%),
     linear-gradient(180deg, rgba(255, 255, 255, .10), transparent 30%);
   mix-blend-mode: screen; }
-.akademi-topp { padding-bottom: 5rem; }
+.akademi-topp { padding-bottom: 5rem; overflow: hidden; }
 @media (max-width: 900px) {
   .akademi-topp-wrap { grid-template-columns: 1fr; gap: 1.8rem; }
   .speilfilm-ramme { transform: none; }
@@ -87,3 +87,18 @@
 @media (prefers-reduced-motion: reduce) {
   .lek-lop .lek-bilde, .lek-lop .lek-bilde img.lek-maskoter, .lek-lop .lek-bilde img.lek-ball, .lek-lop .lek-ball-skygge { animation: none; }
 }
+
+/* Skrivemaskin: overskriften skrives bokstav for bokstav */
+.skriv { position: relative; }
+.skriv .skriv-plass { visibility: hidden; }
+.skriv .skriv-ut { position: absolute; left: 0; top: 0; right: 0; transition: opacity .5s ease; }
+.skriv.skriv-blekner .skriv-ut { opacity: 0; }
+.skriv-markor { display: inline-block; width: .08em; height: .9em; margin-left: .06em; vertical-align: -.08em;
+  background: var(--gronn-lys, #a9d49e); animation: skriv-blink 1s steps(1) infinite; }
+@keyframes skriv-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .skriv-markor { display: none; } }
+
+/* Akademiet: lengre overskrift og to avsnitt */
+.akademi-topp h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: .01em; }
+.akademi-topp p + p { margin-top: .9rem; }
+.akademi-topp .wrap > div > p:not(.stikkord) { font-size: 1.08rem; }
