@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261210k">
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
-  <link rel="stylesheet" href="stil/bane.css?v=20261211l">
+  <link rel="stylesheet" href="stil/bane.css?v=20261211n">
   <link rel="stylesheet" href="stil/typografi.css?v=20261211">
   <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
   <script src="stil/levende-tittel.js?v=20261211" defer></script>
@@ -61,7 +61,8 @@
                 <div class="lk-monster" aria-hidden="true"></div>
                 <img class="lk-foto" src="assets/spillerkort-spiller.jpg" alt="Fotballspiller i grønn drakt sett bakfra mens han slår ballen" width="600" height="800">
                 <img class="lk-logo" src="assets/merke.svg" alt="" width="54" height="54">
-                <div class="lk-banner" aria-hidden="true"><span>LAGSPILLER</span></div>
+                <span class="lk-kontrakt lk-fri">UTEN KONTRAKT</span>
+                <div class="lk-banner lk-banner-lang" aria-hidden="true"><span>TILRETTELEGGER</span></div>
                 <div class="lk-navnefelt">
                   <span class="lk-skjold" aria-hidden="true">EI</span>
                   <div class="lk-navn">
@@ -84,10 +85,12 @@
               </div>
               <div class="lk-side lk-bak">
                 <div class="lk-bak-topp"><img src="assets/merke.svg" alt="" width="40" height="40"><div><b>Ola Nordmann</b><span>Min historie</span></div></div>
-                <p class="lk-bak-sp">Hva betyr fotball for meg?</p>
-                <p class="lk-bak-svar">Gleden ved å være en del av et lag. Det er her jeg treffer vennene mine.</p>
-                <p class="lk-bak-sp">Hva har fotballen gitt meg?</p>
-                <p class="lk-bak-svar">Venner for livet, selvtillit og en grunn til å stå opp på søndager.</p>
+                <p class="lk-bak-sp">Jeg er</p>
+                <p class="lk-bak-svar">Tilrettelegger og lagspiller</p>
+                <p class="lk-bak-sp">Der jeg trives best</p>
+                <p class="lk-bak-svar">Midtbane – helst sentralt</p>
+                <p class="lk-bak-sp">Kontrakt</p>
+                <p class="lk-bak-svar">Uten kontrakt – fri til å snakke med klubber</p>
                 <p class="lk-bak-sp">Klubber</p>
                 <p class="lk-bak-svar lk-bak-liten">Løkka IL · Nabobyen FK · Bygda BK</p>
                 <div class="lk-gledebar" aria-hidden="true"><span style="width:90%"></span></div>
@@ -106,7 +109,8 @@
                 <div class="lk-monster" aria-hidden="true"></div>
                 <div class="lk-tom-foto" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="44" r="22"/><path d="M18 120c2-28 20-42 42-42s40 14 42 42z"/></svg></div>
                 <img class="lk-logo" src="assets/merke.svg" alt="" width="54" height="54">
-                <div class="lk-banner" aria-hidden="true"><span>LAGSPILLER</span></div>
+                <span class="lk-kontrakt" data-vis="kontrakt" hidden></span>
+                <div class="lk-banner lk-banner-tom lk-banner-lang" aria-hidden="true"><span data-vis="type">SPILLERTYPE</span></div>
                 <div class="lk-navnefelt">
                   <span class="lk-skjold" data-vis="skjold" aria-hidden="true">?</span>
                   <div class="lk-navn">
@@ -126,16 +130,18 @@
                   <input class="kk-inn kk-pos" id="posisjon" name="Posisjon" type="text" placeholder="POSISJON" aria-label="POSISJON" autocomplete="off" >
                 </label>
               </div>
-              <div class="lk-side lk-bak">
+              <div class="lk-side lk-bak lk-bak-valg">
                 <div class="lk-bak-topp"><img src="assets/merke.svg" alt="" width="40" height="40"><div><b data-vis="fullnavn">Ditt navn</b><span>Min historie</span></div></div>
-                <label class="lk-bak-sp" for="betyr">Hva betyr fotball for meg?</label>
-                <textarea class="kk-hand" id="betyr" name="Hva betyr fotball" rows="2" placeholder="Skriv her …"></textarea>
-                <label class="lk-bak-sp" for="gitt">Hva har fotballen gitt meg?</label>
-                <textarea class="kk-hand" id="gitt" name="Hva har fotballen gitt" rows="2" placeholder="Skriv her …"></textarea>
-                <label class="lk-bak-sp" for="klubber">Klubber</label>
+                <p class="lk-bak-sp">Jeg er</p>
+                <span class="kk-chips" role="radiogroup"><label class="kk-chip"><input type="radio" name="Spillertype" value="Målscorer"><span>Målscorer</span></label><label class="kk-chip"><input type="radio" name="Spillertype" value="Tilrettelegger"><span>Tilrettelegger</span></label><label class="kk-chip"><input type="radio" name="Spillertype" value="Lagspiller"><span>Lagspiller</span></label><label class="kk-chip"><input type="radio" name="Spillertype" value="Ballvinner"><span>Ballvinner</span></label><label class="kk-chip"><input type="radio" name="Spillertype" value="Leder"><span>Leder</span></label></span>
+                <p class="lk-bak-sp">Der jeg trives best</p>
+                <span class="kk-chips" role="radiogroup"><label class="kk-chip"><input type="radio" name="Trives best" value="Keeper"><span>Keeper</span></label><label class="kk-chip"><input type="radio" name="Trives best" value="Forsvar"><span>Forsvar</span></label><label class="kk-chip"><input type="radio" name="Trives best" value="Midtbane"><span>Midtbane</span></label><label class="kk-chip"><input type="radio" name="Trives best" value="Kant"><span>Kant</span></label><label class="kk-chip"><input type="radio" name="Trives best" value="Spiss"><span>Spiss</span></label></span>
+                <p class="lk-bak-sp">Kontrakt</p>
+                <span class="kk-chips" role="radiogroup"><label class="kk-chip"><input type="radio" name="Kontrakt" value="Uten kontrakt"><span>Uten kontrakt</span></label><label class="kk-chip"><input type="radio" name="Kontrakt" value="Med kontrakt"><span>Med kontrakt</span></label></span>
+                <label class="lk-bak-sp" for="klubber">Klubber jeg har spilt for</label>
                 <input class="kk-inn kk-liten" id="klubber" name="Klubber" type="text" placeholder="Klubbene du har spilt for" aria-label="Klubbene du har spilt for" autocomplete="off" >
-                <label class="lk-bak-sp" for="omme">Om meg</label>
-                <textarea class="kk-hand" id="omme" name="Om meg" rows="2" placeholder="Trykk på 🎤 og snakk, eller skriv"></textarea>
+                <label class="lk-bak-sp lk-omme-tittel" for="omme">Om meg <button type="button" class="lk-mik-liten" data-mik="omme" aria-label="Snakk inn om deg selv">🎤</button></label>
+                <textarea class="kk-hand" id="omme" name="Om meg" rows="2" placeholder="Trykk på 🎤 og fortell"></textarea>
               </div>
             </div>
           </div>
@@ -143,7 +149,13 @@
             <button type="button" class="lk-snu-knapp" aria-pressed="false">↻ Snu kortet</button>
             <button type="button" class="lk-stor-mik" data-mik="omme"><span aria-hidden="true">🎤</span> <span class="lk-stor-tekst">Fortell om deg selv</span></button>
           </div>
-          <button class="knapp knapp-lys lk-send" type="submit">Send kortet til Liv Laga <span class="pil" aria-hidden="true">→</span></button>
+          <div class="lk-til-klubb">
+            <p class="lk-til-tittel">Send kortet til en klubb</p>
+            <label class="lk-velg">Klubb<select id="til-klubb"><option value="">Velg klubb …</option></select></label>
+            <label class="lk-velg">Hvorfor?<select id="til-hvorfor"><option>Jeg skal flytte dit</option><option>Jeg vil være med og trene</option><option>Jeg vil bli med i fellesskapet</option></select></label>
+            <button type="button" class="knapp knapp-lys lk-send-klubb">Send kortet til klubben <span class="pil" aria-hidden="true">→</span></button>
+          </div>
+          <button class="lk-send-ll" type="submit">Eller send kortet bare til Liv Laga</button>
           <p class="skjema-svar" role="status"></p>
           <p class="lk-liten-lys">Kortet er skjult til du selv velger noe annet. For spillere over 18 år.</p>
           <p class="lk-tale-feil" hidden>Nettleseren din kan ikke gjøre tale om til tekst. Skriv på kortet i stedet.</p>
@@ -278,6 +290,7 @@
   </footer>
 
   <script src="assets/meny.js?v=20261210"></script>
-  <script src="assets/spillerkort.js?v=20261211"></script>
+  <script src="stil/klubber-epost.js?v=20261211"></script>
+  <script src="assets/spillerkort.js?v=20261211c"></script>
 </body>
 </html>
