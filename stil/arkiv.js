@@ -89,4 +89,38 @@
       }).then(function () { knapp.disabled = false; });
     });
   });
+
+  // Snu klubbkortene (forside og bakside)
+  document.querySelectorAll("[data-snu]").forEach(function (kort) {
+    var stor = kort.classList.contains("ar-snu-stor");
+    var knapper = [].slice.call(kort.querySelectorAll(".ar-snu-knapp"));
+    if (stor && kort.parentNode) knapper = knapper.concat([].slice.call(kort.parentNode.querySelectorAll(".ar-snu-stor-knapp")));
+    function snu(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      var snudd = kort.classList.toggle("snudd");
+      knapper.forEach(function (b) { b.setAttribute("aria-pressed", snudd ? "true" : "false"); });
+      var f = kort.querySelector(".ar-side-for"), b = kort.querySelector(".ar-side-bak");
+      if (f) f.setAttribute("aria-hidden", snudd ? "true" : "false");
+      if (b) b.setAttribute("aria-hidden", snudd ? "false" : "true");
+    }
+    knapper.forEach(function (b) { b.addEventListener("click", snu); });
+    if (stor) kort.addEventListener("click", function (e) { if (!e.target.closest("a")) snu(e); });
+  });
+
+  // Ta kontakt med klubben: lager en e-post i brukerens eget e-postprogram
+  document.querySelectorAll(".ar-kontakt-skjema").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var rolle = (f.querySelector("input[name=rolle]:checked") || {}).value || "bli med";
+      var navn = f.navn.value.trim(), alder = f.alder.value.trim(), mld = f.melding.value.trim();
+      var klubb = f.getAttribute("data-klubb");
+      var tekst = "Hei " + klubb + "!\n\nJeg har lyst til å " + rolle + " hos dere." +
+        (mld ? "\n\n" + mld : "") +
+        (f.forslag.checked ? "\n\nJeg er åpen for forslag fra klubben – for eksempel en prøvetrening eller en prat." : "") +
+        "\n\nHilsen " + (navn || "") + (alder ? " (" + alder + " år)" : "") +
+        "\n\n– Sendt via Norsk Fotballarkiv hos Liv Laga Fotball (livlagafotball.no)";
+      var emne = "Jeg vil gjerne " + rolle + " – via Liv Laga Fotball";
+      location.href = "mailto:" + f.getAttribute("data-epost") + "?subject=" + encodeURIComponent(emne) + "&body=" + encodeURIComponent(tekst);
+    });
+  });
 })();

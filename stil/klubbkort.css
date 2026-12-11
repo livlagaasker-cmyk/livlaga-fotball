@@ -1,0 +1,85 @@
+/* Klubbkortene i samme stil som spillerkortet (11.12.2026).
+   Kortet skalerer etter sin egen bredde (container-enheter), så det ser likt ut i oversikten og på klubbsiden. */
+.ar-rutenett { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 1.6rem 1.3rem; perspective: none; }
+.ar-snu { container-type: inline-size; }
+.kk, .kk-bak { display: block; position: relative; width: 100%; aspect-ratio: 5 / 7; border-radius: 6cqw; text-decoration: none; color: #fff; }
+.kk { background: linear-gradient(160deg, #e2c36c 0%, #a07c26 40%, #d8b55a 62%, #6d531a 100%); padding: 3cqw;
+  box-shadow: 0 2px 0 rgba(255,255,255,.35) inset, 0 14px 28px rgba(0,0,0,.28), 0 4px 8px rgba(0,0,0,.18);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+a.kk:hover, a.kk:focus-visible { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 2px 0 rgba(255,255,255,.35) inset, 0 22px 40px rgba(0,0,0,.32); }
+a.kk:focus-visible { outline: 3px solid #f3c96b; outline-offset: 3px; }
+.kk-ramme { position: absolute; inset: 3cqw; border-radius: 4cqw; overflow: hidden;
+  background: radial-gradient(120% 75% at 50% 26%, color-mix(in srgb, var(--k1) 70%, #fff) 0%, var(--k1) 38%, color-mix(in srgb, var(--k1) 45%, #0b2e23) 70%, #0b2e23 100%); }
+.kk-ramme::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 47%; background:
+  repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 9px), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 9px), #0b2e23; }
+.kk-scene { position: absolute; left: 14%; right: 0; top: 7%; height: 50%; display: grid; place-items: center; }
+.kk-scene .ar-trøye { width: 86%; height: auto; max-width: none; filter: drop-shadow(0 4cqw 4cqw rgba(0,0,0,.35)); transform: none; }
+.kk-logo { position: absolute; top: 4.5cqw; left: 4.5cqw; width: 15cqw; height: 15cqw; z-index: 2; filter: drop-shadow(0 1cqw 2cqw rgba(0,0,0,.45)); }
+.kk-div { position: absolute; top: 5.5cqw; right: 4.5cqw; z-index: 2; background: #f3c96b; color: #0b2e23; font-size: 3.4cqw; font-weight: 900;
+  letter-spacing: .12em; text-transform: uppercase; padding: 1cqw 2cqw; border-radius: 1.4cqw; box-shadow: 0 1cqw 2cqw rgba(0,0,0,.25); }
+.kk-banner { position: absolute; z-index: 2; left: 4.5cqw; top: 25%; height: 34%; width: 9cqw; border-radius: 1.4cqw;
+  background: linear-gradient(180deg, #f3c96b, #e0a83a); display: flex; align-items: center; justify-content: center; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.3); }
+.kk-banner span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; font-size: 3.6cqw; letter-spacing: .12em; color: #0b2e23; white-space: nowrap; }
+.kk-kvalik { position: absolute; z-index: 3; top: 21cqw; right: -2cqw; background: #c8102e; color: #fff; font-size: 3.2cqw; font-weight: 900; letter-spacing: .08em;
+  text-transform: uppercase; padding: 1cqw 2.4cqw; border-radius: 1cqw; transform: rotate(6deg); box-shadow: 0 1cqw 2cqw rgba(0,0,0,.3); }
+.kk-navnefelt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 26%; display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 4cqw;
+  background: linear-gradient(90deg, rgba(11,46,35,.96), rgba(11,46,35,.7)); border-top: 0.8cqw solid #f3c96b; }
+.kk-skjold { flex: 0 0 auto; width: 13cqw; height: 15cqw; display: grid; place-items: center; background: var(--k1); color: #fff; font-weight: 900; font-size: 4.4cqw;
+  text-shadow: 0 .4cqw 1cqw rgba(0,0,0,.6); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); box-shadow: inset 0 0 0 1cqw rgba(255,255,255,.5); }
+.kk-navn { display: grid; line-height: 1.05; min-width: 0; }
+.kk-sted { font-weight: 700; font-size: 4cqw; color: #d6ead0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kk-hoved { font-family: "Figtree", var(--font), sans-serif; font-weight: 900; font-size: 8cqw; text-transform: uppercase; letter-spacing: .01em; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kk-under { font-size: 3.3cqw; color: #f3c96b; font-weight: 800; margin-top: .6cqw; letter-spacing: .04em; }
+.kk-tall { position: absolute; z-index: 2; left: 4cqw; right: 26cqw; bottom: 4.5cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; }
+.kk-t { display: block; border-radius: 2cqw; padding: 0 0 1.4cqw; text-align: center; color: #0b2e23; background: #fff; box-shadow: 0 1cqw 2cqw rgba(0,0,0,.3); overflow: hidden; }
+.kk-t b { display: block; font-size: 2.15cqw; letter-spacing: .02em; font-weight: 900; color: #fff; padding: .9cqw 0; margin-bottom: 1cqw; white-space: nowrap; }
+.kk-t1 b { background: #1d5a43; } .kk-t2 b { background: #c9772f; } .kk-t3 b { background: #2f8f3e; } .kk-t4 b { background: #8a6a1f; }
+.kk-t i { font-style: normal; font-weight: 900; font-size: 4.6cqw; white-space: nowrap; }
+.kk-apen { position: absolute; z-index: 2; right: 4cqw; bottom: 4.5cqw; width: 20cqw; height: 17cqw; border-radius: 2.4cqw;
+  background: linear-gradient(160deg, #c9772f, #9c5320); display: grid; place-items: center; align-content: center; gap: 1cqw; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.3); }
+.kk-apen svg { width: 8cqw; height: 6cqw; }
+.kk-apen span { font-size: 2.3cqw; font-weight: 900; letter-spacing: .04em; color: #fff; text-align: center; line-height: 1.1; padding: 0 1cqw; }
+.kk-apen-av { background: linear-gradient(160deg, #2f8f3e, #1d5a43); }
+.kk-apen-av .kk-nr-stor { font-size: 6cqw; }
+.kk-glans { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 45%, transparent 60%);
+  background-size: 250% 100%; background-position: 120% 0; transition: background-position .9s ease; }
+a.kk:hover .kk-glans, .kk-stor .kk-glans { background-position: -40% 0; }
+.kk-stor .kk-glans { animation: kk-glans 6s ease-in-out infinite; }
+@keyframes kk-glans { 0%, 60% { background-position: 120% 0; } 100% { background-position: -40% 0; } }
+
+/* Baksiden – som baksiden på spillerkortet */
+.kk-bak { background: linear-gradient(160deg, #f5efe0, #e9dfc4); color: #1b2a24; border: 3cqw solid #d8b55a; padding: 4cqw 4.5cqw;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 14px 28px rgba(0,0,0,.28); }
+.kk-bak-topp { display: flex; align-items: center; gap: 3cqw; border-bottom: .8cqw solid #0b2e23; padding-bottom: 2.4cqw; margin-bottom: 2.4cqw; }
+.kk-bak-topp img { width: 13cqw; height: 13cqw; flex: 0 0 auto; }
+.kk-bak-topp div { display: grid; line-height: 1.15; min-width: 0; }
+.kk-bak-topp b { font-size: 4.6cqw; text-transform: uppercase; }
+.kk-bak-topp span { font-family: var(--hand); font-size: 5.6cqw; color: #1d5a43; }
+.kk-bak-dl { margin: 0; display: grid; gap: 1.4cqw; overflow-y: auto; flex: 1; font-size: 3.7cqw; line-height: 1.3; padding-right: 1cqw; }
+.kk-bak-dl div { display: grid; grid-template-columns: 30cqw 1fr; gap: 2cqw; border-bottom: .3cqw dotted rgba(11,46,35,.25); padding-bottom: 1.2cqw; }
+.kk-bak-dl dt { font-weight: 900; font-size: 2.9cqw; letter-spacing: .08em; text-transform: uppercase; color: #8a6a1f; padding-top: .4cqw; }
+.kk-bak-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.kk-bak-kontakt { margin: 2cqw 0 0; font-size: 3.6cqw; overflow-wrap: anywhere; }
+.kk-bak-kontakt a { color: #1d5a43; font-weight: 800; }
+.kk-bak-lenke { margin-top: 2.4cqw; display: block; text-align: center; font-weight: 800; font-size: 3.8cqw; color: #fff; background: #0b2e23; padding: 2.2cqw; border-radius: 2cqw; text-decoration: none; }
+@container (max-width: 240px) { .kk-bak-dl div { grid-template-columns: 1fr; gap: 0; } .kk-bak-dl { font-size: 4.2cqw; } .kk-bak-dl dt { font-size: 3.2cqw; } }
+
+/* Snu-knappen og klubbsiden */
+.ar-snu-knapp { right: -2cqw; bottom: -2cqw; }
+.ar-klubb-kort { width: 100%; max-width: 330px; }
+.ar-snu-stor .kk-stor { cursor: pointer; }
+@media (max-width: 700px) {
+  .ar-rutenett { grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kk, .kk-glans { transition: none; animation: none; } }
+.kk-scene .ar-trøye { width: auto; height: 100%; max-width: 88%; }
+.kk-scene { top: 9%; height: 46%; }
+/* Snu-knappen som en liten pille under kortet, så den ikke dekker tallene */
+.ar-snu { margin-bottom: 1.1rem; }
+.ar-snu-knapp { right: auto; left: 50%; bottom: -1.25rem; transform: translateX(-50%); width: auto; height: auto; padding: .28rem .8rem;
+  border-radius: 999px; font-size: .8rem; font-weight: 800; border-width: 1.5px; display: inline-flex; gap: .3rem; align-items: center; }
+.ar-snu-knapp::after { content: "Snu"; }
+.ar-snu-knapp:hover, .ar-snu-knapp:focus-visible { transform: translateX(-50%) scale(1.06); }
+.kk-hoved.kk-lang { font-size: 6.3cqw; }
+.kk-hoved.kk-svaert-lang { font-size: 5.2cqw; }
