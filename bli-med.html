@@ -14,9 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261210k">
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
-  <link rel="stylesheet" href="stil/bane.css?v=20261211d">
+  <link rel="stylesheet" href="stil/bane.css?v=20261211l">
   <link rel="stylesheet" href="stil/typografi.css?v=20261211">
-  <script src="stil/skrivemaskin.js?v=20261211" defer></script>
+  <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
+  <script src="stil/levende-tittel.js?v=20261211" defer></script>
 </head>
 <body>
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
@@ -59,15 +60,47 @@
       </div>
     </section>
 
-    <section class="seksjon seksjon-hvit fm-snarvei">
-      <div class="wrap fm-snarvei-rad">
-        <a href="ny-by.html"><b>Skal du flytte?</b><span>Lag kortet ditt, så kan klubbene der du kommer invitere deg. ›</span></a>
-        <a href="vertskap.html"><b>Er du klubb?</b><span>Bli vertskap og ta imot spillere som flytter til dere. ›</span></a>
+    <section class="seksjon seksjon-hvit bm-forst">
+      <div class="wrap to-kol topp-justert">
+        <div class="tekst">
+          <h2>Slik blir du med</h2>
+          <ol class="steg">
+            <li>Fyll ut skjemaet og fortell litt om deg.</li>
+            <li>Vi tar en prat om hva du har lyst til å bidra med.</li>
+            <li>Du skriver under på våre <a href="slik-drives-vi.html">etiske regler</a>.</li>
+            <li>Har du oppgaver knyttet til spillere under 18 år, viser du politiattest.</li>
+          </ol>
+          <p class="liten-tekst">Hver rolle har en tydelig oppgave, så ingen får dobbeltroller. En trener i Liv Laga opptrer aldri som agent.</p>
+        </div>
+
+        <div class="kontakt-boks" id="skjema">
+          <h2>Meld interesse</h2>
+          <form class="skjema" data-skjema="Bli en ildsjel">
+            <fieldset>
+              <legend>Jeg vil bidra som</legend>
+              <div class="valg">
+                <label><input type="radio" name="Rolle" value="Trener og mentor" required> Trener og mentor</label>
+                <label><input type="radio" name="Rolle" value="Observatør"> Observatør</label>
+                <label><input type="radio" name="Rolle" value="Juridisk rådgivning og trygg formidling"> Juridisk rådgivning og trygg formidling</label>
+                <label><input type="radio" name="Rolle" value="Utviklingsteam"> Utviklingsteam</label>
+                <label><input type="radio" name="Rolle" value="Ambassadør"> Ambassadør</label>
+                <label><input type="radio" name="Rolle" value="Fadder og rådgiver"> Fadder og rådgiver</label>
+              </div>
+            </fieldset>
+            <label>Navn<input name="Navn" autocomplete="name" required></label>
+            <label>E-post<input name="E-post" type="email" autocomplete="email" required></label>
+            <label>Hvor bor du?<input name="Sted" autocomplete="address-level2"></label>
+            <label>Erfaring og bakgrunn<textarea name="Erfaring" rows="4"></textarea></label>
+            <button class="knapp knapp-mork" type="submit">Meld interesse <span class="pil" aria-hidden="true">→</span></button>
+            <p class="skjema-svar" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section class="seksjon">
+    <section class="seksjon roller-sma">
       <div class="wrap">
+        <h2 class="roller-tittel">Rollene</h2>
         <div class="verdier">
           <article class="verdi">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="12" r="5"/><circle cx="10" cy="17" r="4"/><circle cx="38" cy="17" r="4"/><path d="M15 42V30a9 9 0 0 1 18 0v12M4 40v-8a6 6 0 0 1 9-5M44 40v-8a6 6 0 0 0-9-5"/></svg>
@@ -103,41 +136,10 @@
       </div>
     </section>
 
-    <section class="seksjon seksjon-hvit">
-      <div class="wrap to-kol topp-justert">
-        <div class="tekst">
-          <h2>Slik blir du med</h2>
-          <ol class="steg">
-            <li>Fyll ut skjemaet og fortell litt om deg.</li>
-            <li>Vi tar en prat om hva du har lyst til å bidra med.</li>
-            <li>Du skriver under på våre <a href="slik-drives-vi.html">etiske regler</a>.</li>
-            <li>Har du oppgaver knyttet til spillere under 18 år, viser du politiattest.</li>
-          </ol>
-          <p class="liten-tekst">Hver rolle har en tydelig oppgave, så ingen får dobbeltroller. En trener i Liv Laga opptrer aldri som agent.</p>
-        </div>
-
-        <div class="kontakt-boks" id="skjema">
-          <h2>Meld interesse</h2>
-          <form class="skjema" data-skjema="Bli en ildsjel">
-            <fieldset>
-              <legend>Jeg vil bidra som</legend>
-              <div class="valg">
-                <label><input type="radio" name="Rolle" value="Trener og mentor" required> Trener og mentor</label>
-                <label><input type="radio" name="Rolle" value="Observatør"> Observatør</label>
-                <label><input type="radio" name="Rolle" value="Juridisk rådgivning og trygg formidling"> Juridisk rådgivning og trygg formidling</label>
-                <label><input type="radio" name="Rolle" value="Utviklingsteam"> Utviklingsteam</label>
-                <label><input type="radio" name="Rolle" value="Ambassadør"> Ambassadør</label>
-                <label><input type="radio" name="Rolle" value="Fadder og rådgiver"> Fadder og rådgiver</label>
-              </div>
-            </fieldset>
-            <label>Navn<input name="Navn" autocomplete="name" required></label>
-            <label>E-post<input name="E-post" type="email" autocomplete="email" required></label>
-            <label>Hvor bor du?<input name="Sted" autocomplete="address-level2"></label>
-            <label>Erfaring og bakgrunn<textarea name="Erfaring" rows="4"></textarea></label>
-            <button class="knapp knapp-mork" type="submit">Meld interesse <span class="pil" aria-hidden="true">→</span></button>
-            <p class="skjema-svar" role="status"></p>
-          </form>
-        </div>
+    <section class="seksjon fm-snarvei bm-lenker">
+      <div class="wrap fm-snarvei-rad">
+        <a href="ny-by.html"><b>Skal du flytte?</b><span>Lag kortet ditt, så kan klubbene der du kommer invitere deg. ›</span></a>
+        <a href="vertskap.html"><b>Er du klubb?</b><span>Bli vertskap og ta imot spillere som flytter til dere. ›</span></a>
       </div>
     </section>
   </main>

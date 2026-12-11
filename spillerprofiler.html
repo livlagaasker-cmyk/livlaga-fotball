@@ -14,9 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261210k">
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
-  <link rel="stylesheet" href="stil/bane.css?v=20261211d">
+  <link rel="stylesheet" href="stil/bane.css?v=20261211l">
   <link rel="stylesheet" href="stil/typografi.css?v=20261211">
-  <script src="stil/skrivemaskin.js?v=20261211" defer></script>
+  <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
+  <script src="stil/levende-tittel.js?v=20261211" defer></script>
 </head>
 <body>
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
@@ -50,122 +51,103 @@
   </header>
 
   <main id="innhold">
-    <section class="sidetopp">
-      <div class="wrap">
-        <p class="stikkord">Spillerprofiler</p>
-        <h1>Hele reisen – på ett kort</h1>
-        <p>Lag ditt eget spillerkort. Kortet under er et eksempel, ikke en ekte spiller.</p>
-      </div>
-    </section>
-
-    <section class="seksjon lk-seksjon" id="ditt-kort">
-      <div class="wrap lk-wrap">
+    <h1 class="skjult-tittel">Spillerprofiler – lag ditt eget spillerkort</h1>
+    <section class="seksjon lk-seksjon lk-to" id="ditt-kort">
+      <div class="wrap lk-to-wrap">
         <div class="lk-venstre">
           <div class="lk-scene">
-            <div class="lk-kort" tabindex="0" role="button" aria-label="Spillerkort. Trykk for å snu kortet.">
+            <div class="lk-kort lk-eks" tabindex="0" role="button" aria-label="Ferdig spillerkort til Ola Nordmann. Trykk for å snu kortet.">
               <div class="lk-side lk-front">
                 <div class="lk-monster" aria-hidden="true"></div>
                 <img class="lk-foto" src="assets/spillerkort-spiller.jpg" alt="Fotballspiller i grønn drakt sett bakfra mens han slår ballen" width="600" height="800">
                 <img class="lk-logo" src="assets/merke.svg" alt="" width="54" height="54">
-                <span class="lk-eksempel">Eksempel</span>
                 <div class="lk-banner" aria-hidden="true"><span>LAGSPILLER</span></div>
                 <div class="lk-navnefelt">
-                  <span class="lk-skjold" data-vis="skjold" aria-hidden="true">EI</span>
+                  <span class="lk-skjold" aria-hidden="true">EI</span>
                   <div class="lk-navn">
-                    <span class="lk-fornavn" data-vis="fornavn">Ola</span>
-                    <span class="lk-etternavn" data-vis="etternavn">Nordmann</span>
-                    <span class="lk-klubb"><span data-vis="klubb">Eksempel IL</span> · <span data-vis="divisjon">4. divisjon</span></span>
+                    <span class="lk-fornavn">Ola</span>
+                    <span class="lk-etternavn">Nordmann</span>
+                    <span class="lk-klubb">Løkka IL · 4. divisjon</span>
                   </div>
                 </div>
                 <div class="lk-tall">
-                  <div class="lk-t1"><b>KAMPER</b><span data-vis="kamper">214</span></div>
-                  <div class="lk-t2"><b>ÅR</b><span data-vis="aar">17</span></div>
-                  <div class="lk-t3"><b>PASNINGER</b><span data-vis="pasninger">~9 000</span></div>
-                  <div class="lk-t4"><b>GLEDE</b><span><span data-vis="glede">9</span><small>/10</small></span></div>
+                  <div class="lk-t1"><b>KAMPER</b><span>214</span></div>
+                  <div class="lk-t2"><b>ÅR</b><span>17</span></div>
+                  <div class="lk-t3"><b>PASNINGER</b><span>~9 000</span></div>
+                  <div class="lk-t4"><b>GLEDE</b><span>9<small>/10</small></span></div>
                 </div>
                 <div class="lk-pos">
                   <svg viewBox="0 0 22 16" width="30" height="22" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg>
-                  <span data-vis="posisjon">Midtbane</span>
+                  <span>Midtbane</span>
                 </div>
                 <span class="lk-glans" aria-hidden="true"></span>
               </div>
               <div class="lk-side lk-bak">
-                <div class="lk-bak-topp"><img src="assets/merke.svg" alt="" width="40" height="40"><div><b data-vis="fullnavn">Ola Nordmann</b><span>Min historie</span></div></div>
+                <div class="lk-bak-topp"><img src="assets/merke.svg" alt="" width="40" height="40"><div><b>Ola Nordmann</b><span>Min historie</span></div></div>
                 <p class="lk-bak-sp">Hva betyr fotball for meg?</p>
-                <p class="lk-bak-svar" data-vis="betyr">Gleden ved å være en del av et lag. Det er her jeg treffer vennene mine.</p>
+                <p class="lk-bak-svar">Gleden ved å være en del av et lag. Det er her jeg treffer vennene mine.</p>
                 <p class="lk-bak-sp">Hva har fotballen gitt meg?</p>
-                <p class="lk-bak-svar" data-vis="gitt">Venner for livet, selvtillit og en grunn til å stå opp på søndager.</p>
+                <p class="lk-bak-svar">Venner for livet, selvtillit og en grunn til å stå opp på søndager.</p>
                 <p class="lk-bak-sp">Klubber</p>
-                <p class="lk-bak-svar lk-bak-liten" data-vis="klubber">Eksempel IL · Nabobyen FK · Løkka BK</p>
-                <div class="lk-gledebar" aria-hidden="true"><span style="width:90%" data-vis="gledebar"></span></div>
-                <a class="lk-kamper" href="https://www.fotball.no/" target="_blank" rel="noopener" data-vis="lenke">Se kampene mine på fotball.no ↗</a>
+                <p class="lk-bak-svar lk-bak-liten">Løkka IL · Nabobyen FK · Bygda BK</p>
+                <div class="lk-gledebar" aria-hidden="true"><span style="width:90%"></span></div>
               </div>
             </div>
           </div>
-          <p class="lk-hint">Trykk på kortet for å snu det · Bildet er KI-generert</p>
+          <p class="lk-reisen">Hele reisen – på ett kort</p>
+          <p class="lk-hint">Slik ser et ferdig kort ut · trykk for å snu det</p>
         </div>
 
-        <div class="lk-hoyre">
-          <p class="merke merke-lys">Ditt spillerkort</p>
-          <h2>Lag ditt eget spillerkort</h2>
-          <p>Fyll inn – eller trykk på 🎤 og snakk. Kortet til venstre blir ditt mens du fyller ut. Vi er ikke nøye på tallene: et anslag holder.</p>
-
-          <div class="lk-fortell">
-            <button type="button" class="lk-stor-mik" data-mik="omme"><span aria-hidden="true">🎤</span> <span class="lk-stor-tekst">Fortell om deg selv</span></button>
-            <p>Snakk fritt om hvem du er, hvor du har spilt og hva fotballen betyr for deg. Vi skriver det ned.</p>
-          </div>
-
-          <form class="skjema lk-skjema" data-skjema="Spillerkort">
-            <div class="lk-rutenett">
-              <label class="lk-felt" for="fornavn">Fornavn
-                <span class="lk-rad"><input id="fornavn" name="Fornavn" type="text" value="Ola" data-kort="fornavn" ><button type="button" class="lk-mik" data-mik="fornavn" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="etternavn">Etternavn
-                <span class="lk-rad"><input id="etternavn" name="Etternavn" type="text" value="Nordmann" data-kort="etternavn" ><button type="button" class="lk-mik" data-mik="etternavn" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="klubb">Klubb nå
-                <span class="lk-rad"><input id="klubb" name="Klubb" type="text" value="Eksempel IL" data-kort="klubb" ><button type="button" class="lk-mik" data-mik="klubb" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="divisjon">Divisjon
-                <span class="lk-rad"><input id="divisjon" name="Divisjon" type="text" value="4. divisjon" data-kort="divisjon" ><button type="button" class="lk-mik" data-mik="divisjon" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="posisjon">Posisjon
-                <span class="lk-rad"><input id="posisjon" name="Posisjon" type="text" value="Midtbane" data-kort="posisjon" ><button type="button" class="lk-mik" data-mik="posisjon" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="klubber">Klubber du har spilt for
-                <span class="lk-rad"><input id="klubber" name="Klubber" type="text" value="Eksempel IL · Nabobyen FK · Løkka BK" data-kort="klubber" ><button type="button" class="lk-mik" data-mik="klubber" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt" for="kamper">Kamper (cirka)
-                <span class="lk-rad"><input id="kamper" name="Kamper" type="number" value="214" data-kort="kamper" min="0" inputmode="numeric"></span>
-              </label>
-              <label class="lk-felt" for="aar">År med fotball
-                <span class="lk-rad"><input id="aar" name="Ar med fotball" type="number" value="17" data-kort="aar" min="0" inputmode="numeric"></span>
-              </label>
-              <label class="lk-felt" for="pasninger">Pasninger du tror du har slått
-                <span class="lk-rad"><input id="pasninger" name="Pasninger" type="number" value="9000" data-kort="pasninger" min="0" step="100" inputmode="numeric"></span>
-              </label>
-              <label class="lk-felt" for="glede"><span>Hvor glad er du i å spille fotball? <output id="glede-ut" for="glede">9</output>/10</span>
-                <input id="glede" name="Spilleglede" type="range" min="1" max="10" value="9" data-kort="glede">
-              </label>
-              <label class="lk-felt lk-bred" for="betyr">Hva betyr fotball for deg?
-                <span class="lk-rad"><textarea id="betyr" name="Hva betyr fotball" rows="3" placeholder="Gleden ved å være en del av et lag …" data-kort="betyr"></textarea><button type="button" class="lk-mik" data-mik="betyr" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt lk-bred" for="gitt">Hva har fotballen gitt deg?
-                <span class="lk-rad"><textarea id="gitt" name="Hva har fotballen gitt" rows="3" placeholder="Venner, selvtillit, et sted å høre til …" data-kort="gitt"></textarea><button type="button" class="lk-mik" data-mik="gitt" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt lk-bred" for="omme">Om meg – med egne ord
-                <span class="lk-rad"><textarea id="omme" name="Om meg" rows="3" placeholder="Trykk på «Fortell om deg selv» og snakk, eller skriv her." data-kort="omme"></textarea><button type="button" class="lk-mik" data-mik="omme" aria-label="Snakk inn"><span aria-hidden="true">🎤</span></button></span>
-              </label>
-              <label class="lk-felt lk-bred" for="lenke">Lenke til kampene dine på fotball.no <span class="km-valgfritt">valgfritt</span>
-                <span class="lk-rad"><input id="lenke" name="Lenke til kamper" type="url" placeholder="https://www.fotball.no/…" data-kort="lenke"></span>
-              </label>
+        <form class="lk-hoyre lk-mitt skjema" data-skjema="Spillerkort">
+          <p class="lk-mitt-tittel">Ditt kort <span>– trykk på feltene og skriv</span></p>
+          <div class="lk-scene">
+            <div class="lk-kort lk-ny" aria-label="Ditt spillerkort. Skriv rett på kortet.">
+              <div class="lk-side lk-front">
+                <div class="lk-monster" aria-hidden="true"></div>
+                <div class="lk-tom-foto" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="44" r="22"/><path d="M18 120c2-28 20-42 42-42s40 14 42 42z"/></svg></div>
+                <img class="lk-logo" src="assets/merke.svg" alt="" width="54" height="54">
+                <div class="lk-banner" aria-hidden="true"><span>LAGSPILLER</span></div>
+                <div class="lk-navnefelt">
+                  <span class="lk-skjold" data-vis="skjold" aria-hidden="true">?</span>
+                  <div class="lk-navn">
+                    <input class="kk-inn kk-fornavn" id="fornavn" name="Fornavn" type="text" placeholder="Fornavn" aria-label="Fornavn" autocomplete="off" >
+                    <input class="kk-inn kk-etternavn" id="etternavn" name="Etternavn" type="text" placeholder="ETTERNAVN" aria-label="ETTERNAVN" autocomplete="off" >
+                    <span class="kk-klubbrad"><input class="kk-inn kk-klubb" id="klubb" name="Klubb" type="text" placeholder="Klubb" aria-label="Klubb" autocomplete="off" ><span>·</span><input class="kk-inn kk-klubb" id="divisjon" name="Divisjon" type="text" placeholder="Divisjon" aria-label="Divisjon" autocomplete="off" ></span>
+                  </div>
+                </div>
+                <div class="lk-tall">
+                  <label class="lk-t1"><b>KAMPER</b><input class="kk-inn kk-tall" id="kamper" name="Kamper" type="number" placeholder="–" aria-label="–" autocomplete="off" min="0" inputmode="numeric"></label>
+                  <label class="lk-t2"><b>ÅR</b><input class="kk-inn kk-tall" id="aar" name="Ar med fotball" type="number" placeholder="–" aria-label="–" autocomplete="off" min="0" inputmode="numeric"></label>
+                  <label class="lk-t3"><b>PASNINGER</b><input class="kk-inn kk-tall" id="pasninger" name="Pasninger" type="number" placeholder="–" aria-label="–" autocomplete="off" min="0" step="100" inputmode="numeric"></label>
+                  <label class="lk-t4"><b>GLEDE</b><input class="kk-inn kk-tall" id="glede" name="Spilleglede" type="number" placeholder="1–10" aria-label="1–10" autocomplete="off" min="1" max="10" inputmode="numeric"></label>
+                </div>
+                <label class="lk-pos">
+                  <svg viewBox="0 0 22 16" width="30" height="22" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg>
+                  <input class="kk-inn kk-pos" id="posisjon" name="Posisjon" type="text" placeholder="POSISJON" aria-label="POSISJON" autocomplete="off" >
+                </label>
+              </div>
+              <div class="lk-side lk-bak">
+                <div class="lk-bak-topp"><img src="assets/merke.svg" alt="" width="40" height="40"><div><b data-vis="fullnavn">Ditt navn</b><span>Min historie</span></div></div>
+                <label class="lk-bak-sp" for="betyr">Hva betyr fotball for meg?</label>
+                <textarea class="kk-hand" id="betyr" name="Hva betyr fotball" rows="2" placeholder="Skriv her …"></textarea>
+                <label class="lk-bak-sp" for="gitt">Hva har fotballen gitt meg?</label>
+                <textarea class="kk-hand" id="gitt" name="Hva har fotballen gitt" rows="2" placeholder="Skriv her …"></textarea>
+                <label class="lk-bak-sp" for="klubber">Klubber</label>
+                <input class="kk-inn kk-liten" id="klubber" name="Klubber" type="text" placeholder="Klubbene du har spilt for" aria-label="Klubbene du har spilt for" autocomplete="off" >
+                <label class="lk-bak-sp" for="omme">Om meg</label>
+                <textarea class="kk-hand" id="omme" name="Om meg" rows="2" placeholder="Trykk på 🎤 og snakk, eller skriv"></textarea>
+              </div>
             </div>
-            <p class="lk-liten">Kortet er skjult til du selv velger noe annet. Bare Liv Laga ser det. Profilene er for spillere over 18 år.</p>
-            <button class="knapp knapp-mork" type="submit">Send kortet til Liv Laga <span class="pil" aria-hidden="true">→</span></button>
-            <p class="skjema-svar" role="status"></p>
-            <p class="lk-tale-feil" hidden>Nettleseren din kan ikke gjøre tale om til tekst. Bruk Chrome eller Safari, eller skriv i feltene.</p>
-          </form>
-        </div>
+          </div>
+          <div class="lk-knapper">
+            <button type="button" class="lk-snu-knapp" aria-pressed="false">↻ Snu kortet</button>
+            <button type="button" class="lk-stor-mik" data-mik="omme"><span aria-hidden="true">🎤</span> <span class="lk-stor-tekst">Fortell om deg selv</span></button>
+          </div>
+          <button class="knapp knapp-lys lk-send" type="submit">Send kortet til Liv Laga <span class="pil" aria-hidden="true">→</span></button>
+          <p class="skjema-svar" role="status"></p>
+          <p class="lk-liten-lys">Kortet er skjult til du selv velger noe annet. For spillere over 18 år.</p>
+          <p class="lk-tale-feil" hidden>Nettleseren din kan ikke gjøre tale om til tekst. Skriv på kortet i stedet.</p>
+        </form>
       </div>
     </section>
 
@@ -296,6 +278,6 @@
   </footer>
 
   <script src="assets/meny.js?v=20261210"></script>
-  <script src="assets/spillerkort.js?v=20261210"></script>
+  <script src="assets/spillerkort.js?v=20261211"></script>
 </body>
 </html>
