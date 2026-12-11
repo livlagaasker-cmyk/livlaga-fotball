@@ -209,3 +209,19 @@ a.ar-kort:hover::after, a.ar-kort:focus-visible::after { background-position: -2
 .ar-nye-tekst { margin: -.2rem 0 .8rem; color: var(--tekst-svak); font-size: .95rem; }
 @media (max-width: 900px) { .ar-nye .ar-navneliste { grid-template-columns: 1fr 1fr; } }
 .ar-kort-topp span { white-space: nowrap; }
+
+/* Klubbsiden: historien står rett ved siden av kortet (11.12.2026) */
+.ar-klubb-wrap { align-items: start; }
+.ar-klubb-kort { position: sticky; top: 96px; }
+.ar-hist-topp { max-width: 62ch; margin: 0 0 1.2rem; }
+.ar-hist-topp p { font-size: .97rem; line-height: 1.62; margin: 0 0 .7rem; color: rgba(255, 255, 255, .9); }
+.ar-hist-topp p.forbokstav::first-letter { font-family: var(--serif, Georgia, serif); font-size: 2.6em; float: left; line-height: .9; margin: .08em .12em 0 0; color: #f3c96b; }
+.ar-klubb-helt .ar-fakta-merker { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+.ar-klubb-helt .ar-fakta-merker li { font-size: .85rem; padding: .3rem .7rem .3rem 1.6rem; background: rgba(255, 255, 255, .08); border-radius: 999px; }
+.ar-klubb-helt .ar-fakta-merker li::before { left: .55rem; top: .3rem; }
+.ar-baksiden-bred { position: static; }
+.ar-baksiden-bred dl { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+@media (max-width: 900px) {
+  .ar-klubb-kort { position: static; max-width: 300px; margin: 0 auto; }
+  .ar-baksiden-bred dl { grid-template-columns: 1fr; }
+}
