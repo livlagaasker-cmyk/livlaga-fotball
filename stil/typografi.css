@@ -38,3 +38,113 @@ h3 { font-family: var(--font); font-weight: 600; font-size: 1.1rem; letter-spaci
 
 /* Skrivemaskinoverskriftene får avisas serif og rolig tempo */
 .skriv { font-family: var(--serif); font-weight: 700; }
+
+/* === TEMA: svart og oransje med grønne innslag (12.12.2026) – laget av lag_tema.py === */
+
+:root{--gronn-mork:#121212;--gronn:#1c1c1c;--gronn-midt:#c2530f;--gronn-lys:#f2a066;--gronn-lysere:#ffeadb;--papir:#faf7f3;--tekst:#161616;--tekst-svak:#555}
+.topp{background:rgba(18,18,18,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.08)!important}
+.topp .logo-navn strong,.topp .logo-navn span{color:#fff!important}
+.topp .meny a{color:#f1f1f1;border-radius:999px}
+.topp .meny a:hover{background:rgba(255,255,255,.12)!important}
+.topp .meny a[aria-current="page"]{background:#f2792b!important;color:#121212!important}
+.meny-knapp{background:#f2792b!important;color:#121212!important}
+@media (max-width:1100px){.topp .meny{background:rgba(18,18,18,.86)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}.topp .meny a{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.12)!important;color:#fff!important}}
+.bunn{background:#121212!important}
+a.knapp,.knapp{border-radius:999px}
+/* Ny meny: fem grupper med nedtrekk i glass (12.12.2026) */
+.topp .mg{display:flex;align-items:center;gap:14px}
+.topp .mg .mg-liste{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0;flex-direction:row}
+.topp .mg .mg-gr{position:relative;margin:0}
+.topp .mg .mg-knapp{font:700 .95rem var(--font);color:#f1f1f1;background:transparent;border:0;border-radius:999px;padding:.55rem .95rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.topp .mg .mg-knapp::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
+.topp .mg .mg-knapp:hover,.topp .mg .mg-gr.apen>.mg-knapp{background:rgba(255,255,255,.12)}
+.topp .mg .mg-gr.pa>.mg-knapp{color:#f2792b}
+.topp .mg .mg-under{display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:230px;flex-direction:column;align-items:stretch;gap:2px;padding:8px;margin:0;list-style:none;border-radius:16px;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.topp .mg .mg-gr.apen>.mg-under{display:flex}
+@media (min-width:1101px){.topp .mg .mg-gr:hover>.mg-under,.topp .mg .mg-gr:focus-within>.mg-under{display:flex}}
+.topp .mg .mg-under a{display:block;color:#f1f1f1!important;background:transparent!important;border:0!important;border-radius:10px;padding:.7rem .9rem;font-size:.95rem;white-space:nowrap;min-height:0}
+.topp .mg .mg-under a:hover{background:rgba(255,255,255,.1)!important}
+.topp .mg .mg-under a[aria-current="page"]{color:#f2792b!important;background:rgba(242,121,43,.12)!important}
+.topp .mg .mg-cta{background:#f2792b!important;color:#121212!important;border:0!important;font-weight:800;border-radius:999px;padding:.6rem 1.1rem;text-decoration:none;white-space:nowrap;font-size:.92rem}
+.topp .mg .mg-cta:hover{background:#ff8c42}
+@media (max-width:1100px){
+ .topp .mg{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 20px;background:rgba(14,14,14,.97)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);max-height:calc(100vh - 76px);overflow-y:auto}
+ .topp .mg.apen{display:flex}
+ .topp .mg .mg-liste{flex-direction:column;align-items:stretch;gap:12px;display:flex}
+ .topp .mg .mg-knapp{pointer-events:none;color:#9a9a9a;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
+ .topp .mg .mg-knapp::after{display:none}
+ .topp .mg .mg-gr.pa>.mg-knapp{color:#f2792b}
+ .topp .mg .mg-under{display:grid!important;position:static;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0 0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;min-width:0}
+ .topp .mg .mg-under a{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:12px;padding:.8rem .9rem;white-space:normal;font-size:1rem}
+ .topp .mg .mg-cta{text-align:center;padding:.9rem;font-size:1rem}
+}
+
+.lk-seksjon{background:radial-gradient(120% 90% at 15% 30%,#2a2a2a 0%,#121212 60%)!important}
+/* fra assets/style.css */
+.topp{border-bottom:1px solid rgba(18,18,18, .08) !important}
+.helt{background:radial-gradient(ellipse 60% 55% at 78% 18%, rgba(255, 196, 120, .35), transparent 60%),
+    linear-gradient(180deg, #23382f 0%, #163327 42%, #0f3123 62%, #0e0e0e 100%) !important}
+.veikart li{border:1px solid rgba(242,121,43,.3) !important}
+.merke{background:rgba(242,121,43,.15) !important}
+@media (max-width: 1100px){.meny{border-bottom:1px solid rgba(18,18,18,.1) !important}}
+.flis{border:1px solid rgba(18,18,18,.08) !important}
+.siluett{fill:rgba(242,121,43,.28) !important}
+.mobil-topp{background:radial-gradient(ellipse at 50% 30%, #c2530f, var(--gronn-mork) 80%) !important}
+.km-topp{background:radial-gradient(ellipse at 25% 30%, #c2530f, var(--gronn-mork) 75%) !important}
+.km-chips span{background:rgba(242,121,43,.2) !important}
+.km-linje{border-bottom:2px dashed #ead9cc !important}
+.km-hint{border-bottom:2px dashed #ead9cc !important}
+.mini-apen{background:radial-gradient(ellipse at 50% 30%, #c2530f, var(--gronn-mork) 80%) !important}
+.km-foto{border:2px solid rgba(242,121,43,.35) !important}
+.helt-stiftelse{background:rgba(242,121,43,.14) !important;border:1px solid rgba(242,121,43,.35) !important}
+.stiftelse-punkter li{border:1px solid rgba(242,121,43,.25) !important}
+.medlem{box-shadow:0 6px 20px rgba(18,18,18,.06) !important}
+.vei-boks{box-shadow:0 8px 24px rgba(18,18,18,.07) !important}
+.film{box-shadow:0 20px 50px rgba(18,18,18,.18) !important}
+.stiftelse-boks{border:1px solid rgba(242,121,43,.3) !important}
+.db-sporsmal .db-topp span{color:#f2a066 !important}
+.db-skjema input, .db-skjema textarea{border:1px solid #ead9cc !important}
+.fm-felt textarea, .fm-sok input, .fm-sok select{border:1px solid #ead9cc !important}
+.lek-bilde img{filter:drop-shadow(0 18px 24px rgba(18,18,18,.18)) !important}
+.bilde-ramme{box-shadow:0 20px 50px rgba(18,18,18,.18) !important}
+.helt h1 em{background:linear-gradient(110deg, #ffd2b3 0%, #ffd2b3 38%, #ffffff 50%, #ffd2b3 62%, #ffd2b3 100%) !important}
+.film-merke-tekst{background:rgba(18,18,18,.78) !important}
+html.js-rull .veikart li.rull-pa{box-shadow:0 0 0 1px rgba(242,121,43,.35), 0 12px 28px rgba(0,0,0,.18) !important}
+.nyby-bilde{box-shadow:0 22px 50px rgba(18,18,18,.22) !important}
+.nyby-bilde figcaption{background:linear-gradient(transparent, rgba(18,18,18,.82)) !important}
+/* fra stil/meny.css */
+@media (max-width: 1100px){.meny a{border:1px solid rgba(18,18,18, .1) !important}}
+/* fra stil/bane.css */
+.speilfilm-ramme{background:#0e0e0e !important}
+.skriv-markor{background:var(--gronn-lys, #ffd2b3) !important}
+.hand-ord{color:var(--gronn-lys, #f2a066) !important}
+@media (max-width: 900px){.fly-ord{text-shadow:0 0 2px rgba(255,255,255,.9), 0 0 7px rgba(242,121,43,.85), 0 0 16px rgba(47,143,62,.75), 0 2px 8px rgba(0,0,0,.55) !important}}
+.seksjon-hvit .veikart strong, .seksjon-hvit .veikart li strong{color:var(--gronn-mork, #121212) !important}
+.friv-topp .forbokstav::first-letter{color:var(--gronn-lys, #f2a066) !important}
+.nyby-bilde figcaption.nyby-tekst{background:linear-gradient(90deg, rgba(18,18,18,.82) 0%, rgba(18,18,18,.55) 65%, transparent 100%) !important}
+.nyby-stikk{color:#f2a066 !important}
+@media (max-width: 640px){.nyby-bilde figcaption.nyby-tekst{background:linear-gradient(transparent, rgba(18,18,18,.88) 45%) !important}}
+/* fra stil/arkiv.css */
+.ar-helt{background:radial-gradient(ellipse 45% 70% at 85% 10%, rgba(243, 201, 107, .25), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #121212, #1c1c1c 60%, #c2530f) !important}
+.ar-typer li{box-shadow:0 2px 8px rgba(18,18,18,.06) !important}
+.ar-avd{box-shadow:0 2px 10px rgba(18,18,18,.06) !important}
+.ar-klubb-helt{background:radial-gradient(ellipse 60% 90% at 15% 30%, color-mix(in srgb, var(--k1) 45%, transparent), transparent 70%), linear-gradient(160deg, #121212, #1c1c1c) !important}
+.ar-baksiden{border:3px dashed rgba(18,18,18,.18) !important}
+.ar-baksiden dl div{border-bottom:1px solid rgba(18,18,18,.1) !important}
+.ar-reise{box-shadow:0 3px 12px rgba(18,18,18,.07) !important}
+.ar-ildsjel{box-shadow:0 3px 12px rgba(18,18,18,.07) !important}
+.ar-tips{box-shadow:0 4px 16px rgba(18,18,18,.08) !important}
+.ar-klubbvalg select{border:1px solid #ead9cc !important}
+.ar-kilder{border-top:1px solid rgba(18,18,18,.12) !important}
+.ar-bak-dl div{border-bottom:1px dotted rgba(18,18,18, .2) !important}
+.ar-bak-dl dt{color:#c2530f !important}
+.ar-bak-kontakt a, .ar-bak-lenke{color:#c2530f !important}
+.ar-snu-knapp{background:#121212 !important}
+.ar-snu.snudd .ar-snu-knapp{color:#121212 !important}
+/* fra stil/klubbkort.css */
+.ar-mik{border:1px solid #ead9cc !important;color:#121212 !important}
+.ar-kilder-mini a{color:#f2a066 !important}
+.ar-bla-mini a{color:#f2a066 !important}
+/* === slutt tema === */
