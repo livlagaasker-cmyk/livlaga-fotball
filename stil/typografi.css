@@ -42,7 +42,7 @@ h3 { font-family: var(--font); font-weight: 600; font-size: 1.1rem; letter-spaci
 /* === TEMA: svart og oransje med grønne innslag (12.12.2026) – laget av lag_tema.py === */
 
 :root{--gronn-mork:#121212;--gronn:#1c1c1c;--gronn-midt:#c2530f;--gronn-lys:#f2a066;--gronn-lysere:#ffeadb;--papir:#faf7f3;--tekst:#161616;--tekst-svak:#555}
-.topp{background:rgba(18,18,18,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.08)!important}
+.topp{background:rgba(18,18,18,.88)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.08)!important}
 .topp .logo-navn strong,.topp .logo-navn span{color:#fff!important}
 .topp .meny a{color:#f1f1f1;border-radius:999px}
 .topp .meny a:hover{background:rgba(255,255,255,.12)!important}
@@ -68,7 +68,7 @@ a.knapp,.knapp{border-radius:999px}
 .topp .mg .mg-cta{background:#f2792b!important;color:#121212!important;border:0!important;font-weight:800;border-radius:999px;padding:.6rem 1.1rem;text-decoration:none;white-space:nowrap;font-size:.92rem}
 .topp .mg .mg-cta:hover{background:#ff8c42}
 @media (max-width:1100px){
- .topp .mg{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 20px;background:rgba(14,14,14,.97)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);max-height:calc(100vh - 76px);overflow-y:auto}
+ .topp nav.mg{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 20px;background:#121212!important;max-height:calc(100vh - 76px);overflow-y:auto}
  .topp .mg.apen{display:flex}
  .topp .mg .mg-liste{flex-direction:column;align-items:stretch;gap:12px;display:flex}
  .topp .mg .mg-knapp{pointer-events:none;color:#9a9a9a;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;padding:0 4px}
@@ -147,4 +147,46 @@ html.js-rull .veikart li.rull-pa{box-shadow:0 0 0 1px rgba(242,121,43,.35), 0 12
 .ar-mik{border:1px solid #ead9cc !important;color:#121212 !important}
 .ar-kilder-mini a{color:#f2a066 !important}
 .ar-bla-mini a{color:#f2a066 !important}
+/* === Ny mal for alle sider (12.12.2026): topp som forsiden, tydelige filmer, kort og knapper === */
+body{background:#faf7f3}
+h1,h2{font-family:'Libre Baskerville',Georgia,serif;letter-spacing:-.01em}
+.sidetopp{background:#121212!important;color:#fff;padding:clamp(64px,9vw,120px) 0 clamp(56px,7vw,96px)!important;position:relative;overflow:hidden}
+.sidetopp.med-bilde{background-color:#121212!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+.sidetopp.med-bilde::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,18,18,.96) 0%,rgba(18,18,18,.86) 42%,rgba(18,18,18,.35) 78%,rgba(18,18,18,.15) 100%);z-index:0}
+.sidetopp .wrap{position:relative;z-index:1}
+.sidetopp .stikkord{color:#f2792b!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.sidetopp h1{color:#fff!important;font-size:clamp(2.3rem,5.2vw,3.9rem)!important;line-height:1.05;max-width:18ch;text-wrap:balance}
+.sidetopp p{color:#d9d9d9}
+.topp-knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.knapp-oransje{background:#f2792b!important;color:#121212!important;border:0!important;font-weight:800}
+.knapp-oransje:hover{background:#ff8c42!important}
+.knapp-glass{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:760px){.sidetopp.med-bilde::before{background:linear-gradient(180deg,rgba(18,18,18,.55) 0%,rgba(18,18,18,.9) 60%)}}
+.ballfilm-topp::before{background:linear-gradient(90deg,rgba(18,18,18,.92),rgba(18,18,18,.55) 60%,rgba(18,18,18,.3))!important}
+.cta{background:#f2792b!important;color:#121212!important;border-radius:24px!important;padding:clamp(28px,4vw,48px)!important}
+.cta h2{color:#121212!important}.cta p{color:#2a2a2a!important}
+.cta .knapp{background:#121212!important;color:#fff!important;border:0!important}
+.film,.speilfilm-ramme,.avis-film video{border-radius:22px!important;overflow:hidden;box-shadow:0 28px 60px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)!important;background:#121212!important}
+.film video,.speilfilm-ramme video,.avis-film video{filter:none!important;opacity:1!important;image-rendering:auto}
+.film-merke{background:#f2792b!important;color:#121212!important;border-radius:999px!important;padding:.3rem .75rem!important;font-weight:800!important}
+.film::after,.speilfilm-ramme::after{display:none!important}
+.verdi,.medlem,.vei-boks,.km-blokk,.fm-boks,.fm-kort,.synlig-kort,.kontakt-boks{border-radius:20px!important;border:1px solid #ece4da!important;box-shadow:0 10px 30px rgba(18,18,18,.06)!important;border-top-width:1px!important}
+.verdi,.medlem{border-top:4px solid #f2792b!important}
+.seksjon h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.knapp{border-radius:999px!important;font-weight:800}
+.knapp-lys{background:#f2792b!important;color:#121212!important;border-color:#f2792b!important}
+.knapp-ramme{border-color:#121212!important;color:#121212!important}
+.lk-bilde-knapp{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:5;background:#f2792b;color:#121212;font-weight:800;font-size:.8rem;padding:.55rem .95rem;border-radius:999px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.35);white-space:nowrap}
+.lk-bilde-knapp:hover{background:#ff8c42}
+.lk-bilde-knapp:focus-within{outline:3px solid #fff;outline-offset:2px}
+.lk-eget[hidden]{display:none!important}
+.lk-ny.har-bilde .lk-bilde-knapp{top:16px;bottom:auto;left:auto;right:16px;transform:none;font-size:.68rem;padding:.35rem .7rem;background:rgba(18,18,18,.75);color:#fff}
+.lk-ny.har-bilde .lk-tom-foto{display:none}
+.sidetopp .hand-ord,.sidetopp .hand-linje em{color:#f2a066!important}
+.sidetopp .hand-linje{color:#e6e6e6!important}
+.lek-bilde{position:relative}
+.lek-bilde::before{content:"";position:absolute;left:8%;right:8%;top:12%;bottom:4%;background:radial-gradient(closest-side,rgba(242,121,43,.38),rgba(242,121,43,.12) 55%,transparent 75%);z-index:0;pointer-events:none}
+.lek-bilde img{position:relative;z-index:1;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.sidetopp .knapp-ramme,.helt .knapp-ramme{border-color:rgba(255,255,255,.7)!important;color:#fff!important}
+
 /* === slutt tema === */
