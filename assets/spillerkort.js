@@ -25,6 +25,28 @@
     var bak = !!e.target.closest(".lk-bak");
     if (bak !== ny.classList.contains("snudd")) snu(bak);
   });
+
+  // Eget bilde på kortet: krympes og vises på telefonen/PC-en. Lagres ikke og sendes ikke noe sted.
+  var bildeInn = ny.querySelector("input[data-bilde]"), egetBilde = ny.querySelector(".lk-eget");
+  if (bildeInn && egetBilde) {
+    bildeInn.addEventListener("change", function () {
+      var fil = bildeInn.files && bildeInn.files[0];
+      if (!fil || !/^image\//.test(fil.type)) return;
+      var url = URL.createObjectURL(fil), img = new Image();
+      img.onload = function () {
+        var W = 600, H = 800, sk = Math.max(W / img.width, H / img.height);
+        var c = document.createElement("canvas"); c.width = W; c.height = H;
+        var g = c.getContext("2d");
+        g.drawImage(img, (W - img.width * sk) / 2, (H - img.height * sk) / 2, img.width * sk, img.height * sk);
+        egetBilde.src = c.toDataURL("image/jpeg", .86);
+        egetBilde.hidden = false; ny.classList.add("har-bilde");
+        var t = ny.querySelector(".lk-bilde-knapp span"); if (t) t.textContent = "📷 Bytt bilde";
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    });
+    ny.querySelector(".lk-bilde-knapp").addEventListener("click", function (e) { e.stopPropagation(); });
+  }
   function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
   function valgt(navn) { var el = ny.querySelector('input[name="' + navn + '"]:checked'); return el ? el.value : ""; }
   function oppdater() {
