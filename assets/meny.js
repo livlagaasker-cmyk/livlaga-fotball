@@ -21,6 +21,33 @@
   });
 })();
 
+
+// Ny meny med grupper: nedtrekk på PC (trykk, eller pek med musa), alt synlig på mobil
+(function () {
+  var grupper = document.querySelectorAll(".mg-gr");
+  if (!grupper.length) return;
+  var pc = window.matchMedia("(min-width: 1101px)");
+  function lukk(unntak) {
+    grupper.forEach(function (g) {
+      if (g === unntak) return;
+      g.classList.remove("apen");
+      var b = g.querySelector(".mg-knapp"); if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  grupper.forEach(function (g) {
+    var b = g.querySelector(".mg-knapp");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var apen = !g.classList.contains("apen");
+      lukk(g); g.classList.toggle("apen", apen); b.setAttribute("aria-expanded", apen ? "true" : "false");
+    });
+    g.addEventListener("mouseenter", function () { if (pc.matches) { lukk(g); g.classList.add("apen"); b.setAttribute("aria-expanded", "true"); } });
+    g.addEventListener("mouseleave", function () { if (pc.matches) { g.classList.remove("apen"); b.setAttribute("aria-expanded", "false"); } });
+  });
+  document.addEventListener("click", function () { lukk(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lukk(null); });
+})();
+
 // Kontaktskjema: lager en ferdig utfylt e-post til Liv Laga Fotball.
 // Skriv inn e-postadressen her når den er klar:
 var LIV_LAGA_EPOST = "livlagaasker@gmail.com";
