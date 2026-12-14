@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupper – Liv Laga Fotball</title>
+  <meta name="description" content="Grupper i Liv Laga Fotball: finn ny klubb, kombiner fotball og studier, flytt til ny by, finn bolig, reis på kamp sammen og kjøp og selg utstyr.">
+  <meta property="og:title" content="Grupper – Liv Laga Fotball">
+  <meta property="og:description" content="Grupper i Liv Laga Fotball: finn ny klubb, kombiner fotball og studier, flytt til ny by, finn bolig, reis på kamp sammen og kjøp og selg utstyr.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261210k">
+  <link rel="stylesheet" href="stil/meny.css?v=20261211">
+  <link rel="stylesheet" href="stil/bane.css?v=20261211n">
+  <link rel="stylesheet" href="stil/typografi.css?v=20261212">
+  <link rel="stylesheet" href="stil/plattform.css?v=20261214">
+  <script>try{if(localStorage.getItem('sb-bukohtyltelhyjbcfopm-auth-token'))document.documentElement.classList.add('inne')}catch(e){}</script>
+  <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
+  <script src="stil/levende-tittel.js?v=20261211" defer></script><style>
+.gr-sitat{background:#121212;color:#fff;padding:clamp(36px,5vw,64px) 0;text-align:center}
+.gr-sitat blockquote{margin:0 auto;max-width:30ch;font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.3}
+.gr-sitat blockquote em{color:#f2792b;font-style:italic}
+.gr-sitat p{color:#bdbdbd;margin-top:14px}
+.gr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gr-flis{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#fff;border:1px solid #ece4da;border-radius:18px;padding:14px;text-decoration:none;color:#161616;font-weight:800;line-height:1.25;box-shadow:0 6px 18px rgba(18,18,18,.05);scroll-margin-top:100px;transition:transform .15s,border-color .15s}
+.gr-flis:hover,.gr-flis:focus-visible{border-color:#f2792b;transform:translateY(-2px)}
+.gr-flis:target{outline:3px solid #f2792b;outline-offset:2px}
+.gr-ik{flex:none;width:46px;height:46px;border-radius:14px;background:#ffeadb;color:#c2530f;display:grid;place-items:center}
+.gr-navn{font-size:.98rem;flex:1;min-width:0}
+.gr-bli{font:inherit;font-size:.85rem;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#f2792b;color:#121212;cursor:pointer}
+.gr-bli[aria-pressed="true"]{background:#e6f2e8;color:#2f8f3e}
+.gr-flis.er-med{border-color:#2f8f3e}
+@media (max-width:900px){.gr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gr-flis{flex-direction:column;align-items:flex-start;padding:12px;gap:8px}.gr-ik{width:40px;height:40px}.gr-navn{font-size:.9rem}.gr-bli{width:100%;margin-top:auto}}
+</style>
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+
+  <header class="topp">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Liv Laga Fotball – til forsiden">
+        <img class="logo-merke" src="assets/merke.svg" alt="" width="48" height="48">
+        <span class="logo-navn"><strong>LIV LAGA</strong><span>Fotball</span></span>
+      </a>
+      <button class="meny-knapp" type="button" aria-expanded="false" aria-controls="meny">
+        <span class="strek" aria-hidden="true"></span><span class="tekst">Meny</span>
+      </button>
+      <nav class="meny mg" id="meny" aria-label="Hovedmeny">
+        <ul class="mg-liste"><li class="mg-l kun-inne"><a class="mg-lenke" href="hjem.html">Hjem</a></li><li class="mg-l "><a class="mg-lenke" href="spillere.html">Spillere</a></li><li class="mg-l "><a class="mg-lenke" href="arkiv.html">Klubber</a></li><li class="mg-l "><a class="mg-lenke" href="grupper.html" aria-current="page">Grupper</a></li><li class="mg-l kun-inne"><a class="mg-lenke" href="meldinger.html">Meldinger<span class="mg-tall" data-ulest hidden></span></a></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-mer">Mer</button><ul class="mg-under" id="mg-mer"><li><a href="om-oss.html">Om Liv Laga</a></li><li><a href="filosofi.html">Vår filosofi</a></li><li><a href="slik-drives-vi.html">Slik drives vi</a></li><li><a href="akademi.html">Akademiet</a></li><li><a href="ny-by.html">Ny i byen</a></li><li><a href="fellesskap.html">Vertskap</a></li><li><a href="bli-med.html">Bli frivillig</a></li><li><a href="kontakt.html">Bli partner og kontakt</a></li><li class="kun-inne"><a href="profil.html#endre">Innstillinger</a></li><li class="kun-inne"><a href="#" data-logg-ut>Logg ut</a></li></ul></li></ul>
+        <a class="mg-logginn kun-ute" href="hjem.html">Logg inn</a>
+        <a class="mg-cta kun-ute" href="hjem.html">Lag spillerkortet ditt</a>
+        <a class="mg-meg kun-inne" href="profil.html" data-min-profil><span class="mg-avatar" aria-hidden="true"></span>Meg</a>
+      </nav>
+    </div>
+  </header>
+  <nav class="bunnmeny kun-inne" aria-label="Snarveier"><a href="hjem.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Hjem</a><a href="spillere.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c2.8 0 4.8 1.8 5.5 5"/></svg>Spillere</a><a href="grupper.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 20c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5"/></svg>Grupper</a><a href="meldinger.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>Meldinger<span class="mg-tall" data-ulest hidden></span></a><a href="profil.html" data-min-profil><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.1-7 8-7s7 2.6 8 7"/></svg>Meg</a></nav>
+
+  <main id="innhold">
+    <section class="sidetopp med-bilde" style="background-image:url(assets/film-lag.jpg) !important">
+      <div class="wrap">
+        <p class="stikkord">Liv Laga Fotball</p>
+        <h1>Grupper – der folk finner hverandre</h1>
+        <p>Spillere, trenere og supportere på tvers av klubber og divisjoner.</p>
+      <div class="topp-knapper"><a class="knapp knapp-oransje" href="#gruppene">Bli med i en gruppe</a></div></div>
+    </section>
+    <section class="gr-sitat">
+      <div class="wrap">
+        <blockquote>«Liv Laga Fotball skal ikke velge hvem som blir oppdaget. <em>Liv Laga skal gi alle muligheten til å vise hvem de er.</em>»</blockquote>
+        <p>Grunntanken bak Liv Laga</p>
+      </div>
+    </section>
+
+    <section class="seksjon" id="gruppene">
+      <div class="wrap">
+        <div class="gr-grid">
+        <div class="gr-flis" id="ny-klubb">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M24 5l16 5v12c0 11-7 18-16 21C15 40 8 33 8 22V10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="22" r="6" fill="none" stroke="#2f8f3e" stroke-width="3"/><path d="M28 26l5 5" stroke="#2f8f3e" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <span class="gr-navn">På jakt etter ny klubb?<span class="gr-tall" data-grtall="ny-klubb"></span></span>
+          <button class="gr-bli" type="button" data-grp="ny-klubb" aria-pressed="false">Bli med</button>
+        </div>
+        <div class="gr-flis" id="studier">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M4 18l20-9 20 9-20 9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 22v9c4 4 20 4 24 0v-9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="34" r="4" fill="#2f8f3e"/></svg></span>
+          <span class="gr-navn">Fotball og studier<span class="gr-tall" data-grtall="studier"></span></span>
+          <button class="gr-bli" type="button" data-grp="studier" aria-pressed="false">Bli med</button>
+        </div>
+        <div class="gr-flis" id="ny-by">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M24 43s13-12 13-23a13 13 0 00-26 0c0 11 13 23 13 23z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="20" r="5" fill="#2f8f3e"/></svg></span>
+          <span class="gr-navn">Flytte til ny by<span class="gr-tall" data-grtall="ny-by"></span></span>
+          <button class="gr-bli" type="button" data-grp="ny-by" aria-pressed="false">Bli med</button>
+        </div>
+        <div class="gr-flis" id="bolig">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M6 22L24 8l18 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M11 19v20h26V19" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="27" width="8" height="12" fill="#2f8f3e"/></svg></span>
+          <span class="gr-navn">Spillerkollektiv og bolig<span class="gr-tall" data-grtall="bolig"></span></span>
+          <button class="gr-bli" type="button" data-grp="bolig" aria-pressed="false">Bli med</button>
+        </div>
+        <div class="gr-flis" id="reiser">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M6 30l36-14-8 22-10-6-6 8-2-10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#2f8f3e"/></svg></span>
+          <span class="gr-navn">Fotballreiser til England og Europa<span class="gr-tall" data-grtall="reiser"></span></span>
+          <button class="gr-bli" type="button" data-grp="reiser" aria-pressed="false">Bli med</button>
+        </div>
+        <div class="gr-flis" id="marked">
+          <span class="gr-ik" aria-hidden="true"><svg viewBox="0 0 48 48" width="26" height="26"><path d="M8 16h32l-3 24H11z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 16c0-6 3-9 7-9s7 3 7 9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="#2f8f3e"/></svg></span>
+          <span class="gr-navn">Liv Laga Marked – kjøp og salg<span class="gr-tall" data-grtall="marked"></span></span>
+          <button class="gr-bli" type="button" data-grp="marked" aria-pressed="false">Bli med</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seksjon">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Lag spillerkortet ditt</h2>
+            <p>Med spillerkortet ditt kan gruppene og klubbene se hvem du er.</p>
+          </div>
+          <a class="knapp knapp-lys" href="hjem.html">Lag spillerkortet ditt <span class="pil" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bunn">
+    <div class="wrap">
+      <p class="bunn-hand">Mer enn fotball.<br>En møteplass for glede og fellesskap.</p>
+      <div class="bunn-rad">
+        <div>
+          <strong style="color:#fff">Liv Laga Fotball</strong><br>
+          <small>Vi følger hele reisen. Karakter bygger lag.</small><br>
+          <small>Ideelt og uavhengig – under etablering som Stiftelsen Liv Laga Fotball.</small>
+        </div>
+        <nav aria-label="Bunnmeny">
+          <ul>
+          <li><a href="spillere.html">Spillere</a></li>
+          <li><a href="arkiv.html">Klubber</a></li>
+          <li><a href="grupper.html">Grupper</a></li>
+          <li><a href="om-oss.html">Om Liv Laga</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/meny.js?v=20261212"></script>
+  <script src="assets/plattform.js?v=20261214"></script>
+</body>
+</html>
