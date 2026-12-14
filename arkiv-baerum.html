@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
   <link rel="stylesheet" href="stil/bane.css?v=20261211n">
   <link rel="stylesheet" href="stil/typografi.css?v=20261212">
+  <link rel="stylesheet" href="stil/plattform.css?v=20261214">
+  <script>try{if(localStorage.getItem('sb-bukohtyltelhyjbcfopm-auth-token'))document.documentElement.classList.add('inne')}catch(e){}</script>
   <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
   <script src="stil/levende-tittel.js?v=20261211" defer></script>
   <link rel="stylesheet" href="stil/arkiv.css?v=20261211d">
@@ -35,11 +37,14 @@
         <span class="strek" aria-hidden="true"></span><span class="tekst">Meny</span>
       </button>
       <nav class="meny mg" id="meny" aria-label="Hovedmeny">
-        <ul class="mg-liste"><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-0">Spillere</button><ul class="mg-under" id="mg-0"><li><a href="spillerprofiler.html">Lag spillerkortet ditt</a></li><li><a href="akademi.html">Akademiet</a></li><li><a href="ny-by.html">Ny i byen</a></li></ul></li><li class="mg-gr pa"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-1">Klubber</button><ul class="mg-under" id="mg-1"><li><a href="arkiv.html">Alle klubbene</a></li><li><a href="index.html#kart">Kartet</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-2">Trenere og frivillige</button><ul class="mg-under" id="mg-2"><li><a href="bli-med.html">Velkommen inn</a></li><li><a href="fellesskap.html">Vertskap</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-3">Partnere</button><ul class="mg-under" id="mg-3"><li><a href="index.html#partnere">Bli partner</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-4">Om Liv Laga</button><ul class="mg-under" id="mg-4"><li><a href="om-oss.html">Om oss</a></li><li><a href="filosofi.html">Vår filosofi</a></li><li><a href="slik-drives-vi.html">Slik drives vi</a></li><li><a href="avisa.html">Avisa</a></li></ul></li></ul>
-        <a class="mg-cta" href="spillerprofiler.html#ditt-kort">Lag spillerkortet ditt</a>
+        <ul class="mg-liste"><li class="mg-l kun-inne"><a class="mg-lenke" href="hjem.html">Hjem</a></li><li class="mg-l "><a class="mg-lenke" href="spillere.html">Spillere</a></li><li class="mg-l "><a class="mg-lenke" href="arkiv.html" aria-current="page">Klubber</a></li><li class="mg-l "><a class="mg-lenke" href="grupper.html">Grupper</a></li><li class="mg-l kun-inne"><a class="mg-lenke" href="meldinger.html">Meldinger<span class="mg-tall" data-ulest hidden></span></a></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-mer">Mer</button><ul class="mg-under" id="mg-mer"><li><a href="om-oss.html">Om Liv Laga</a></li><li><a href="filosofi.html">Vår filosofi</a></li><li><a href="slik-drives-vi.html">Slik drives vi</a></li><li><a href="akademi.html">Akademiet</a></li><li><a href="ny-by.html">Ny i byen</a></li><li><a href="fellesskap.html">Vertskap</a></li><li><a href="bli-med.html">Bli frivillig</a></li><li><a href="kontakt.html">Bli partner og kontakt</a></li><li class="kun-inne"><a href="profil.html#endre">Innstillinger</a></li><li class="kun-inne"><a href="#" data-logg-ut>Logg ut</a></li></ul></li></ul>
+        <a class="mg-logginn kun-ute" href="hjem.html">Logg inn</a>
+        <a class="mg-cta kun-ute" href="hjem.html">Lag spillerkortet ditt</a>
+        <a class="mg-meg kun-inne" href="profil.html" data-min-profil><span class="mg-avatar" aria-hidden="true"></span>Meg</a>
       </nav>
     </div>
   </header>
+  <nav class="bunnmeny kun-inne" aria-label="Snarveier"><a href="hjem.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Hjem</a><a href="spillere.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c2.8 0 4.8 1.8 5.5 5"/></svg>Spillere</a><a href="grupper.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 20c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5"/></svg>Grupper</a><a href="meldinger.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>Meldinger<span class="mg-tall" data-ulest hidden></span></a><a href="profil.html" data-min-profil><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.1-7 8-7s7 2.6 8 7"/></svg>Meg</a></nav>
 
   <main id="innhold">
     <section class="ar-klubb-helt" style="--k1:#ffcc00">
@@ -114,6 +119,13 @@
       </div>
     </section>
 
+    <section class="ar-stall" id="stall" data-stall="baerum" data-klubbnavn="Bærum">
+      <div class="wrap">
+        <h2>Stallen</h2>
+        <p class="ar-stall-inn">Her bygger spillerne stallen selv. Lag spillerkortet ditt og velg Bærum som klubb, så står du her. Se også <a href="https://baerumsk.no" rel="noopener" target="_blank">klubbens egen side ↗</a>.</p>
+        <div class="ar-stall-ll"><h3>Spillere fra Bærum i Liv Laga</h3><div class="pf-folk" data-stall-ll><p class="pf-tom">Logg inn for å se hvem fra Bærum som er i Liv Laga.</p></div><a class="pf-knapp" data-stall-legg href="hjem.html">Spiller du her? Legg deg inn i stallen</a></div>
+      </div>
+    </section>
 
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "Bærum Sportsklubb", "alternateName": "Bærum", "sport": "Fotball", "foundingDate": "26. mars 1910", "url": "https://livlagafotball.no/arkiv-baerum.html", "location": {"@type": "Place", "name": "Sandvika, Akershus"}, "memberOf": {"@type": "SportsOrganization", "name": "3. divisjon"}, "sameAs": ["https://baerumsk.no"]}</script>
   </main>
@@ -129,16 +141,10 @@
         </div>
         <nav aria-label="Bunnmeny">
           <ul>
-          <li><a href="om-oss.html">Om oss</a></li>
-          <li><a href="filosofi.html">Vår filosofi</a></li>
-          <li><a href="akademi.html">Akademi</a></li>
-          <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
-          <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
-          <li><a href="ny-by.html">Ny by</a></li>
-          <li><a href="fellesskap.html">Vertskap</a></li>
-          <li><a href="bli-med.html">Velkommen inn</a></li>
-          <li><a href="avisa.html">Avisa</a></li>
-          <li><a href="arkiv.html">Klubbene</a></li>
+          <li><a href="spillere.html">Spillere</a></li>
+          <li><a href="arkiv.html">Klubber</a></li>
+          <li><a href="grupper.html">Grupper</a></li>
+          <li><a href="om-oss.html">Om Liv Laga</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </nav>
@@ -147,6 +153,7 @@
   </footer>
 
   <script src="assets/meny.js?v=20261212"></script>
+  <script src="assets/plattform.js?v=20261214"></script>
   <script src="stil/arkiv.js?v=20261211b"></script>
 </body>
 </html>
