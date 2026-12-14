@@ -8,6 +8,8 @@
   var BILDER = URL_SB + "/storage/v1/object/public/fotball-bilder/";
   var D = window.LL_DATA || { klubber: [], kommuner: [], p: [] };
   var ROLLER = { spiller: "Spiller", trener: "Trener", leder: "Leder", frivillig: "Frivillig", supporter: "Supporter", klubb: "Klubb" };
+  var PROFIL_KOL = "bruker,navn,rolle,idrett,posisjon,klubb,klubb_id,kommune,om,trener,favorittlag,reise,stat,video,bilde,kart,opprettet";
+  var UTKAST = "livlaga.kortutkast";
   var GRUPPER = { "ny-klubb": "På jakt etter ny klubb?", studier: "Fotball og studier", "ny-by": "Flytte til ny by", bolig: "Spillerkollektiv og bolig", reiser: "Fotballreiser til England og Europa", marked: "Liv Laga Marked – kjøp og salg" };
   var IK = {
     hjem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
@@ -176,6 +178,27 @@
     return '<a class="pf-person" href="profil.html?id=' + esc(p.bruker) + '">' + ava(p) + "<b>" + esc(p.navn) + "</b><small>" + esc(underlinje(p)) + "</small></a>";
   }
 
+
+  // ---------- Spillerkortet på Spillerprofiler: fritt å fylle ut, innlogging når man legger inn bilde ----------
+  function kortUtkast() {
+    var ny = $(".lk-ny"); if (!ny) return;
+    function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+    function lagre() {
+      var u = { navn: [v("fornavn"), v("etternavn")].filter(Boolean).join(" "), klubb: v("klubb"), posisjon: v("posisjon"), kamper: v("kamper"), aar: v("aar"), glede: v("glede") };
+      try { localStorage.setItem(UTKAST, JSON.stringify(u)); } catch (e) {}
+    }
+    var knapp = $(".lk-bilde-knapp", ny);
+    if (knapp) {
+      knapp.insertAdjacentHTML("afterend", '<p class="lk-inn-tekst">Logg inn for å legge inn bilde og lagre kortet. Det du har skrevet, blir med. Liv Laga godkjenner bilde og opplysninger før kortet vises for andre.</p>');
+      knapp.addEventListener("click", function (e) {
+        if (document.documentElement.classList.contains("inne") && minProfil) { e.preventDefault(); lagre(); location.href = "profil.html#endre"; return; }
+        e.preventDefault(); lagre();
+        location.href = "hjem.html?neste=" + encodeURIComponent("profil.html?ny=1");
+      }, true);
+    }
+  }
+  function lesUtkast() { try { return JSON.parse(localStorage.getItem(UTKAST) || "null"); } catch (e) { return null; } }
+
   // ---------- Lag profil (første gang) ----------
   function kommuneListe() { return '<datalist id="pf-kommuner">' + D.kommuner.map(function (k) { return '<option value="' + esc(k[0]) + '">'; }).join("") + "</datalist>"; }
   function klubbListe() { return '<datalist id="pf-klubber">' + D.klubber.map(function (k) { return '<option value="' + esc(k[1]) + '">'; }).join("") + "</datalist>"; }
@@ -184,7 +207,7 @@
 
   function nyProfilHTML() {
     return '<div class="pf-inn pf-boks" style="max-width:560px">' +
-      "<h1>Lag spillerkortet ditt</h1><p class=\"under\">Det tar ett minutt. Resten kan du fylle ut senere.</p>" +
+      "<h1>Lag spillerkortet ditt</h1><p class=\"under\">Det tar ett minutt. Resten kan du fylle ut senere. Liv Laga godkjenner bilde og opplysninger før kortet ditt vises for andre.</p>" +
       '<div class="pf-endre">' +
       '<label class="pf-felt">Navn<input id="ny-navn" autocomplete="name" maxlength="60"></label>' +
       '<div class="pf-rad"><label class="pf-felt">Jeg er<select id="ny-rolle">' + rolleValg("spiller") + "</select></label>" +
@@ -197,7 +220,8 @@
       "</div>" + kommuneListe() + klubbListe() + "</div>";
   }
   function kobleNyProfil(ferdig) {
-    var st = $("#ny-status");
+    var st = $("#ny-status"), ut = lesUtkast();
+    if (ut) { if (ut.navn) $("#ny-navn").value = ut.navn; if (ut.klubb) $("#ny-klubb").value = ut.klubb; if (ut.posisjon) $("#ny-pos").value = ut.posisjon; }
     $("#ny-lag").addEventListener("click", async function () {
       var navn = $("#ny-navn").value.trim(), fodt = parseInt($("#ny-fodt").value, 10);
       if (navn.length < 2) return status(st, "Skriv navnet ditt.", true);
@@ -208,10 +232,12 @@
         var k = await sb(), klubb = $("#ny-klubb").value.trim();
         var r = await k.from("fotball_profiler").insert({
           navn: navn, rolle: $("#ny-rolle").value, posisjon: $("#ny-pos").value.trim() || null,
-          klubb: klubb || null, klubb_id: klubbId(klubb), kommune: $("#ny-kommune").value.trim() || null, fodt: fodt
+          klubb: klubb || null, klubb_id: klubbId(klubb), kommune: $("#ny-kommune").value.trim() || null, fodt: fodt,
+          stat: (function () { var o = {}; if (ut) ["kamper", "aar", "glede"].forEach(function (x) { if (ut[x]) o[x] = String(ut[x]).slice(0, 7); }); return o; })()
         }).select().single();
         if (r.error) throw r.error;
         minProfil = r.data;
+        try { localStorage.removeItem(UTKAST); } catch (e) {}
         await synkGrupper();
         ferdig();
       } catch (x) { status(st, feilTekst(x), true); this.disabled = false; }
@@ -291,6 +317,7 @@
       '<a href="meldinger.html">' + IK.meldinger + "Meldinger</a></nav></div></aside>" +
       "<div>" +
       '<h1 class="pf-hei">Hei, ' + esc(fornavn) + "!</h1>" +
+      (p.godkjent ? "" : '<div class="pf-venter">⏳ <b>Venter på godkjenning.</b> Liv Laga sjekker bilde og opplysninger. Så snart profilen er godkjent, kan andre se den.</div>') +
       '<div class="pf-tiles" style="margin:12px 0 16px">' +
       '<a class="pf-tile" href="spillere.html">' + IK.spillere + "<b>Finn spillere</b><small>Se hvem som er i Liv Laga</small></a>" +
       '<a class="pf-tile" href="arkiv.html">' + IK.klubber + "<b>Finn klubben din</b><small>410 lag over hele landet</small></a>" +
@@ -334,12 +361,13 @@
   // ---------- Profil ----------
   async function siden_profil(rot) {
     var id = param("id");
-    if (!meg) { kreverInnlogging(rot, "Logg inn for å se profilen", "Profilene i Liv Laga ser bare de som er medlemmer. Det er gratis og tar ett minutt."); return; }
+    if (!id && !meg) { kreverInnlogging(rot, "Logg inn for å se profilen din", null); return; }
     if (!id && !minProfil) { location.href = "hjem.html"; return; }
-    var egen = !id || id === meg.id, k = await sb(), p;
+    var egen = !!meg && (!id || id === meg.id), k = await sb(), p;
+    var inn = "hjem.html?neste=" + encodeURIComponent("profil.html?id=" + id);
     if (egen) p = minProfil;
     else {
-      var r = await k.from("fotball_profiler").select("*").eq("bruker", id).maybeSingle();
+      var r = await k.from("fotball_profiler").select(PROFIL_KOL).eq("bruker", id).maybeSingle();
       p = r.data;
       if (!p) { rot.innerHTML = '<div class="pf-wrap"><div class="pf-boks"><h2>Fant ikke profilen</h2><p class="pf-tom">Den kan være skjult eller slettet.</p></div></div>'; return; }
     }
@@ -347,7 +375,7 @@
     var ant = await Promise.all([
       k.from("fotball_folger").select("folger", { count: "exact", head: true }).eq("folges", p.bruker),
       k.from("fotball_folger").select("folges", { count: "exact", head: true }).eq("folger", p.bruker),
-      egen ? Promise.resolve({ data: null }) : k.from("fotball_folger").select("folges").eq("folger", meg.id).eq("folges", p.bruker).maybeSingle()
+      egen || !meg ? Promise.resolve({ data: null }) : k.from("fotball_folger").select("folges").eq("folger", meg.id).eq("folges", p.bruker).maybeSingle()
     ]);
     var folgere = ant[0].count || 0, folger = ant[1].count || 0, jegFolger = !!ant[2].data;
     var staller = [];
@@ -363,14 +391,15 @@
       '<p class="rolle">' + esc([ROLLER[p.rolle], p.posisjon].filter(Boolean).join(" · ")) +
       (p.klubb ? " · " + (kId ? '<a href="arkiv-' + esc(kId) + '.html">' + esc(p.klubb) + "</a>" : esc(p.klubb)) : "") + (p.kommune ? " · " + esc(p.kommune) : "") + "</p>" +
       "</div></div>" +
+      (egen && !p.godkjent ? '<div class="pf-venter">⏳ <b>Venter på godkjenning.</b> Liv Laga sjekker bilde og opplysninger. Så snart profilen er godkjent, kan andre se den.</div>' : "") +
       '<div class="pf-boks" style="margin-top:16px"><div class="pf-tall"><span><b id="pf-folgere">' + folgere + "</b> følgere</span><span><b>" + folger + "</b> følger</span>" + (p.trener ? '<span class="pf-merke">' + esc(p.trener) + "</span>" : "") +
       staller.map(function (x) { return '<a class="pf-merke" href="arkiv-' + esc(x.klubb_id) + '.html#stall">✓ Stall 2026: ' + esc(knavn[x.klubb_id] || x.klubb_id) + (x.nr ? " · nr. " + esc(x.nr) : "") + "</a>"; }).join("") + "</div>" +
       '<div class="pf-handling">' + (egen
         ? '<button class="pf-knapp" type="button" id="pf-endreknapp">Endre profil</button><a class="pf-knapp lys" href="hjem.html">Til Hjem</a>'
         : '<button class="pf-knapp' + (jegFolger ? " lys" : "") + '" type="button" id="pf-folg" aria-pressed="' + jegFolger + '">' + (jegFolger ? "✓ Følger" : "Følg") + "</button>" +
-          '<a class="pf-knapp svart" href="meldinger.html?med=' + esc(p.bruker) + '">Send melding</a>' +
+          '<a class="pf-knapp svart" href="' + (meg ? "meldinger.html?med=" + esc(p.bruker) : inn) + '">Send melding</a>' + (!meg ? "" :
           '<span class="pf-mer"><button class="pf-knapp lys liten" type="button" id="pf-merknapp" aria-expanded="false" aria-label="Mer">•••</button>' +
-          '<span class="pf-mer-meny" id="pf-mermeny" hidden><button type="button" data-meld="' + esc(p.bruker) + '">⚑ Meld fra</button><button type="button" class="rod" id="pf-blokker">🚫 Blokker</button></span></span>') +
+          '<span class="pf-mer-meny" id="pf-mermeny" hidden><button type="button" data-meld="' + esc(p.bruker) + '">⚑ Meld fra</button><button type="button" class="rod" id="pf-blokker">🚫 Blokker</button></span></span>')) +
       '</div><p class="pf-status" id="pf-hstatus" role="status"></p></div>' +
       '<div id="pf-innhold" class="pf-under"><div>' +
       (p.om ? '<div class="pf-boks"><h2>Om meg</h2><p style="margin:0;white-space:pre-wrap">' + esc(p.om) + "</p></div>" : "") +
@@ -403,6 +432,7 @@
       return;
     }
     $("#pf-folg").addEventListener("click", async function () {
+      if (!meg) { location.href = inn; return; }
       var b = this; b.disabled = true;
       try {
         var r = jegFolger ? await k.from("fotball_folger").delete().eq("folger", meg.id).eq("folges", p.bruker) : await k.from("fotball_folger").insert({ folges: p.bruker });
@@ -413,6 +443,7 @@
       } catch (x) { status(hst, minProfil ? feilTekst(x) : "Lag spillerkortet ditt først.", true); }
       b.disabled = false;
     });
+    if (!meg) return;
     $("#pf-merknapp").addEventListener("click", function () { var m = $("#pf-mermeny"); m.hidden = !m.hidden; this.setAttribute("aria-expanded", !m.hidden); });
     var blokkTrykk = 0;
     $("#pf-blokker").addEventListener("click", async function () {
@@ -455,6 +486,7 @@
       '<fieldset><legend>Video <small style="font-weight:500">(lenker til YouTube)</small></legend>' + [0, 1, 2, 3].map(function (i) { return '<input class="e-video" style="font:inherit;border:1px solid #d9d0c4;border-radius:12px;padding:.7rem .8rem" placeholder="https://www.youtube.com/watch?v=…" value="' + esc(vid[i]) + '">'; }).join("") + "</fieldset>" +
       '<fieldset><legend>Synlighet</legend><label class="pf-sjekk"><input type="checkbox" id="e-synlig"' + (p.synlig ? " checked" : "") + "> Andre medlemmer kan se profilen min</label>" +
       '<label class="pf-sjekk"><input type="checkbox" id="e-kart"' + (p.kart ? " checked" : "") + "> Vis meg på kartet – bare kommunen, aldri hvor jeg bor</label></fieldset>" +
+      '<p class="pf-tom" style="margin:0">Når du endrer bilde eller opplysninger, sjekker Liv Laga dem før andre ser endringen.</p>' +
       '<div class="pf-handling"><button class="pf-knapp" type="button" id="e-lagre">Lagre</button><button class="pf-knapp lys" type="button" id="e-avbryt">Avbryt</button></div>' +
       '<p class="pf-status" id="e-status" role="status"></p>' +
       '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:#666">Innstillinger og konto</summary><div class="pf-handling" style="margin-top:10px"><button class="pf-knapp lys liten" type="button" data-logg-ut>Logg ut</button><button class="pf-knapp lys liten" type="button" id="e-slett" style="color:#b3261e">Slett profilen min</button></div></details>' +
@@ -546,15 +578,8 @@
 
   // ---------- Spillere (søk og kart) ----------
   async function siden_spillere(rot) {
-    if (!meg) {
-      var antall = "";
-      try { var k0 = await sb(); var t = await k0.rpc("fotball_profil_tall"); if (t.data) antall = t.data; } catch (e) {}
-      kreverInnlogging(rot, "Se spillerne i Liv Laga", (antall ? antall + " spillere, trenere og frivillige har laget spillerkort. " : "") + "Logg inn for å se dem – gratis, og det tar ett minutt.");
-      $(".pf-wrap", rot).insertAdjacentHTML("afterbegin", '<div style="max-width:460px;margin:0 auto 16px">' + finnDegSelvHTML() + "</div>");
-      kobleFinnDegSelv();
-      return;
-    }
     rot.innerHTML = '<div class="pf-wrap">' +
+      (meg ? "" : '<div class="pf-boks pf-lagkort"><div><b>Er du med?</b> Lag spillerkortet ditt – det tar ett minutt.</div><a class="pf-knapp" href="spillerprofiler.html#ditt-kort">Lag spillerkortet ditt</a></div>') +
       '<div class="pf-sokerad"><form class="pf-sok" id="sp-sok" role="search"><input id="sp-q" placeholder="Søk på navn, klubb eller kommune" aria-label="Søk"><button class="pf-knapp" type="submit">Søk</button></form>' +
       '<div class="pf-filter" id="sp-rolle"><button type="button" data-r="" aria-pressed="true">Alle</button>' + Object.keys(ROLLER).map(function (r) { return '<button type="button" data-r="' + r + '" aria-pressed="false">' + ROLLER[r] + "</button>"; }).join("") + "</div></div>" +
       finnDegSelvHTML() + '<div style="height:16px"></div>' +
@@ -695,7 +720,7 @@
     var her = location.pathname.split("/").pop() || ("arkiv-" + kid + ".html");
     var inn = "hjem.html?neste=" + encodeURIComponent(her + "#stall");
     $$("[data-stall-legg]", rot).forEach(function (a) {
-      a.href = !meg ? inn : !minProfil ? "hjem.html" : "profil.html?klubb=" + encodeURIComponent(knavn) + "#endre";
+      a.href = !meg ? "spillerprofiler.html#ditt-kort" : !minProfil ? "hjem.html" : "profil.html?klubb=" + encodeURIComponent(knavn) + "#endre";
       if (minProfil && (minProfil.klubb_id === kid)) { a.textContent = "✓ Du står med " + knavn + " på profilen din"; a.classList.add("lys"); }
     });
     // Godkjente koblinger
@@ -711,18 +736,17 @@
       });
     } catch (e) {}
     // Mine egne krav som venter
+    try {
+      var q0 = await k.from("fotball_profiler").select("bruker,navn,rolle,posisjon,klubb,kommune,bilde").eq("klubb_id", kid).limit(60);
+      var l0 = q0.data || [], boks0 = $("[data-stall-ll]", rot);
+      if (boks0) boks0.innerHTML = l0.length ? l0.map(personHTML).join("") : '<p class="pf-tom">Ingen fra ' + esc(knavn) + " har laget spillerkort ennå. Bli den første!</p>";
+    } catch (e) {}
     if (meg) {
       try {
         var mine = await k.from("fotball_stall_krav").select("navn,status").eq("bruker", meg.id).eq("klubb_id", kid);
         (mine.data || []).forEach(function (x) {
           $$("li[data-navn]", rot).forEach(function (li) { if (li.dataset.navn === x.navn && x.status === "venter") $(".hvem", li).innerHTML = '<span class="ar-venter">Sendt – Liv Laga sjekker</span>'; });
         });
-      } catch (e) {}
-      // Spillere fra klubben i Liv Laga
-      try {
-        var q = await k.from("fotball_profiler").select("bruker,navn,rolle,posisjon,klubb,kommune,bilde").eq("klubb_id", kid).limit(60);
-        var l = q.data || [], boks = $("[data-stall-ll]", rot);
-        if (boks) boks.innerHTML = l.length ? l.map(personHTML).join("") : '<p class="pf-tom">Ingen fra ' + esc(knavn) + " har laget spillerkort ennå. Bli den første!</p>";
       } catch (e) {}
     }
     rot.addEventListener("click", async function (e) {
@@ -765,6 +789,17 @@
     var r = await k.from("fotball_meld_fra").select("*").order("tid", { ascending: false }).limit(200);
     var l = r.data || [];
     var ps = await profiler(l.map(function (x) { return x.om_bruker; }).filter(Boolean).concat(l.map(function (x) { return x.fra; })));
+    var pv = await k.from("fotball_profiler").select("*").eq("godkjent", false).order("oppdatert", { ascending: true }).limit(200);
+    var venter = pv.data || [];
+    var venterHTML = '<div class="pf-boks"><h2>Profiler som venter på godkjenning (' + venter.length + ")</h2>" + (venter.length ? venter.map(function (x) {
+      var s2 = x.stat || {};
+      return '<div class="pf-boks pf-adm-profil">' + ava(x) + '<div style="flex:1;min-width:0"><p style="margin:0"><b>' + esc(x.navn) + "</b> · " + esc(underlinje(x)) + (x.fodt ? " · født " + esc(x.fodt) : "") + (x.trener ? " · " + esc(x.trener) : "") + "</p>" +
+        (x.om ? '<p style="margin:6px 0 0;white-space:pre-wrap">' + esc(x.om) + "</p>" : "") +
+        ((x.reise || []).length ? '<p style="margin:6px 0 0;color:#555">Reisen: ' + esc(x.reise.map(function (r) { return [r.klubb, [r.fra, r.til].filter(Boolean).join("–"), r.tekst].filter(Boolean).join(" "); }).join(" · ")) + "</p>" : "") +
+        (Object.keys(s2).length ? '<p style="margin:6px 0 0;color:#555">Tall: ' + esc(Object.keys(s2).map(function (n) { return n + " " + s2[n]; }).join(", ")) + "</p>" : "") +
+        ((x.video || []).length ? '<p style="margin:6px 0 0;color:#555">Video: ' + esc(x.video.join(" ")) + "</p>" : "") +
+        '<div class="pf-handling" style="margin-top:10px"><button class="pf-knapp liten" data-godkjennprofil="' + esc(x.bruker) + '">Godkjenn</button><a class="pf-knapp lys liten" href="profil.html?id=' + esc(x.bruker) + '">Se profilen</a><button class="pf-knapp lys liten" data-slettprofil="' + esc(x.bruker) + '" style="color:#b3261e">Slett profilen</button></div></div></div>';
+    }).join("") : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
     var kr = await k.from("fotball_stall_krav").select("*").eq("status", "venter").order("tid", { ascending: true }).limit(200);
     var krav = kr.data || [];
     await profiler(krav.map(function (x) { return x.bruker; }));
@@ -774,7 +809,7 @@
         '<a href="profil.html?id=' + esc(x.bruker) + '">' + esc(pp.navn || "?") + "</a> (" + esc([pp.klubb, pp.kommune].filter(Boolean).join(", ")) + ")</p>" +
         '<div class="pf-handling"><button class="pf-knapp liten" data-godkjenn="' + x.id + '">Godkjenn</button><button class="pf-knapp lys liten" data-avsla="' + x.id + '">Avslå</button></div></div>';
     }).join("") : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
-    rot.innerHTML = '<div class="pf-wrap">' + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
+    rot.innerHTML = '<div class="pf-wrap">' + venterHTML + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
       var om = profilCache[m.om_bruker] || {}, fra = profilCache[m.fra] || {};
       return '<div class="pf-boks"' + (m.ferdig ? ' style="opacity:.55"' : "") + "><p style=\"margin:0 0 6px\"><b>Om:</b> " + (m.om_bruker ? '<a href="profil.html?id=' + esc(m.om_bruker) + '">' + esc(om.navn || m.om_bruker) + "</a>" : "–") +
         " · <b>Fra:</b> " + esc(fra.navn || m.fra) + " · " + esc(new Date(m.tid).toLocaleString("no-NO")) + "</p><p style=\"margin:0 0 10px;white-space:pre-wrap\">" + esc(m.grunn) + "</p>" +
@@ -782,6 +817,8 @@
         (m.om_bruker ? '<button class="pf-knapp lys liten" data-slettprofil="' + esc(m.om_bruker) + '" style="color:#b3261e">Slett profilen</button>' : "") + "</div></div>";
     }).join("") : '<p class="pf-tom">Ingen meldinger. ' + (r.error ? esc(feilTekst(r.error)) : "") + "</p>") + "</div></div>";
     rot.addEventListener("click", async function (e) {
+      var gp = e.target.closest("[data-godkjennprofil]");
+      if (gp) { gp.disabled = true; var rp = await k.from("fotball_profiler").update({ godkjent: true }).eq("bruker", gp.dataset.godkjennprofil); if (rp.error) { gp.textContent = feilTekst(rp.error); gp.disabled = false; } else location.reload(); return; }
       var gk = e.target.closest("[data-godkjenn]"), av = e.target.closest("[data-avsla]");
       if (gk || av) { var rr = await k.from("fotball_stall_krav").update({ status: gk ? "godkjent" : "avslatt" }).eq("id", (gk || av).dataset[gk ? "godkjenn" : "avsla"]); if (rr.error) (gk || av).textContent = feilTekst(rr.error); else location.reload(); return; }
       var f = e.target.closest("[data-ferdig]"), s = e.target.closest("[data-slettprofil]");
@@ -795,6 +832,7 @@
   async function start() {
     var rot = document.getElementById("pf");
     var trengerSb = rot || harToken() || $("[data-grp]") || $("[data-stall]");
+    kortUtkast();
     if (!trengerSb) return;
     try { await hentMeg(); } catch (e) {
       if (rot) rot.innerHTML = '<div class="pf-wrap"><div class="pf-boks"><p class="pf-tom">' + esc(feilTekst(e)) + "</p></div></div>";

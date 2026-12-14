@@ -244,3 +244,9 @@ html.inne .kun-ute,html:not(.inne) .kun-inne{display:none!important}
 .pf-finnsvar span{font-size:.82rem;color:#666}
 .pf-tall a.pf-merke{text-decoration:none}
 .ar-stall{scroll-margin-top:72px}
+
+.pf-lagkort{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.lk-inn-tekst{font-size:.8rem;color:#666;margin:6px 0 0;text-align:center}
+
+.pf-venter{background:#fff4e6;border:1px solid #f6c48f;color:#5a2a08;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:.92rem}
+.pf-adm-profil{display:flex;gap:14px;align-items:flex-start}
