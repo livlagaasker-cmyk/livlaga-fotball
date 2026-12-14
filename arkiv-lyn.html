@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
   <link rel="stylesheet" href="stil/bane.css?v=20261211n">
   <link rel="stylesheet" href="stil/typografi.css?v=20261212">
+  <link rel="stylesheet" href="stil/plattform.css?v=20261214">
+  <script>try{if(localStorage.getItem('sb-bukohtyltelhyjbcfopm-auth-token'))document.documentElement.classList.add('inne')}catch(e){}</script>
   <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
   <script src="stil/levende-tittel.js?v=20261211" defer></script>
   <link rel="stylesheet" href="stil/arkiv.css?v=20261211d">
@@ -35,11 +37,14 @@
         <span class="strek" aria-hidden="true"></span><span class="tekst">Meny</span>
       </button>
       <nav class="meny mg" id="meny" aria-label="Hovedmeny">
-        <ul class="mg-liste"><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-0">Spillere</button><ul class="mg-under" id="mg-0"><li><a href="spillerprofiler.html">Lag spillerkortet ditt</a></li><li><a href="akademi.html">Akademiet</a></li><li><a href="ny-by.html">Ny i byen</a></li></ul></li><li class="mg-gr pa"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-1">Klubber</button><ul class="mg-under" id="mg-1"><li><a href="arkiv.html">Alle klubbene</a></li><li><a href="index.html#kart">Kartet</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-2">Trenere og frivillige</button><ul class="mg-under" id="mg-2"><li><a href="bli-med.html">Velkommen inn</a></li><li><a href="fellesskap.html">Vertskap</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-3">Partnere</button><ul class="mg-under" id="mg-3"><li><a href="index.html#partnere">Bli partner</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-4">Om Liv Laga</button><ul class="mg-under" id="mg-4"><li><a href="om-oss.html">Om oss</a></li><li><a href="filosofi.html">Vår filosofi</a></li><li><a href="slik-drives-vi.html">Slik drives vi</a></li><li><a href="avisa.html">Avisa</a></li></ul></li></ul>
-        <a class="mg-cta" href="spillerprofiler.html#ditt-kort">Lag spillerkortet ditt</a>
+        <ul class="mg-liste"><li class="mg-l kun-inne"><a class="mg-lenke" href="hjem.html">Hjem</a></li><li class="mg-l "><a class="mg-lenke" href="spillere.html">Spillere</a></li><li class="mg-l "><a class="mg-lenke" href="arkiv.html" aria-current="page">Klubber</a></li><li class="mg-l "><a class="mg-lenke" href="grupper.html">Grupper</a></li><li class="mg-l kun-inne"><a class="mg-lenke" href="meldinger.html">Meldinger<span class="mg-tall" data-ulest hidden></span></a></li><li class="mg-gr"><button class="mg-knapp" type="button" aria-expanded="false" aria-controls="mg-mer">Mer</button><ul class="mg-under" id="mg-mer"><li><a href="om-oss.html">Om Liv Laga</a></li><li><a href="filosofi.html">Vår filosofi</a></li><li><a href="slik-drives-vi.html">Slik drives vi</a></li><li><a href="akademi.html">Akademiet</a></li><li><a href="ny-by.html">Ny i byen</a></li><li><a href="fellesskap.html">Vertskap</a></li><li><a href="bli-med.html">Bli frivillig</a></li><li><a href="kontakt.html">Bli partner og kontakt</a></li><li class="kun-inne"><a href="profil.html#endre">Innstillinger</a></li><li class="kun-inne"><a href="#" data-logg-ut>Logg ut</a></li></ul></li></ul>
+        <a class="mg-logginn kun-ute" href="hjem.html">Logg inn</a>
+        <a class="mg-cta kun-ute" href="hjem.html">Lag spillerkortet ditt</a>
+        <a class="mg-meg kun-inne" href="profil.html" data-min-profil><span class="mg-avatar" aria-hidden="true"></span>Meg</a>
       </nav>
     </div>
   </header>
+  <nav class="bunnmeny kun-inne" aria-label="Snarveier"><a href="hjem.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Hjem</a><a href="spillere.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c2.8 0 4.8 1.8 5.5 5"/></svg>Spillere</a><a href="grupper.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 20c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5"/></svg>Grupper</a><a href="meldinger.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>Meldinger<span class="mg-tall" data-ulest hidden></span></a><a href="profil.html" data-min-profil><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.1-7 8-7s7 2.6 8 7"/></svg>Meg</a></nav>
 
   <main id="innhold">
     <section class="ar-klubb-helt" style="--k1:#d0112b">
@@ -114,6 +119,15 @@
       </div>
     </section>
 
+    <section class="ar-stall" id="stall" data-stall="lyn" data-klubbnavn="Lyn">
+      <div class="wrap">
+        <h2>Stallen 2026 <small>20 spillere</small></h2>
+        <p class="ar-stall-inn"><b>Finn deg selv!</b> Spiller du her? Trykk «Er dette deg?», så kobler vi spillerkortet ditt til stallen når Liv Laga har sjekket det.</p>
+        <div class="ar-stall-grid"><div class="ar-stall-gr"><h3>Keepere</h3><ul><li id="stall-alexander-pedersen" data-navn="Alexander Pedersen" data-nr="1"><span class="nr">1</span><span class="navn">Alexander Pedersen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-mats-trige" data-navn="Mats Trige" data-nr="13"><span class="nr">13</span><span class="navn">Mats Trige</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li></ul></div><div class="ar-stall-gr"><h3>Forsvar</h3><ul><li id="stall-william-sell" data-navn="William Sell" data-nr="4"><span class="nr">4</span><span class="navn">William Sell</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-adne-midtskogen" data-navn="Ådne Midtskogen" data-nr="6"><span class="nr">6</span><span class="navn">Ådne Midtskogen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-davod-arzani" data-navn="Davod Arzani" data-nr="17"><span class="nr">17</span><span class="navn">Davod Arzani</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-herman-solberg-nilsen" data-navn="Herman Solberg Nilsen" data-nr="18"><span class="nr">18</span><span class="navn">Herman Solberg Nilsen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-isak-vik" data-navn="Isak Vik" data-nr="26"><span class="nr">26</span><span class="navn">Isak Vik</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-isaac-barnett" data-navn="Isaac Barnett" data-nr="27"><span class="nr">27</span><span class="navn">Isaac Barnett</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-sander-amble-haugen" data-navn="Sander Amble Haugen" data-nr="55"><span class="nr">55</span><span class="navn">Sander Amble Haugen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li></ul></div><div class="ar-stall-gr"><h3>Midtbane</h3><ul><li id="stall-isaac-monglo" data-navn="Isaac Monglo" data-nr="7"><span class="nr">7</span><span class="navn">Isaac Monglo</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-william-toft-waehler" data-navn="William Toft Wæhler" data-nr="8"><span class="nr">8</span><span class="navn">William Toft Wæhler</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-eron-isufi" data-navn="Eron Isufi" data-nr="14"><span class="nr">14</span><span class="navn">Eron Isufi</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-julius-skaug" data-navn="Julius Skaug" data-nr="21"><span class="nr">21</span><span class="navn">Julius Skaug</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-didrik-fredriksen" data-navn="Didrik Fredriksen" data-nr="24"><span class="nr">24</span><span class="navn">Didrik Fredriksen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li></ul></div><div class="ar-stall-gr"><h3>Angrep</h3><ul><li id="stall-anders-bjorntvedt-olsen" data-navn="Anders Bjørntvedt Olsen" data-nr="9"><span class="nr">9</span><span class="navn">Anders Bjørntvedt Olsen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-mathias-johansen" data-navn="Mathias Johansen" data-nr="10"><span class="nr">10</span><span class="navn">Mathias Johansen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-andreas-hellum" data-navn="Andreas Hellum" data-nr="11"><span class="nr">11</span><span class="navn">Andreas Hellum</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-ebrima-sawaneh" data-navn="Ebrima Sawaneh" data-nr="12"><span class="nr">12</span><span class="navn">Ebrima Sawaneh</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-mame-alassane-niang" data-navn="Mame Alassane Niang" data-nr="28"><span class="nr">28</span><span class="navn">Mame Alassane Niang</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li><li id="stall-brage-williamsen-hylen" data-navn="Brage Williamsen Hylen" data-nr="77"><span class="nr">77</span><span class="navn">Brage Williamsen Hylen</span><span class="hvem"><button type="button" class="ar-krav" data-krav>Er dette deg?</button></span></li></ul></div></div>
+        <p class="ar-stall-kilde">Kilde: <a href="https://en.wikipedia.org/wiki/FK_Lyn" rel="noopener" target="_blank">stallisten på Wikipedia</a> (lista er fra 28.02.2026), hentet desember 2026. Den kan ha endret seg. Står du her og vil ikke det? <a href="mailto:livlagaasker@gmail.com?subject=Fjern%20meg%20fra%20stallen">Si fra</a>, så fjerner vi deg.</p>
+        <div class="ar-stall-ll"><h3>Spillere fra Lyn i Liv Laga</h3><div class="pf-folk" data-stall-ll><p class="pf-tom">Logg inn for å se hvem fra Lyn som er i Liv Laga.</p></div><a class="pf-knapp" data-stall-legg href="hjem.html">Spiller du her? Legg deg inn i stallen</a></div>
+      </div>
+    </section>
 
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "Lyn 1896 Fotballklubb", "alternateName": "Lyn", "sport": "Fotball", "foundingDate": "3. mars 1896", "url": "https://livlagafotball.no/arkiv-lyn.html", "location": {"@type": "Place", "name": "Oslo, Oslo"}, "memberOf": {"@type": "SportsOrganization", "name": "OBOS-ligaen"}, "sameAs": ["https://lyn1896.no"]}</script>
   </main>
@@ -129,16 +143,10 @@
         </div>
         <nav aria-label="Bunnmeny">
           <ul>
-          <li><a href="om-oss.html">Om oss</a></li>
-          <li><a href="filosofi.html">Vår filosofi</a></li>
-          <li><a href="akademi.html">Akademi</a></li>
-          <li><a href="spillerprofiler.html">Spillerprofiler</a></li>
-          <li><a href="slik-drives-vi.html">Slik drives vi</a></li>
-          <li><a href="ny-by.html">Ny by</a></li>
-          <li><a href="fellesskap.html">Vertskap</a></li>
-          <li><a href="bli-med.html">Velkommen inn</a></li>
-          <li><a href="avisa.html">Avisa</a></li>
-          <li><a href="arkiv.html">Klubbene</a></li>
+          <li><a href="spillere.html">Spillere</a></li>
+          <li><a href="arkiv.html">Klubber</a></li>
+          <li><a href="grupper.html">Grupper</a></li>
+          <li><a href="om-oss.html">Om Liv Laga</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
           </ul>
         </nav>
@@ -147,6 +155,7 @@
   </footer>
 
   <script src="assets/meny.js?v=20261212"></script>
+  <script src="assets/plattform.js?v=20261214"></script>
   <script src="stil/arkiv.js?v=20261211b"></script>
 </body>
 </html>
