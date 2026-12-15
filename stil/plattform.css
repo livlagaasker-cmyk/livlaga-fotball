@@ -307,3 +307,74 @@ html.inne .kun-ute,html:not(.inne) .kun-inne{display:none!important}
 a.pf-klubbrad:hover,.pf-klubbrad:hover{border-color:var(--pf-oransje)}
 .pf-sp-h{margin:18px 0 6px;font-size:1rem}
 .pf-friv{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffeadb;border-color:#ffd2b0}
+/* Innlogget: alt ligger under spillerkortet på Min side – toppen viser bare logo og Meg (eierens ønske 15.12.2026) */
+html.inne .topp .meny-knapp,html.inne .topp .mg-liste,html.inne .topp .mg-bjelle,html.inne .bunnmeny{display:none!important}
+html.inne body{padding-bottom:0!important}
+@media (max-width:1100px){
+  html.inne .topp .meny{display:flex!important;position:static;background:none;border:0;box-shadow:none;align-items:center}
+  html.inne .topp .mg .mg-meg{padding:.35rem .9rem .35rem .35rem;font-size:.95rem;width:auto}
+}
+.pf-snarvei .mg-tall{margin-left:auto}
+/* Finn deg selv på kortet (15.12.2026) */
+.lk-ny{--lk-d1b:var(--lk-d1,#ffb37d)}
+.lk-ny .lk-tom-foto svg{fill:var(--lk-trøye,rgba(242,121,43,.25));stroke:var(--lk-d1,transparent);stroke-width:2}
+.lk-forslag{max-width:340px;margin:12px auto 0;background:#fff;border:1px solid #e8dfd4;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.12);padding:8px;text-align:left}
+.lk-f-h{margin:4px 8px 6px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2530f}
+.lk-f-rad{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px;font:inherit;text-align:left;cursor:pointer;color:#121212}
+.lk-f-rad:hover,.lk-f-rad:focus{background:#ffeadb;outline:none}
+.lk-f-rad small{display:block;color:#666;font-size:.78rem}
+.lk-f-nr{min-width:30px;height:30px;border-radius:8px;background:#121212;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.lk-f-drakt{width:26px;height:26px;border-radius:7px;border:3px solid #ccc;flex:none}
+.lk-f-ikke{display:block;width:100%;margin-top:4px;background:#121212;color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.lk-f-tom{margin:6px 8px;color:#666;font-size:.85rem}
+.lk-koblet{margin:4px;font-size:.9rem;line-height:1.45}
+.lk-koblet button{background:none;border:0;color:#c2530f;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+/* Spillere på Klubber-siden */
+.ar-fane-sp{border-color:#f2792b!important}
+.ar-sp-topp{display:grid;gap:10px;margin-bottom:14px}
+.ar-sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ar-sp-klubb{background:#fff;border:1px solid #e8dfd4;border-top:5px solid var(--lk-d1,#121212);border-radius:14px;overflow:hidden}
+.ar-sp-kh{display:block;padding:10px 12px;color:#121212;text-decoration:none;border-bottom:1px solid #f0e8de}
+.ar-sp-kh small{display:block;color:#666;font-size:.78rem}
+.ar-sp-klubb ul{list-style:none;margin:0;padding:4px 0;max-height:320px;overflow:auto}
+.ar-sp-klubb li{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:center;padding:5px 12px;font-size:.9rem}
+.ar-sp-klubb li:hover{background:#fbf5ee}
+.ar-sp-klubb li a{color:#121212;text-decoration:none}
+.ar-sp-nr{color:#999;font-weight:700;font-size:.8rem}
+.ar-sp-pos{display:none}
+.ar-sp-kort{grid-column:3;font-size:.72rem;font-weight:800;color:#c2530f!important;opacity:0;transition:opacity .2s}
+.ar-sp-klubb li:hover .ar-sp-kort,.ar-sp-kort:focus{opacity:1}
+@media (hover:none){.ar-sp-kort{opacity:1}}
+.ar-sp-ikke{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;background:#ffeadb;border-radius:16px;padding:16px 18px}
+/* Kartet på Spillere: klubbene */
+#sp-kart .kl circle{fill:#d9cdbf;transition:r .3s}
+#sp-kart .kl.pa circle{fill:#121212;stroke:#f2792b;stroke-width:3}
+#sp-kart .kl{cursor:pointer}
+#sp-kart .kl:hover circle{fill:#f2792b}
+#sp-kart .kl-navn{font:800 13px system-ui,sans-serif;fill:#121212;paint-order:stroke;stroke:#fff;stroke-width:4px}
+@media (max-width:1100px){html.inne .topp .meny.mg{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}}
+/* Min side på mobil: kortet og alle valgene øverst. Hvitt kort: mørk skrift i feltene */
+@media (max-width:1100px){
+  .pf-hjem>aside.pf-venstre{display:block!important;order:-1}
+  .pf-hjem .pf-meg .pf-gull{margin:0 auto}
+  .pf-hjem .pf-snarvei{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pf-hjem .pf-snarvei a{background:#faf7f3;border:1px solid #efe6db;padding:.7rem .6rem;font-size:.92rem}
+}
+.lk-ny .kk-inn{color:#121212!important;border-bottom-color:rgba(194,83,15,.45)!important}
+.lk-ny .kk-inn::placeholder{color:#a8998a!important}
+.lk-forslag,.lk-forslag b{color:#121212}
+/* Kartet: klubbene med stall og spillerkortene deres */
+#sp-kart .kl.st circle{stroke:#fff;stroke-width:1.5}
+#sp-kart .kl:focus{outline:none}#sp-kart .kl:focus circle{stroke:#f2792b;stroke-width:3}
+.pf-klubbpanel{border-top:6px solid var(--lk-d1,#121212)}
+.pf-kp-topp{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.pf-kp-topp h2{margin:0}.pf-kp-topp small{color:#666}
+.pf-stallkort-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+.pf-stallkort{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#121212}
+.pf-stallkort .pf-gull{zoom:.5;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.pf-stallkort:hover .pf-gull{transform:translateY(-6px) rotate(-1deg);transition:transform .3s}
+.pf-sk-cta{font-size:.72rem;text-align:center;color:#666;line-height:1.3}.pf-sk-cta b{display:block;color:#c2530f}
+.lk-nrfoto{background:linear-gradient(160deg,var(--lk-trøye,#f6f0e8),#fff)!important}
+.lk-nrfoto span{font:900 7rem/1 system-ui,sans-serif;color:var(--lk-d1,#c2530f);-webkit-text-stroke:2px #fff;text-shadow:0 6px 18px rgba(0,0,0,.18)}
+#sp-valgt:empty{display:none}#sp-valgt{margin-bottom:14px}
+@media (max-width:600px){.pf-stallkort-grid{grid-template-columns:repeat(2,1fr)}.pf-stallkort .pf-gull{zoom:.48}}

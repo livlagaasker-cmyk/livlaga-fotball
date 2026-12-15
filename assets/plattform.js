@@ -17,7 +17,12 @@
     klubber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 2.6v6.2c0 5.3-3.4 8.9-8 10.2-4.6-1.3-8-4.9-8-10.2V5.1z"/></svg>',
     grupper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 20c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5M1.5 18c.3-2.3 1.6-3.7 3.5-3.7M22.5 18c-.3-2.3-1.6-3.7-3.5-3.7"/></svg>',
     meldinger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4v-4H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>',
-    meg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.1-7 8-7s7 2.6 8 7"/></svg>'
+    meg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.1-7 8-7s7 2.6 8 7"/></svg>',
+    varsler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg>',
+    sok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 002 2h1l4 4V5L6 9H5a2 2 0 00-2 2z"/><path d="M15 8a5 5 0 010 8M18 5a9 9 0 010 14"/></svg>',
+    innst: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+    om: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+    ut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 16l4-4-4-4M14 12H3"/></svg>'
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -230,7 +235,8 @@
     var ny = $(".lk-ny"); if (!ny) return;
     function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
     function lagre() {
-      var u = { navn: [v("fornavn"), v("etternavn")].filter(Boolean).join(" "), klubb: v("klubb"), posisjon: v("posisjon"), kamper: v("kamper"), aar: v("aar"), glede: v("glede") };
+      var gml = lesUtkast() || {};
+      var u = { navn: [v("fornavn"), v("etternavn")].filter(Boolean).join(" "), klubb: v("klubb"), posisjon: v("posisjon"), kamper: v("kamper"), aar: v("aar"), glede: v("glede"), stall: gml.stall || null, klubb_id: gml.klubb_id || null };
       try { localStorage.setItem(UTKAST, JSON.stringify(u)); } catch (e) {}
     }
     var knapp = $(".lk-bilde-knapp", ny);
@@ -278,11 +284,12 @@
         var k = await sb(), klubb = $("#ny-klubb").value.trim();
         var r = await k.from("fotball_profiler").insert({
           navn: navn, rolle: $("#ny-rolle").value, posisjon: $("#ny-pos").value.trim() || null,
-          klubb: klubb || null, klubb_id: klubbId(klubb), kommune: $("#ny-kommune").value.trim() || null, fodt: fodt,
+          klubb: klubb || null, klubb_id: klubbId(klubb) || (ut && ut.klubb_id) || null, kommune: $("#ny-kommune").value.trim() || null, fodt: fodt,
           stat: (function () { var o = {}; if (ut) ["kamper", "aar", "glede"].forEach(function (x) { if (ut[x]) o[x] = String(ut[x]).slice(0, 7); }); return o; })()
         }).select().single();
         if (r.error) throw r.error;
         minProfil = r.data;
+        if (ut && ut.stall && ut.stall.k) { try { await k.from("fotball_stall_krav").insert({ klubb_id: ut.stall.k, navn: ut.stall.navn, nr: ut.stall.nr || null }); } catch (e) {} }
         try { localStorage.removeItem(UTKAST); } catch (e) {}
         await synkGrupper();
         ferdig();
@@ -360,7 +367,12 @@
       '<a href="spillere.html">' + IK.spillere + "Spillere</a>" +
       '<a href="arkiv.html">' + IK.klubber + "Klubber</a>" +
       '<a href="grupper.html">' + IK.grupper + "Grupper</a>" +
-      '<a href="meldinger.html">' + IK.meldinger + "Meldinger</a></nav></div></aside>" +
+      '<a href="meldinger.html">' + IK.meldinger + 'Meldinger<span class="mg-tall" data-ulest hidden></span></a>' +
+      '<a href="#varsler">' + IK.varsler + 'Varsler<span class="mg-tall" data-varsel hidden></span></a>' +
+      '<a href="klubben-soker.html">' + IK.sok + "Klubben søker</a>" +
+      '<a href="profil.html#endre">' + IK.innst + "Innstillinger</a>" +
+      '<a href="om-oss.html">' + IK.om + "Om Liv Laga</a>" +
+      '<a href="#" data-logg-ut>' + IK.ut + "Logg ut</a></nav></div></aside>" +
       "<div>" +
       '<h1 class="pf-hei">Hei, ' + esc(fornavn) + "!</h1>" +
       (p.godkjent ? "" : '<div class="pf-venter">⏳ <b>Venter på godkjenning.</b> Liv Laga sjekker bilde og opplysninger. Så snart profilen er godkjent, kan andre se den.</div>') +
@@ -652,9 +664,9 @@
       '<div class="pf-sokerad"><form class="pf-sok" id="sp-sok" role="search"><input id="sp-q" placeholder="Søk på navn, klubb, kommune eller fylke" aria-label="Søk"><button class="pf-knapp" type="submit">Søk</button></form>' +
       '<div class="pf-filter" id="sp-rolle">' + SOK_ROLLER.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (r[0] === startR) + '">' + r[1] + "</button>"; }).join("") + "</div></div>" +
       finnDegSelvHTML() + '<div style="height:16px"></div>' +
-      '<div class="pf-kartrad"><div><p class="pf-tom" id="sp-info" style="margin-bottom:10px"></p><div id="sp-ekstra"></div><div class="pf-folk" id="sp-liste"></div><div id="sp-stall"></div></div>' +
-      '<div class="pf-kart"><svg id="sp-kart" viewBox="0 0 400 640" role="img" aria-label="Kart over Norge med spillere"></svg><p>Spillere som har valgt å vises på kartet – bare kommunen. Trykk på en prikk.</p></div></div></div>';
-    var k = await sb(), alle = [], rolle = startR, kom = "";
+      '<div class="pf-kartrad"><div><div id="sp-valgt"></div><p class="pf-tom" id="sp-info" style="margin-bottom:10px"></p><div id="sp-ekstra"></div><div class="pf-folk" id="sp-liste"></div><div id="sp-stall"></div></div>' +
+      '<div class="pf-kart"><svg id="sp-kart" viewBox="0 0 400 640" role="img" aria-label="Kart over Norge med spillere"></svg><p>Trykk på en klubb på kartet, så kommer spillerkortene til hele stallen opp. Klubbene i Eliteserien, OBOS-ligaen og 2. divisjon har klubbens farge.</p></div></div></div>';
+    var k = await sb(), alle = [], rolle = startR, kom = "", fremhev = [], valgtKlubb = "";
     var r = await k.from("fotball_profiler").select("bruker,navn,rolle,posisjon,klubb,kommune,bilde,kart").order("opprettet", { ascending: false }).limit(1000);
     alle = r.data || [];
     var kommuner = {}; D.kommuner.forEach(function (x) { kommuner[x[0].toLowerCase()] = x; });
@@ -668,7 +680,16 @@
         var x = kommuner[n.toLowerCase()], rr = Math.min(14, 6 + tell[n] * 1.5);
         return '<g data-kom="' + esc(n) + '" tabindex="0" role="button" aria-label="' + esc(n) + ": " + tell[n] + '"><circle class="prikk' + (kom === n ? " valgt" : "") + '" cx="' + x[1] + '" cy="' + x[2] + '" r="' + rr + '"/>' + (tell[n] > 1 ? '<text x="' + x[1] + '" y="' + (x[2] + 3) + '" text-anchor="middle">' + tell[n] + "</text>" : "") + "</g>";
       }).join("");
-      $("#sp-kart").innerHTML = land + pr;
+      var lys = {}; fremhev.forEach(function (id) { lys[id] = 1; });
+      var harStall = {}; (D.stall || []).forEach(function (s) { harStall[s[0]] = 1; });
+      var kl = D.klubber.filter(function (x) { return x[7] != null; }).map(function (x) {
+        var pa = lys[x[0]] || valgtKlubb === x[0], st = harStall[x[0]], f = st ? draktFarger(x[0]) : null;
+        return '<g class="kl' + (pa ? " pa" : "") + (st ? " st" : "") + '" data-klubb="' + esc(x[0]) + '" tabindex="' + (pa || st ? 0 : -1) + '" role="button" aria-label="' + esc(x[1]) + (st ? " – se spillerkortene" : "") + '"><title>' + esc(x[1]) + "</title>" +
+          '<circle cx="' + x[7] + '" cy="' + x[8] + '" r="' + (pa ? 8 : st ? 5.5 : 3) + '"' + (f && !pa ? ' style="fill:' + esc(f.hoved) + '"' : "") + "/>" +
+          (pa && (fremhev.length <= 3 || valgtKlubb === x[0]) ? '<text class="kl-navn" x="' + (x[7] + 11) + '" y="' + (x[8] + 4) + '">' + esc(x[1]) + "</text>" : "") + "</g>";
+      });
+      kl.sort(function (a, b) { return (a.indexOf(" pa") > 0) - (b.indexOf(" pa") > 0); });
+      $("#sp-kart").innerHTML = land + kl.join("") + pr;
     }
     function klubbRad(x, frivillig) {
       return '<div class="pf-klubbrad"><a href="arkiv-' + esc(x[0]) + '.html"><b>' + esc(x[1]) + "</b><small>" + esc([NIVAA[x[2]] || "", x[3], x[4]].filter(Boolean).join(" · ")) + "</small></a>" +
@@ -689,6 +710,11 @@
       if (rolle === "spiller" && q && !kom) stall = (D.stall || []).filter(function (s) {
         var x = klubbAv[s[0]] || []; return norm([s[2], x[1], x[3], x[4]].join(" ")).indexOf(q) >= 0;
       });
+      var ny = [];
+      stall.forEach(function (x) { if (ny.indexOf(x[0]) < 0) ny.push(x[0]); });
+      (rolle === "klubb" || rolle === "frivillig" ? klubber : (q ? klubbTreff.slice(0, 6) : [])).forEach(function (x) { if (ny.indexOf(x[0]) < 0) ny.push(x[0]); });
+      if (!q) ny = [];
+      if (ny.join() !== fremhev.join()) { fremhev = ny; tegnKart(); }
       var deler = [];
       if (l.length) deler.push(l.length + (l.length === 1 ? " i Liv Laga" : " i Liv Laga"));
       if (stall.length) deler.push(stall.length + " i stallene");
@@ -719,7 +745,13 @@
       var b = e.target.closest("button"); if (!b) return; rolle = b.dataset.r;
       $$("button", this).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); vis();
     });
-    function velgKom(e) { var g = e.target.closest("[data-kom]"); if (!g) return; kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); }
+    function visKlubb(kid) {
+      valgtKlubb = kid; tegnKart();
+      var b = $("#sp-valgt"); b.innerHTML = klubbKortPanel(kid) + '<button type="button" class="pf-knapp lys liten" id="sp-lukk">Lukk</button>';
+      $("#sp-lukk").onclick = function () { valgtKlubb = ""; b.innerHTML = ""; tegnKart(); };
+      b.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function velgKom(e) { var kg = e.target.closest("[data-klubb]"); if (kg) { visKlubb(kg.dataset.klubb); return; } var g = e.target.closest("[data-kom]"); if (!g) return; kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); }
     $("#sp-kart").addEventListener("click", velgKom);
     $("#sp-kart").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); velgKom(e); } });
     tegnKart(); vis(); kobleFinnDegSelv();
@@ -1151,12 +1183,157 @@
     }).join("") : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
   }
 
+  // ---------- 15.12 kveld: finn deg selv på kortet, alle spillere, klubbfarger ----------
+  var POS = { GK: "Keeper", DF: "Forsvar", MF: "Midtbane", FW: "Angrep", Keeper: "Keeper", Forsvar: "Forsvar", Midtbane: "Midtbane", Angrep: "Angrep" };
+  function lys(hex) { var h = String(hex || "").replace("#", ""); if (h.length !== 6) return 0; var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+  function draktFarger(id) {
+    var k = D && D.klubber.filter(function (x) { return x[0] === id; })[0], d = k && k[6];
+    if (!d) return null;
+    var farger = [d[0], d[1], d[3]].filter(function (f) { return f && lys(f) < 0.88; });
+    var hoved = farger[0] || "#121212", andre = farger[1] || hoved;
+    return { trøye: d[0], hoved: hoved, andre: andre };
+  }
+  function brukDrakt(el, id) {
+    var f = id ? draktFarger(id) : null;
+    ["--lk-d1", "--lk-d2", "--lk-trøye"].forEach(function (v) { el.style.removeProperty(v); });
+    if (!f) return;
+    el.style.setProperty("--lk-d1", f.hoved); el.style.setProperty("--lk-d2", f.andre); el.style.setProperty("--lk-trøye", f.trøye);
+  }
+  function stallSok(q, maks) {
+    q = norm(q).trim(); if (q.length < 2 || !D || !D.stall) return [];
+    var ord = q.split(/\s+/);
+    return D.stall.filter(function (s) { var n = norm(s[2]); return ord.every(function (o) { return n.indexOf(o) >= 0; }); }).slice(0, maks || 6);
+  }
+  function klubbRadData(id) { return D.klubber.filter(function (x) { return x[0] === id; })[0]; }
+
+  // Byggeren på spillerprofiler.html: skriv navnet, så kommer forslag fra stallene. Ikke på lista? Velg klubben.
+  function kortFinnDeg() {
+    var ny = $(".lk-ny"); if (!ny || !D || !D.stall) return;
+    var form = ny.closest("form"), fn = $("#fornavn"), en = $("#etternavn"), kl = $("#klubb"), dv = $("#divisjon"), ps = $("#posisjon");
+    if (!fn || !en || !kl) return;
+    var panel = document.createElement("div");
+    panel.className = "lk-forslag"; panel.setAttribute("role", "listbox"); panel.hidden = true;
+    ny.closest(".lk-scene").after(panel);
+    var valgt = null;
+    function sett(el, v) { if (el) { el.value = v || ""; el.dispatchEvent(new Event("input", { bubbles: true })); } }
+    function velgKlubb(id) {
+      var k = klubbRadData(id); if (!k) return;
+      sett(kl, k[1]); sett(dv, NIVAA[k[2]] || ""); brukDrakt(ny, id); ny.dataset.klubb = id;
+    }
+    function lagreValg() {
+      try { var u = JSON.parse(localStorage.getItem(UTKAST) || "{}") || {}; u.stall = valgt; u.klubb_id = ny.dataset.klubb || null; localStorage.setItem(UTKAST, JSON.stringify(u)); } catch (e) {}
+    }
+    function velgSpiller(s) {
+      var deler = s[2].split(" "), et = deler.pop();
+      sett(fn, deler.join(" ")); sett(en, et); velgKlubb(s[0]); sett(ps, POS[s[3]] || "");
+      var chip = form && form.querySelector('input[name="Trives best"][value="' + ({ Keeper: "Keeper", Forsvar: "Forsvar", Midtbane: "Midtbane", Angrep: "Spiss" }[POS[s[3]]] || "") + '"]');
+      if (chip) { chip.checked = true; chip.dispatchEvent(new Event("change", { bubbles: true })); }
+      valgt = { k: s[0], nr: s[1] || null, navn: s[2] }; lagreValg();
+      panel.innerHTML = '<p class="lk-koblet">✓ Du står i stallen til <b>' + esc(klubbRadData(s[0])[1]) + "</b>. Kortet ditt kobles til stallen når du lagrer – Liv Laga bekrefter det. " +
+        '<button type="button" data-angre>Ikke meg</button></p>';
+      panel.hidden = false;
+    }
+    function klubbVelger(q) {
+      var l = D.klubber.filter(function (x) { return !q || norm(x[1] + " " + x[3] + " " + x[4]).indexOf(norm(q)) >= 0; }).slice(0, 8);
+      return '<p class="lk-f-h">Velg klubben din</p>' + l.map(function (x) {
+        var f = draktFarger(x[0]);
+        return '<button type="button" class="lk-f-rad" data-klubb="' + esc(x[0]) + '"><span class="lk-f-drakt" style="background:' + esc(f ? f.trøye : "#eee") + ";border-color:" + esc(f ? f.hoved : "#ccc") + '"></span><span><b>' + esc(x[1]) + "</b><small>" + esc([NIVAA[x[2]], x[3]].filter(Boolean).join(" · ")) + "</small></span></button>";
+      }).join("") + (l.length ? "" : '<p class="lk-f-tom">Ingen klubb med det navnet. Skriv klubben rett på kortet.</p>');
+    }
+    function visForslag() {
+      if (valgt) return;
+      var q = (fn.value + " " + en.value).trim(), l = stallSok(q, 6);
+      if (q.length < 2) { panel.hidden = true; return; }
+      panel.innerHTML = (l.length ? '<p class="lk-f-h">Er dette deg?</p>' + l.map(function (s, i) {
+        var k = klubbRadData(s[0]) || [s[0], s[0]];
+        return '<button type="button" class="lk-f-rad" data-i="' + i + '"><span class="lk-f-nr">' + esc(s[1] || "–") + "</span><span><b>" + esc(s[2]) + "</b><small>" + esc([k[1], POS[s[3]]].filter(Boolean).join(" · ")) + "</small></span></button>";
+      }).join("") : "") + '<button type="button" class="lk-f-ikke" data-ikke>Jeg står ikke her – velg klubben min ›</button>';
+      panel._liste = l; panel.hidden = false;
+    }
+    fn.addEventListener("input", visForslag); en.addEventListener("input", visForslag);
+    kl.addEventListener("input", function (e) {
+      if (!e.isTrusted) return;
+      delete ny.dataset.klubb; brukDrakt(ny, null);
+      var id = klubbId(kl.value); if (id) { velgKlubb(id); lagreValg(); panel.hidden = true; return; }
+      if (kl.value.trim().length >= 2) { panel.innerHTML = klubbVelger(kl.value); panel.hidden = false; }
+    });
+    panel.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.i != null) { velgSpiller(panel._liste[+b.dataset.i]); return; }
+      if (b.hasAttribute("data-ikke")) { panel.innerHTML = klubbVelger(""); setTimeout(function () { kl.focus(); }, 0); return; }
+      if (b.dataset.klubb) { velgKlubb(b.dataset.klubb); lagreValg(); panel.hidden = true; return; }
+      if (b.hasAttribute("data-angre")) { valgt = null; lagreValg(); panel.hidden = true; }
+    });
+    // Kommer fra «Lag kortet» i en stalliste: ?spiller=<klubb>~<navn-slug>
+    var sp = param("spiller");
+    if (sp) {
+      var del = sp.split("~"), s = D.stall.filter(function (x) { return x[0] === del[0] && slugg(x[2]) === del[1]; })[0];
+      if (s) setTimeout(function () { velgSpiller(s); var m = $("#ditt-kort"); if (m) m.scrollIntoView({ block: "start" }); }, 100);
+    }
+  }
+
+  // Ferdige spillerkort for spillerne i stallene (kartet på Spillere)
+  function stallKortHTML(s) {
+    var k = klubbRadData(s[0]) || [s[0], s[0]], f = draktFarger(s[0]);
+    var kort = kortHTML({ navn: s[2], posisjon: POS[s[3]] || s[3], klubb: k[1], rolle: "spiller" })
+      .replace(/<div class="lk-foto pf-ini" aria-hidden="true">[^<]*<\/div>/, '<div class="lk-foto pf-ini lk-nrfoto" aria-hidden="true"><span>' + esc(s[1] || "") + "</span></div>");
+    return '<a class="pf-stallkort" href="spillerprofiler.html?spiller=' + esc(s[0]) + "~" + esc(slugg(s[2])) + '#ditt-kort"' +
+      (f ? ' style="--lk-d1:' + esc(f.hoved) + ";--lk-d2:" + esc(f.andre) + ";--lk-d1b:" + esc(f.hoved) + ";--lk-trøye:" + esc(f.trøye) + '"' : "") + ">" + kort +
+      '<span class="pf-sk-cta">Er dette deg? <b>Gjør kortet ditt ›</b></span></a>';
+  }
+  function klubbKortPanel(kid) {
+    var k = klubbRadData(kid); if (!k) return "";
+    var l = (D.stall || []).filter(function (s) { return s[0] === kid; }), f = draktFarger(kid);
+    return '<div class="pf-boks pf-klubbpanel" style="--lk-d1:' + esc(f ? f.hoved : "#121212") + '"><div class="pf-kp-topp"><div><h2>' + esc(k[1]) + "</h2><small>" +
+      esc([NIVAA[k[2]], k[3], k[4]].filter(Boolean).join(" · ")) + '</small></div><a class="pf-knapp lys liten" href="arkiv-' + esc(kid) + '.html">Til klubben ›</a></div>' +
+      (l.length ? '<p class="pf-tom">' + l.length + " spillere i stallen 2026. Trykk på kortet ditt for å gjøre det til ditt eget.</p>" +
+        '<div class="pf-stallkort-grid">' + l.map(stallKortHTML).join("") + "</div>"
+        : '<p class="pf-tom">Vi har ikke stallen til ' + esc(k[1]) + ' ennå. Spiller du her? Lag kortet ditt og velg klubben.</p><a class="pf-knapp" href="spillerprofiler.html#ditt-kort">Lag spillerkortet ditt</a>') + "</div>";
+  }
+
+  // «Spillere» på Klubber-siden: alle spillerne i alle stallene, gruppert etter klubb
+  function alleSpillere() {
+    var rot = $("[data-alle-spillere]"); if (!rot || !D || !D.stall) return;
+    var perKlubb = {}, rekke = [];
+    D.stall.forEach(function (s) { if (!perKlubb[s[0]]) { perKlubb[s[0]] = []; rekke.push(s[0]); } perKlubb[s[0]].push(s); });
+    var ordning = { E: 0, O: 1, "2": 2, "3": 3, "4": 4 };
+    rekke.sort(function (a, b) { var ka = klubbRadData(a) || [], kb = klubbRadData(b) || []; return (ordning[ka[2]] - ordning[kb[2]]) || String(ka[1]).localeCompare(kb[1], "nb"); });
+    rot.innerHTML = '<div class="ar-sp-topp"><form class="pf-sok" role="search" onsubmit="return false"><input id="ar-sp-q" placeholder="Søk på navnet ditt eller en klubb" aria-label="Søk blant spillerne"></form>' +
+      '<div class="pf-filter" id="ar-sp-niva">' + [["", "Alle"], ["E", "Eliteserien"], ["O", "OBOS-ligaen"], ["2", "2. divisjon"]].map(function (x, i) { return '<button type="button" class="pf-chip' + (i ? "" : " pa") + '" data-n="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<p class="pf-tom" id="ar-sp-info"></p></div><div class="ar-sp-grid" id="ar-sp-grid"></div>' +
+      '<div class="ar-sp-ikke"><div><b>Står du ikke her?</b> Spiller du i 2., 3. eller 4. divisjon, eller et annet lag? Velg klubben din og lag kortet selv.</div><a class="knapp knapp-oransje" href="spillerprofiler.html#ditt-kort">Lag spillerkortet ditt</a></div>';
+    var niva = "";
+    function vis() {
+      var q = norm($("#ar-sp-q").value.trim()), n = 0, html = "";
+      rekke.forEach(function (kid) {
+        var k = klubbRadData(kid) || [kid, kid, ""]; if (niva && k[2] !== niva) return;
+        var klubbTreff = q && norm(k[1] + " " + k[3] + " " + k[4]).indexOf(q) >= 0;
+        var l = perKlubb[kid].filter(function (s) { return !q || klubbTreff || norm(s[2]).indexOf(q) >= 0; });
+        if (!l.length) return; n += l.length;
+        var f = draktFarger(kid);
+        html += '<section class="ar-sp-klubb" style="--lk-d1:' + esc(f ? f.hoved : "#121212") + '"><a class="ar-sp-kh" href="arkiv-' + esc(kid) + '.html#stall"><b>' + esc(k[1]) + "</b><small>" + esc(NIVAA[k[2]] || "") + " · " + perKlubb[kid].length + " spillere</small></a><ul>" +
+          l.map(function (s) {
+            return '<li><span class="ar-sp-nr">' + esc(s[1] || "") + '</span><a href="arkiv-' + esc(kid) + ".html#stall-" + esc(slugg(s[2])) + '">' + esc(s[2]) + '</a><span class="ar-sp-pos">' + esc(POS[s[3]] || "") + '</span><a class="ar-sp-kort" href="spillerprofiler.html?spiller=' + esc(kid) + "~" + esc(slugg(s[2])) + '#ditt-kort" title="Er dette deg? Lag spillerkortet ditt">Er dette deg?</a></li>';
+          }).join("") + "</ul></section>";
+      });
+      $("#ar-sp-grid").innerHTML = html || '<p class="pf-tom">Ingen treff. Står du ikke i en stall ennå, kan du lage kortet selv.</p>';
+      $("#ar-sp-info").textContent = n + (n === 1 ? " spiller" : " spillere");
+    }
+    $("#ar-sp-q").addEventListener("input", vis);
+    $("#ar-sp-niva").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; niva = b.dataset.n;
+      $$("button", this).forEach(function (x) { x.classList.toggle("pa", x === b); }); vis();
+    });
+    vis();
+  }
+
   // ---------- Start ----------
   var SIDER = { hjem: siden_hjem, profil: siden_profil, spillere: siden_spillere, meldinger: siden_meldinger, admin: siden_admin, sok: siden_sok };
   async function start() {
     var rot = document.getElementById("pf");
     var trengerSb = rot || harToken() || $("[data-grp]") || $("[data-stall]");
     kortUtkast();
+    try { kortFinnDeg(); alleSpillere(); } catch (e) {}
     if (rot && lenkeInn(rot)) return;
     var fraGoogle = /access_token=|[?&]code=/.test(location.hash + location.search);
     if (!trengerSb && !fraGoogle) return;

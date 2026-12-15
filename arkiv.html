@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="stil/meny.css?v=20261211">
   <link rel="stylesheet" href="stil/bane.css?v=20261211n">
   <link rel="stylesheet" href="stil/typografi.css?v=20261212">
-  <link rel="stylesheet" href="stil/plattform.css?v=20261215">
-  <link rel="stylesheet" href="stil/levende.css?v=20261215">
+  <link rel="stylesheet" href="stil/plattform.css?v=20261215b">
+  <link rel="stylesheet" href="stil/levende.css?v=20261215b">
   <script>try{if(localStorage.getItem('sb-bukohtyltelhyjbcfopm-auth-token'))document.documentElement.classList.add('inne')}catch(e){}</script>
   <script src="stil/skrivemaskin.js?v=20261211b" defer></script>
   <script src="stil/levende-tittel.js?v=20261211" defer></script>
@@ -68,6 +68,11 @@
           <button type="button" class="ar-fane" data-vis="2. divisjon" aria-selected="false">2. divisjon</button>
           <button type="button" class="ar-fane" data-vis="3. divisjon" aria-selected="false">3. divisjon</button>
           <button type="button" class="ar-fane" data-vis="4. divisjon" aria-selected="false">4. divisjon</button>
+          <button type="button" class="ar-fane ar-fane-sp" data-vis="spillere" aria-selected="false">Spillere</button>
+        </div>
+        <div class="ar-div-blokk ar-spillere" data-blokk="spillere" hidden>
+          <div class="ar-div-hode"><h2>Spillerne i stallene 2026</h2><p>Eliteserien, OBOS-ligaen og 2. divisjon. Finn deg selv – og lag spillerkortet ditt med ett trykk.</p></div>
+          <div data-alle-spillere></div>
         </div>
         <div class="ar-div-blokk" data-blokk="Eliteserien">
           <div class="ar-div-hode"><h2>Eliteserien 2027</h2><p>16 klubber. Den siste plassen avgjøres i kvalifiseringen 17. og 21. desember 2026 – kortene merket «Kvalik» kan bytte divisjon.</p></div>
@@ -20179,8 +20184,9 @@
   </footer>
 
   <script src="assets/meny.js?v=20261212"></script>
-  <script src="assets/plattform.js?v=20261215"></script>
+  <script src="assets/plattform-data.js?v=20261215b"></script>
+  <script src="assets/plattform.js?v=20261215b"></script>
   <script src="assets/levende.js?v=20261215"></script>
-  <script src="stil/arkiv.js?v=20261211b"></script>
+  <script src="stil/arkiv.js?v=20261215"></script>
 </body>
 </html>

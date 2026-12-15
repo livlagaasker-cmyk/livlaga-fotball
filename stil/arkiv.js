@@ -25,10 +25,13 @@
       var vis = f.getAttribute("data-vis");
       faner.forEach(function (x) { x.setAttribute("aria-selected", x === f ? "true" : "false"); });
       document.querySelectorAll(".ar-div-blokk").forEach(function (b) {
-        b.hidden = vis !== "alle" && b.getAttribute("data-blokk") !== vis;
+        var blokk = b.getAttribute("data-blokk");
+        b.hidden = vis === "alle" ? blokk === "spillere" : blokk !== vis;
       });
+      if (vis === "spillere" && history.replaceState) history.replaceState(null, "", "#spillere");
     });
   });
+  if (location.hash === "#spillere") { var spf = document.querySelector('.ar-fane[data-vis="spillere"]'); if (spf) { spf.click(); setTimeout(function () { spf.scrollIntoView({ block: "start" }); }, 200); } }
 
   // Trekk et tilfeldig kort
   var tilf = document.querySelector(".ar-tilfeldig");
