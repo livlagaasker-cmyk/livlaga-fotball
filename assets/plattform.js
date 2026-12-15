@@ -21,6 +21,7 @@
     varsler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg>',
     sok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 002 2h1l4 4V5L6 9H5a2 2 0 00-2 2z"/><path d="M15 8a5 5 0 010 8M18 5a9 9 0 010 14"/></svg>',
     innst: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>',
     om: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
     ut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 16l4-4-4-4M14 12H3"/></svg>'
   };
@@ -370,6 +371,7 @@
       '<a href="meldinger.html">' + IK.meldinger + 'Meldinger<span class="mg-tall" data-ulest hidden></span></a>' +
       '<a href="#varsler">' + IK.varsler + 'Varsler<span class="mg-tall" data-varsel hidden></span></a>' +
       '<a href="klubben-soker.html">' + IK.sok + "Klubben søker</a>" +
+      '<a href="fotball-tv.html">' + IK.tv + "Fotball-TV</a>" +
       '<a href="profil.html#endre">' + IK.innst + "Innstillinger</a>" +
       '<a href="om-oss.html">' + IK.om + "Om Liv Laga</a>" +
       '<a href="#" data-logg-ut>' + IK.ut + "Logg ut</a></nav></div></aside>" +
@@ -377,6 +379,7 @@
       '<h1 class="pf-hei">Hei, ' + esc(fornavn) + "!</h1>" +
       (p.godkjent ? "" : '<div class="pf-venter">⏳ <b>Venter på godkjenning.</b> Liv Laga sjekker bilde og opplysninger. Så snart profilen er godkjent, kan andre se den.</div>') +
       ferdigHTML(p) +
+      '<div id="hj-tvforslag" hidden></div>' +
       '<div class="pf-tiles" style="margin:12px 0 16px">' +
       '<a class="pf-tile" href="spillere.html">' + IK.spillere + "<b>Finn spillere</b><small>Se hvem som er i Liv Laga</small></a>" +
       '<a class="pf-tile" href="arkiv.html">' + IK.klubber + "<b>Finn klubben din</b><small>410 lag over hele landet</small></a>" +
@@ -393,6 +396,7 @@
       '<div class="pf-boks"><h2>Meldinger <a href="meldinger.html">Alle</a></h2><div class="pf-samtaler" id="hj-msg"><p class="pf-tom">Henter …</p></div></div>' +
       '<div class="pf-boks"><h2>Dine grupper <a href="grupper.html">Alle</a></h2><div class="pf-grp" id="hj-grp"></div></div>' +
       "</aside></div>";
+    tvForslagVarsel($("#hj-tvforslag"));
     $("#hj-klubbsok").addEventListener("submit", function (e) {
       e.preventDefault();
       var id = klubbId($("#hj-klubb").value);
@@ -477,6 +481,7 @@
       (vid.length ? '<div class="pf-boks"><h2>Video</h2><div class="pf-video">' + vid.map(function (v) {
         var y = ytId(v); return y ? '<button type="button" data-yt="' + esc(y) + '" style="background-image:url(https://i.ytimg.com/vi/' + esc(y) + '/hqdefault.jpg)" aria-label="Spill av video"></button>' : "";
       }).join("") + "</div></div>" : "") +
+      '<div class="pf-boks" id="pf-tv" hidden></div>' +
       "</div><div>" +
       '<div class="pf-boks"><h2>Statistikk</h2><div class="pf-statgrid"><div><b>' + esc(s.kamper || "–") + "</b><small>KAMPER</small></div><div><b>" + esc(s.mal || "–") + "</b><small>MÅL</small></div><div><b>" + esc(s.assist || "–") + "</b><small>ASSIST</small></div><div><b>" + esc(s.aar || "–") + "</b><small>ÅR</small></div></div></div>" +
       (fav.length ? '<div class="pf-boks"><h2>Favorittlag</h2><div class="pf-chips">' + fav.map(function (f) { return '<span class="pf-chip">' + esc(f) + "</span>"; }).join("") + "</div></div>" : "") +
@@ -485,6 +490,7 @@
       '<div id="pf-endre" hidden></div></div>';
 
     kobleDel(p);
+    profilVideoer(rot, p, egen);
     if (!egen && meg) k.rpc("fotball_sett_profil", { p: p.bruker }).then(function () {}, function () {});
     $$("[data-yt]", rot).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -753,6 +759,26 @@
     }
     function velgKom(e) { var kg = e.target.closest("[data-klubb]"); if (kg) { visKlubb(kg.dataset.klubb); return; } var g = e.target.closest("[data-kom]"); if (!g) return; kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); }
     $("#sp-kart").addEventListener("click", velgKom);
+    // Dra musa over kartet: klubbkortet kommer opp
+    var kartKort = document.createElement("div"); kartKort.className = "pf-kartkort"; kartKort.hidden = true; $("#sp-kart").parentNode.appendChild(kartKort);
+    var sist = "";
+    $("#sp-kart").addEventListener("pointermove", function (e) {
+      var g = e.target.closest("[data-klubb]");
+      if (!g) { kartKort.hidden = true; sist = ""; return; }
+      var kid = g.dataset.klubb, x = klubbRadData(kid); if (!x) return;
+      if (sist !== kid) {
+        sist = kid;
+        var f = draktFarger(kid), n = (D.stall || []).filter(function (s) { return s[0] === kid; }).length;
+        kartKort.style.setProperty("--lk-d1", f ? f.hoved : "#121212"); kartKort.style.setProperty("--lk-trøye", f ? f.trøye : "#f2792b");
+        kartKort.innerHTML = '<div class="pf-kk-drakt" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M18 8l-12 8 6 10 6-3v29h24V23l6 3 6-10-12-8c-2 4-6 6-12 6s-10-2-12-6z"/></svg></div>' +
+          "<b>" + esc(x[1]) + "</b><small>" + esc([NIVAA[x[2]], x[3]].filter(Boolean).join(" · ")) + "</small>" +
+          '<span class="pf-kk-hint">' + (n ? n + " spillerkort – trykk for å se dem" : "Trykk for å se klubben") + "</span>";
+      }
+      var r = this.parentNode.getBoundingClientRect();
+      var left = Math.min(r.width - 190, Math.max(4, e.clientX - r.left + 14)), top = Math.max(4, e.clientY - r.top - 110);
+      kartKort.style.left = left + "px"; kartKort.style.top = top + "px"; kartKort.hidden = false;
+    });
+    $("#sp-kart").addEventListener("pointerleave", function () { kartKort.hidden = true; sist = ""; });
     $("#sp-kart").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); velgKom(e); } });
     tegnKart(); vis(); kobleFinnDegSelv();
   }
@@ -854,6 +880,7 @@
     var her = location.pathname.split("/").pop() || ("arkiv-" + kid + ".html");
     var inn = "hjem.html?neste=" + encodeURIComponent(her + "#stall");
     folgKlubbKnapp(rot, kid);
+    klubbVideoer(rot, kid);
     hentSok({ klubb: kid }).then(function (l) {
       var b = $("[data-klubb-sok]", rot); if (!b || !l.length) return;
       $("[data-klubb-sokliste]", b).innerHTML = l.map(function (s) { return sokHTML(s, false); }).join(""); b.hidden = false;
@@ -948,17 +975,21 @@
         '<a href="profil.html?id=' + esc(x.bruker) + '">' + esc(pp.navn || "?") + "</a> (" + esc([pp.klubb, pp.kommune].filter(Boolean).join(", ")) + ")</p>" +
         '<div class="pf-handling"><button class="pf-knapp liten" data-godkjenn="' + x.id + '">Godkjenn</button><button class="pf-knapp lys liten" data-avsla="' + x.id + '">Avslå</button></div></div>';
     }).join("") : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
-    var sokHTMLadm = await adminSok(k);
-    rot.innerHTML = '<div class="pf-wrap">' + venterHTML + sokHTMLadm + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
+    var sokHTMLadm = await adminSok(k), tvHTMLadm = await adminVideo(k);
+    rot.innerHTML = '<div class="pf-wrap">' + venterHTML + tvHTMLadm + sokHTMLadm + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
       var om = profilCache[m.om_bruker] || {}, fra = profilCache[m.fra] || {};
       return '<div class="pf-boks"' + (m.ferdig ? ' style="opacity:.55"' : "") + "><p style=\"margin:0 0 6px\"><b>Om:</b> " + (m.om_bruker ? '<a href="profil.html?id=' + esc(m.om_bruker) + '">' + esc(om.navn || m.om_bruker) + "</a>" : "–") +
         " · <b>Fra:</b> " + esc(fra.navn || m.fra) + " · " + esc(new Date(m.tid).toLocaleString("no-NO")) + "</p><p style=\"margin:0 0 10px;white-space:pre-wrap\">" + esc(m.grunn) + "</p>" +
         '<div class="pf-handling"><button class="pf-knapp liten" data-ferdig="' + m.id + '"' + (m.ferdig ? " disabled" : "") + ">Ferdig</button>" +
         (m.om_bruker ? '<button class="pf-knapp lys liten" data-slettprofil="' + esc(m.om_bruker) + '" style="color:#b3261e">Slett profilen</button>' : "") + "</div></div>";
     }).join("") : '<p class="pf-tom">Ingen meldinger. ' + (r.error ? esc(feilTekst(r.error)) : "") + "</p>") + "</div></div>";
+    koblYt(rot);
     rot.addEventListener("click", async function (e) {
       var gp = e.target.closest("[data-godkjennprofil]");
       if (gp) { gp.disabled = true; var rp = await k.from("fotball_profiler").update({ godkjent: true }).eq("bruker", gp.dataset.godkjennprofil); if (rp.error) { gp.textContent = feilTekst(rp.error); gp.disabled = false; } else location.reload(); return; }
+      var tj = e.target.closest("[data-tvja],[data-tvanb]"), tn = e.target.closest("[data-tvnei]");
+      if (tj) { await k.from("fotball_video").update(tj.dataset.tvanb ? { godkjent: true, anbefalt: true } : { godkjent: true }).eq("id", tj.dataset.tvja || tj.dataset.tvanb); location.reload(); return; }
+      if (tn) { if (tn.dataset.bekreft) { await k.from("fotball_video").delete().eq("id", tn.dataset.tvnei); location.reload(); } else { tn.dataset.bekreft = 1; tn.textContent = "Trykk igjen for å slette"; } return; }
       var sj = e.target.closest("[data-sokja]"), ss = e.target.closest("[data-sokslett]");
       if (sj) { await k.from("fotball_sok").update({ godkjent: true }).eq("id", sj.dataset.sokja); location.reload(); return; }
       if (ss) { if (ss.dataset.bekreft) { await k.from("fotball_sok").delete().eq("id", ss.dataset.sokslett); location.reload(); } else { ss.dataset.bekreft = 1; ss.textContent = "Trykk igjen for å slette"; } return; }
@@ -1327,8 +1358,330 @@
     vis();
   }
 
+  // ---------- Fotball-TV (15.12.2026): YouTube spilles inne på siden, ingen videofiler lagres ----------
+  var TV_KAT = { keeper: "Keepertrening", pasning: "Pasningstrening", skudd: "Skuddtrening", forstetouch: "Førstetouch", ballkontroll: "Ballkontroll og teknikk",
+    finter: "Finter og 1 mot 1", fysisk: "Fysisk trening", mental: "Mental trening", akademiet: "Akademiet", bredde: "Breddefotball", historier: "Spillerhistorier",
+    trener: "Trenerutvikling", spiller: "Fra spillerne" };
+  var TV_REKKE = ["keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk", "mental", "akademiet", "bredde", "historier", "trener"];
+  var TV_OVELSE = ["keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk"];
+  var TV_TYPE = { highlight: "Highlights", trening: "Trening", kamp: "Kamp" };
+  var TV_ALDER = { barn: "Barn", ungdom: "Ungdom", voksen: "Voksen" };
+  var TV_ADMIN = "livlagaasker@gmail.com";
+  function tvLagret() { try { return JSON.parse(localStorage.getItem("livlaga.tv.lagret") || "[]"); } catch (e) { return []; } }
+  function tvLagre(l) { try { localStorage.setItem("livlaga.tv.lagret", JSON.stringify(l.slice(0, 200))); } catch (e) {} }
+  function tvKortHTML(v, navn, o) {
+    var y = ytId(v.url); if (!y) return ""; o = o || {};
+    var hvem = navn && navn[v.spiller || v.bruker] ? navn[v.spiller || v.bruker] : "";
+    var klubb = v.klubb_id ? klubbNavnId(v.klubb_id) : "", lagret = tvLagret().indexOf(v.id) >= 0;
+    var merke = v.spiller_ok === false ? '<span class="tv-merke venter">Venter på spilleren</span>' : (v.godkjent === false ? '<span class="tv-merke venter">Venter på Liv Laga</span>' : "");
+    return '<article class="tv-kort" id="v-' + v.id + '"><button type="button" class="tv-bilde" data-yt="' + esc(y) + '" style="background-image:url(https://i.ytimg.com/vi/' + esc(y) + '/hqdefault.jpg)" aria-label="Spill av: ' + esc(v.tittel) + '"><span class="tv-play" aria-hidden="true">▶</span>' +
+      (v.type ? '<span class="tv-merke">' + esc(TV_TYPE[v.type] || "") + "</span>" : "") + merke + "</button>" +
+      '<div class="tv-tekst">' + (o.utenKat ? "" : '<a class="tv-kat" href="fotball-tv.html#kat=' + esc(v.kategori) + '">' + esc(TV_KAT[v.kategori] || "") + (v.alder ? " · " + esc(TV_ALDER[v.alder]) : "") + "</a>") +
+      "<b>" + esc(v.tittel) + "</b>" + (v.tekst ? "<p>" + esc(v.tekst) + "</p>" : "") +
+      "<small>" + (hvem ? '<a href="profil.html?id=' + esc(v.spiller || v.bruker) + '">' + esc(hvem) + "</a>" : "") + (hvem && klubb ? " · " : "") + (klubb ? '<a href="arkiv-' + esc(v.klubb_id) + '.html">' + esc(klubb) + "</a>" : "") + "</small>" +
+      (o.utenHandling || !v.id ? "" : '<div class="tv-handling"><button type="button" data-tvlagre="' + v.id + '" aria-pressed="' + lagret + '">' + (lagret ? "★ Lagret" : "☆ Lagre") + '</button><button type="button" data-tvdel="' + v.id + '">🔗 Del</button></div>') +
+      "</div></article>";
+  }
+  // «Kinoen»: stor spiller med tittel og tekst, og «Neste»-liste ved siden av (som på SportsRecruits)
+  function kinoHTML(l, o) {
+    o = o || {}; if (!l.length) return "";
+    return '<div class="tv-kino" data-kino><div class="tv-scene"><div class="tv-skjerm" data-kino-skjerm></div><div class="tv-info" data-kino-info></div></div>' +
+      '<aside class="tv-liste" aria-label="Neste videoer"><div class="tv-liste-hode"><b>' + esc(o.tittel || "Neste") + "</b><small>" + l.length + (l.length === 1 ? " video" : " videoer") + '</small></div><div class="tv-liste-rull">' +
+      l.map(function (v, i) {
+        var y = ytId(v.url); if (!y) return "";
+        return '<button type="button" class="tv-li" data-kino-id="' + v.id + '"><span class="tv-li-bilde" style="background-image:url(https://i.ytimg.com/vi/' + esc(y) + '/mqdefault.jpg)"><span>' + (i + 1) + "</span></span>" +
+          '<span class="tv-li-tekst"><b>' + esc(v.tittel) + "</b><small>" + esc(v.type ? TV_TYPE[v.type] : TV_KAT[v.kategori] || "") + (v.alder ? " · " + esc(TV_ALDER[v.alder]) : "") + "</small></span></button>";
+      }).join("") + "</div></aside></div>";
+  }
+  function kinoStart(kino, l, navn, o) {
+    if (!kino) return; o = o || {};
+    kino._l = l; kino._navn = navn || {}; kino._merke = o.merke || {};
+    kinoVis(kino, o.forst || l[0], false);
+  }
+  function kinoVis(kino, v, spill) {
+    if (!kino || !v) return; kino._v = v;
+    var y = ytId(v.url), sk = $("[data-kino-skjerm]", kino), hvem = kino._navn[v.spiller || v.bruker], lagret = tvLagret().indexOf(v.id) >= 0;
+    sk.innerHTML = spill
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(y) + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.tittel) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : '<button type="button" class="tv-stor" data-kino-play style="background-image:url(https://i.ytimg.com/vi/' + esc(y) + '/hqdefault.jpg)" aria-label="Spill av: ' + esc(v.tittel) + '"><span class="tv-play" aria-hidden="true">▶</span></button>';
+    var klubb = v.klubb_id ? klubbNavnId(v.klubb_id) : "", merke = kino._merke[v.id];
+    $("[data-kino-info]", kino).innerHTML = (merke ? '<span class="tv-dagmerke">' + esc(merke) + "</span>" : "") +
+      '<a class="tv-kat" href="fotball-tv.html#kat=' + esc(v.kategori) + '">' + esc(TV_KAT[v.kategori] || "") + (v.type ? " · " + esc(TV_TYPE[v.type]) : "") + (v.alder ? " · " + esc(TV_ALDER[v.alder]) : "") + "</a>" +
+      "<h2>" + esc(v.tittel) + "</h2>" + (v.tekst ? "<p>" + esc(v.tekst) + "</p>" : "") +
+      '<div class="tv-info-bunn"><small>' + (hvem ? '<a href="profil.html?id=' + esc(v.spiller || v.bruker) + '">' + esc(hvem) + "</a>" : "") + (hvem && klubb ? " · " : "") + (klubb ? '<a href="arkiv-' + esc(v.klubb_id) + '.html">' + esc(klubb) + "</a>" : "") + "</small>" +
+      '<div class="tv-handling"><button type="button" data-tvlagre="' + v.id + '" aria-pressed="' + lagret + '">' + (lagret ? "★ Lagret" : "☆ Lagre") + '</button><button type="button" data-tvdel="' + v.id + '" data-tittel="' + esc(v.tittel) + '">🔗 Del</button></div></div>';
+    $$("[data-kino-id]", kino).forEach(function (b) {
+      var p = +b.dataset.kinoId === v.id; b.setAttribute("aria-current", p);
+      if (p) { var r = b.parentNode; if (b.offsetTop < r.scrollTop || b.offsetTop + b.offsetHeight > r.scrollTop + r.clientHeight) r.scrollTop = b.offsetTop - 6; }
+    });
+  }
+  function koblYt(rot) {
+    if (rot.dataset.tvkoblet) return; rot.dataset.tvkoblet = 1;
+    rot.addEventListener("click", function (e) {
+      var ki = e.target.closest("[data-kino-id]"), kp = e.target.closest("[data-kino-play]"), yt = e.target.closest("[data-yt]");
+      if (ki || kp) {
+        var kino = (ki || kp).closest("[data-kino]");
+        var v = ki ? kino._l.filter(function (x) { return x.id === +ki.dataset.kinoId; })[0] : kino._v;
+        kinoVis(kino, v, true);
+        if (ki && innerWidth < 900) kino.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+      if (yt) {
+        var k2 = $("[data-kino]", rot), v2 = k2 && k2._l ? k2._l.filter(function (x) { return x.id === +yt.dataset.vid; })[0] : null;
+        if (v2) { kinoVis(k2, v2, true); k2.scrollIntoView({ block: "start", behavior: "smooth" }); }
+        else spillYt(yt);
+        return;
+      }
+      var l = e.target.closest("[data-tvlagre]"), d = e.target.closest("[data-tvdel]");
+      if (l) {
+        var id = +l.dataset.tvlagre, ls = tvLagret(), i = ls.indexOf(id);
+        if (i >= 0) ls.splice(i, 1); else ls.unshift(id); tvLagre(ls);
+        $$('[data-tvlagre="' + id + '"]').forEach(function (b) { b.setAttribute("aria-pressed", i < 0); b.textContent = i < 0 ? "★ Lagret" : "☆ Lagre"; });
+      }
+      if (d) {
+        var url = "https://livlagafotball.no/fotball-tv.html#v-" + d.dataset.tvdel, t = d.closest(".tv-kort"), tittel = d.dataset.tittel || (t ? $("b", t).textContent : "Fotball-TV");
+        if (navigator.share) navigator.share({ title: tittel, url: url }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { d.textContent = "✓ Lenken er kopiert"; setTimeout(function () { d.textContent = "🔗 Del"; }, 2500); });
+      }
+    });
+  }
+  function spillYt(b) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label") || "Video"; f.className = "tv-iframe";
+    b.replaceWith(f);
+  }
+  var TV_FELT = "id,bruker,spiller,url,tittel,tekst,kategori,type,alder,klubb_id,anbefalt,godkjent,spiller_ok,tid";
+  async function hentVideo(filter) {
+    var k = await sb(), q = k.from("fotball_video").select(TV_FELT).eq("godkjent", true).eq("spiller_ok", true).order("tid", { ascending: false }).limit(filter.grense || 60);
+    if (filter.kategori) q = q.eq("kategori", filter.kategori);
+    if (filter.spiller) q = q.eq("spiller", filter.spiller);
+    if (filter.klubb) q = q.eq("klubb_id", filter.klubb);
+    var r = await q; return r.data || [];
+  }
+  async function navnFor(l) {
+    var ids = l.map(function (v) { return v.spiller || v.bruker; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+    if (!ids.length) return {};
+    var k = await sb(), r = await k.from("fotball_profiler").select("bruker,navn").in("bruker", ids), m = {};
+    (r.data || []).forEach(function (p) { m[p.bruker] = p.navn; }); return m;
+  }
+  function tvSkjema(id, kategorier, o) {
+    o = o || {};
+    return '<div class="pf-endre" id="' + id + '">' + (o.spillervalg ? '<label class="pf-felt">Spilleren<input id="' + id + '-spiller" list="' + id + '-spillere" placeholder="Skriv navnet på spilleren" autocomplete="off"><datalist id="' + id + '-spillere"></datalist></label>' : "") +
+      '<label class="pf-felt">Lenke til YouTube<input id="' + id + '-url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>' +
+      '<label class="pf-felt">Tittel<input id="' + id + '-tittel" maxlength="80"></label>' +
+      '<label class="pf-felt">Beskrivelse <small>(valgfritt)</small><textarea id="' + id + '-tekst" rows="2" maxlength="400"></textarea></label><div class="pf-rad">' +
+      (kategorier ? '<label class="pf-felt">Kategori<select id="' + id + '-kat">' + kategorier.map(function (x) { return '<option value="' + x + '">' + esc(TV_KAT[x]) + "</option>"; }).join("") + "</select></label>" +
+        '<label class="pf-felt">Alder<select id="' + id + '-alder"><option value="">Alle aldre</option><option value="barn">Barn</option><option value="ungdom">Ungdom</option><option value="voksen">Voksen</option></select></label>'
+        : '<label class="pf-felt">Type<select id="' + id + '-type"><option value="highlight">Highlights</option><option value="trening">Trening</option><option value="kamp">Kamp</option></select></label>') + "</div>" +
+      (o.anbefal ? '<label class="pf-sjekk"><input type="checkbox" id="' + id + '-anb"> Vis under «Anbefalt»</label>' : "") +
+      '<button class="pf-knapp" type="button" id="' + id + '-send">' + esc(o.knapp || "Legg inn") + '</button><p class="pf-status" id="' + id + '-status" role="status"></p>' + (o.notis ? '<p class="pf-tom">' + o.notis + "</p>" : "") + "</div>";
+  }
+  async function tvSend(id, ekstra) {
+    var st = $("#" + id + "-status"), url = $("#" + id + "-url").value.trim(), tittel = $("#" + id + "-tittel").value.trim();
+    if (!ytId(url) || !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url)) { status(st, "Lim inn en lenke til YouTube.", true); return false; }
+    if (tittel.length < 2) { status(st, "Skriv en tittel.", true); return false; }
+    var rad = Object.assign({ url: url.slice(0, 200), tittel: tittel, tekst: $("#" + id + "-tekst").value.trim() || null }, ekstra);
+    if ($("#" + id + "-kat")) { rad.kategori = $("#" + id + "-kat").value; rad.alder = $("#" + id + "-alder").value || null; }
+    if ($("#" + id + "-type")) rad.type = $("#" + id + "-type").value;
+    var knapp = $("#" + id + "-send"); knapp.disabled = true; status(st, "Sender …");
+    var k = await sb(), r = await k.from("fotball_video").insert(rad).select().single();
+    knapp.disabled = false;
+    if (r.error) { status(st, feilTekst(r.error), true); return false; }
+    if ($("#" + id + "-anb") && $("#" + id + "-anb").checked && r.data) await k.from("fotball_video").update({ anbefalt: true }).eq("id", r.data.id);
+    ["url", "tittel", "tekst", "spiller"].forEach(function (f) { var el = $("#" + id + "-" + f); if (el) el.value = ""; });
+    return true;
+  }
+  async function siden_tv(rot) {
+    var erAdmin = !!(meg && String(meg.email || "").toLowerCase() === TV_ADMIN);
+    var kanForeslaa = !!(minProfil && minProfil.godkjent && ["trener", "leder", "klubb"].indexOf(minProfil.rolle) >= 0);
+    var erSpiller = !!(minProfil && minProfil.rolle === "spiller");
+    rot.innerHTML = '<div class="tv-helt"><div class="pf-wrap"><span class="tv-logo">▶ Fotball-TV</span><h1>Fotball-TV</h1>' +
+      "<p>Øvelser, spillerhistorier og trenerutvikling – plukket ut og samlet på ett sted. Videoene spilles rett her på siden, fra YouTube.</p>" +
+      '<a class="pf-knapp" href="#del">＋ Legg inn video</a></div></div>' +
+      '<div class="tv-filter"><div class="pf-wrap"><nav class="tv-chips" aria-label="Kategorier"><button type="button" data-tvkat="" aria-pressed="true">Alle</button>' +
+      TV_REKKE.map(function (x) { return '<button type="button" data-tvkat="' + x + '" aria-pressed="false">' + esc(TV_KAT[x]) + "</button>"; }).join("") +
+      '<button type="button" data-tvkat="spiller" aria-pressed="false">Fra spillerne</button><button type="button" data-tvkat="lagret" aria-pressed="false">★ Min treningsliste</button></nav>' +
+      '<div class="tv-sok"><input type="search" id="tv-sok" placeholder="Søk i videoene" aria-label="Søk i videoene"><select id="tv-alder" aria-label="Alder"><option value="">Alle aldre</option><option value="barn">Barn</option><option value="ungdom">Ungdom</option><option value="voksen">Voksen</option></select></div></div></div>' +
+      '<div class="pf-wrap"><div id="tv-innhold"><p class="pf-tom">Henter …</p></div>' +
+      '<section class="pf-boks tv-del" id="del"><h2>Legg inn video</h2><div id="tv-skjema"></div><div id="tv-mine"></div></section>' +
+      '<p class="tv-om">Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Fotball-TV">Si fra</a>.</p></div>';
+    var alle = []; try { alle = await hentVideo({ grense: 400 }); } catch (e) {}
+    var navn = await navnFor(alle).catch(function () { return {}; });
+    var kat = "", alder = "", sok = "";
+    function filtrert(kt) {
+      var ls = tvLagret();
+      return alle.filter(function (v) {
+        if (kt === "lagret") { if (ls.indexOf(v.id) < 0) return false; } else if (kt && v.kategori !== kt) return false;
+        if (alder && v.alder && v.alder !== alder) return false;
+        if (sok && (v.tittel + " " + (v.tekst || "") + " " + (TV_KAT[v.kategori] || "")).toLowerCase().indexOf(sok) < 0) return false;
+        return true;
+      });
+    }
+    function rad(l, kl) { return '<div class="' + (kl || "tv-grid") + '">' + l.map(function (v) { return tvKortHTML(v, navn); }).join("") + "</div>"; }
+    var dagensId = null;
+    function vis(forst) {
+      $$("[data-tvkat]", rot).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.tvkat === kat); });
+      var inn = $("#tv-innhold"), h = "", kinoL = [], merke = {};
+      if (kat || sok) {
+        kinoL = filtrert(kat);
+        h = '<div class="tv-hode tv-sidehode"><h2>' + esc(kat === "lagret" ? "Min treningsliste" : kat ? TV_KAT[kat] : "Søk: " + sok) + "</h2><p>" + kinoL.length + (kinoL.length === 1 ? " video" : " videoer") + (kat === "lagret" ? " · lagret på denne enheten" : "") + "</p></div>" +
+          (kinoL.length ? kinoHTML(kinoL, { tittel: kat === "lagret" ? "Treningslista" : "Neste" }) + (kinoL.length > 1 ? '<section class="tv-seksjon"><div class="tv-hode"><h2>Alle i ' + esc(kat === "lagret" ? "treningslista" : kat ? TV_KAT[kat].toLowerCase() : "søket") + "</h2></div>" + rad(kinoL) + "</section>" : "")
+            : '<p class="pf-tom">' + (kat === "lagret" ? "Trykk ☆ Lagre på en video, så havner den her." : "Ingen videoer her ennå.") + "</p>");
+      } else {
+        var alleF = filtrert("");
+        var ov = alleF.filter(function (v) { return TV_OVELSE.indexOf(v.kategori) >= 0; }).sort(function (a, b) { return a.id - b.id; });
+        var dag = Math.floor(Date.now() / 864e5), dagens = ov.length ? ov[dag % ov.length] : null;
+        var anb = alleF.filter(function (v) { return v.anbefalt && (!dagens || v.id !== dagens.id); });
+        dagensId = dagens ? dagens.id : null;
+        kinoL = (dagens ? [dagens] : []).concat(anb).concat(alleF.filter(function (v) { return !v.anbefalt && (!dagens || v.id !== dagens.id); }));
+        if (dagens) merke[dagens.id] = "⚽ Dagens øvelse";
+        anb.forEach(function (v) { merke[v.id] = "★ Anbefalt"; });
+        h = kinoHTML(kinoL, { tittel: "Neste" });
+        TV_REKKE.concat(["spiller"]).forEach(function (x) {
+          var l = filtrert(x); if (!l.length) return;
+          h += '<section class="tv-seksjon"><div class="tv-hode"><h2>' + esc(TV_KAT[x]) + '</h2><button type="button" class="tv-alle" data-tvkat="' + x + '">' + (l.length > 1 ? "Se alle " + l.length + " ›" : "Åpne ›") + "</button></div>" + rad(l, "tv-strip") + "</section>";
+        });
+        if (!kinoL.length) h = '<p class="pf-tom">Ingen videoer ennå.</p>';
+      }
+      inn.innerHTML = h; koblYt(rot);
+      kinoStart($("[data-kino]", inn), kinoL, navn, { merke: merke, forst: forst });
+    }
+    function fraHash() {
+      var m = location.hash.match(/^#kat=([a-z]+)/); if (m) { kat = TV_KAT[m[1]] || m[1] === "lagret" ? m[1] : ""; vis(); $(".tv-filter").scrollIntoView({ block: "start" }); return; }
+      var v = location.hash.match(/^#v-(\d+)/);
+      if (v) {
+        var x = alle.filter(function (y) { return y.id === +v[1]; })[0];
+        if (x) { kat = x.kategori; vis(x); var k = $("[data-kino]"); if (k) k.scrollIntoView({ block: "start" }); }
+      }
+    }
+    rot.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tvkat]"); if (!b) return;
+      kat = b.dataset.tvkat; history.replaceState(null, "", kat ? "#kat=" + kat : location.pathname); vis();
+      if (b.classList.contains("tv-alle")) $(".tv-filter").scrollIntoView({ block: "start" });
+    });
+    var tid; $("#tv-sok").addEventListener("input", function () { var s = this; clearTimeout(tid); tid = setTimeout(function () { sok = s.value.trim().toLowerCase(); vis(); }, 200); });
+    $("#tv-alder").addEventListener("change", function () { alder = this.value; vis(); });
+    vis(); fraHash(); window.addEventListener("hashchange", fraHash);
+    // Legg inn video
+    var sk = $("#tv-skjema");
+    if (!meg || !minProfil) {
+      sk.innerHTML = '<p class="pf-tom">Logg inn for å bygge videoprofilen din – highlights, trening og kamp. Trenere og klubber kan foreslå øvelser og videoer til spillerne sine.</p><a class="pf-knapp" href="hjem.html?neste=' + encodeURIComponent("fotball-tv.html#del") + '">Logg inn</a>';
+      return;
+    }
+    var faner = [];
+    if (erAdmin) faner.push(["adm", "Ny video i Fotball-TV"]);
+    if (erSpiller) faner.push(["meg", "Min videoprofil"]);
+    if (kanForeslaa) faner.push(["ovelse", "Foreslå en øvelse"], ["tilspiller", "Video til en spiller"]);
+    if (!erAdmin && !kanForeslaa && !erSpiller) faner.push(["meg", "Min videoprofil"]);
+    sk.innerHTML = (faner.length > 1 ? '<div class="tv-faner" role="tablist">' + faner.map(function (f, i) { return '<button type="button" role="tab" data-tvfane="' + f[0] + '" aria-selected="' + (i === 0) + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" : "") +
+      faner.map(function (f, i) {
+        var h = f[0] === "adm" ? tvSkjema("tvadm", TV_REKKE, { anbefal: true, knapp: "Legg inn", notis: "Vises med en gang." })
+          : f[0] === "meg" ? tvSkjema("tvmeg", null, { knapp: "Legg til i videoprofilen", notis: "Highlights, trening og kamp fra YouTube vises på profilen din når Liv Laga har sett over. Del bare videoer du har lov til å dele." })
+          : f[0] === "ovelse" ? tvSkjema("tvov", TV_REKKE, { knapp: "Send forslaget", notis: "Liv Laga ser over forslaget før det vises." })
+          : tvSkjema("tvsp", null, { spillervalg: true, knapp: "Send til spilleren", notis: "Spilleren får forslaget og bestemmer selv. Videoen vises på profilen først når spilleren har sagt ja – og Liv Laga har sett over." });
+        return '<div data-tvpanel="' + f[0] + '"' + (i ? " hidden" : "") + ">" + h + "</div>";
+      }).join("");
+    $$("[data-tvfane]", sk).forEach(function (b) { b.addEventListener("click", function () {
+      $$("[data-tvfane]", sk).forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+      $$("[data-tvpanel]", sk).forEach(function (p) { p.hidden = p.dataset.tvpanel !== b.dataset.tvfane; });
+    }); });
+    var k = await sb(), spillere = {};
+    if ($("#tvsp-spiller")) {
+      var rs = await k.from("fotball_profiler").select("bruker,navn,klubb").eq("rolle", "spiller").eq("godkjent", true).order("navn").limit(1000);
+      $("#tvsp-spillere").innerHTML = (rs.data || []).map(function (p) { var t = p.navn + (p.klubb ? " – " + p.klubb : ""); spillere[t] = p.bruker; return '<option value="' + esc(t) + '">'; }).join("");
+    }
+    async function mine() {
+      var r = await k.from("fotball_video").select(TV_FELT).eq("bruker", meg.id).order("tid", { ascending: false }).limit(100);
+      var l = r.data || [];
+      $("#tv-mine").innerHTML = l.length ? "<h3>Det du har lagt inn</h3>" + l.map(function (v) {
+        var st = v.spiller_ok === false ? "Venter på spilleren" : !v.godkjent ? "Venter på Liv Laga" : "Vises";
+        return '<div class="pf-minesok"><span><b>' + esc(v.tittel) + "</b> · " + esc(TV_KAT[v.kategori] || "") + " · " + st + '</span><button class="pf-knapp lys liten" type="button" data-tvslett="' + v.id + '">Slett</button></div>';
+      }).join("") : "";
+      $$("[data-tvslett]", $("#tv-mine")).forEach(function (b) { b.addEventListener("click", async function () {
+        if (!b.dataset.bekreft) { b.dataset.bekreft = 1; b.textContent = "Trykk igjen"; return; }
+        await k.from("fotball_video").delete().eq("id", b.dataset.tvslett); mine();
+      }); });
+    }
+    mine();
+    function kobl(id, ekstra, ok) {
+      var knapp = $("#" + id + "-send"); if (!knapp) return;
+      knapp.addEventListener("click", async function () {
+        var e = ekstra(); if (!e) return;
+        if (await tvSend(id, e)) { status($("#" + id + "-status"), ok); mine(); if (id === "tvadm") { alle = await hentVideo({ grense: 400 }); vis(); } }
+      });
+    }
+    kobl("tvadm", function () { return {}; }, "✓ Lagt inn og vises i Fotball-TV.");
+    kobl("tvmeg", function () { return { kategori: "spiller", spiller: meg.id, klubb_id: minProfil.klubb_id || klubbId(minProfil.klubb) || null }; }, "✓ Takk! Videoen vises på profilen når Liv Laga har sett over.");
+    kobl("tvov", function () { return {}; }, "✓ Takk! Liv Laga ser over forslaget.");
+    kobl("tvsp", function () {
+      var id = spillere[$("#tvsp-spiller").value]; if (!id) { status($("#tvsp-status"), "Velg spilleren fra lista.", true); return null; }
+      return { kategori: "spiller", spiller: id, klubb_id: minProfil.klubb_id || klubbId(minProfil.klubb) || null };
+    }, "✓ Sendt. Spilleren bestemmer selv om videoen skal vises.");
+  }
+  // Videoprofilen på en spillerprofil (highlights, trening, kamp) + forslag fra klubben som venter på spilleren
+  async function profilVideoer(rot, p, egen) {
+    var b = $("#pf-tv", rot); if (!b) return;
+    var l = [], forslag = [], k;
+    try {
+      k = await sb();
+      var q = k.from("fotball_video").select(TV_FELT).eq("spiller", p.bruker).eq("kategori", "spiller").order("tid", { ascending: false });
+      if (!egen) q = q.eq("godkjent", true).eq("spiller_ok", true);
+      var alle = (await q).data || [];
+      l = alle.filter(function (v) { return v.spiller_ok !== false; });
+      forslag = egen ? alle.filter(function (v) { return v.spiller_ok === false; }) : [];
+    } catch (e) {}
+    if (!l.length && !forslag.length && !egen) { b.hidden = true; return; }
+    var navn = forslag.length ? await profiler(forslag.map(function (v) { return v.bruker; })).then(function () { var m = {}; forslag.forEach(function (v) { m[v.bruker] = (profilCache[v.bruker] || {}).navn || "En trener"; }); return m; }).catch(function () { return {}; }) : {};
+    var rek = { highlight: 0, kamp: 1, trening: 2 };
+    var kinoL = l.slice().sort(function (x, y) { return (rek[x.type] || 0) - (rek[y.type] || 0); });
+    b.innerHTML = '<h2>Videoprofil <a href="fotball-tv.html">Fotball-TV</a></h2>' +
+      (forslag.length ? '<div class="tv-forslag" id="tv-forslag"><h3>Forslag til videoprofilen din (' + forslag.length + ")</h3><p class=\"pf-tom\">Du bestemmer selv. Ingenting vises før du sier ja.</p><div class=\"tv-grid\">" + forslag.map(function (v) {
+        return '<div class="tv-forslagrad">' + tvKortHTML(v, {}, { utenKat: true, utenHandling: true }) + '<p class="pf-tom">Fra ' + esc(navn[v.bruker] || "en trener") + '</p><div class="pf-handling"><button class="pf-knapp liten" type="button" data-tvgodta="' + v.id + '">Ja, vis på profilen min</button><button class="pf-knapp lys liten" type="button" data-tvavsla="' + v.id + '">Nei takk</button></div></div>';
+      }).join("") + "</div></div>" : "") +
+      (kinoL.length ? kinoHTML(kinoL, { tittel: "Highlights, kamp og trening" }) : '<p class="pf-tom">' + (egen ? "Legg inn highlights, trening og kamp fra YouTube." : "") + "</p>") +
+      (egen ? '<a class="pf-knapp lys liten" href="fotball-tv.html#del">＋ Legg til video</a>' : "");
+    kinoStart($("[data-kino]", b), kinoL, {}, {});
+    b.hidden = false; koblYt(b);
+    if (location.hash === "#tv-forslag" && $("#tv-forslag")) $("#tv-forslag").scrollIntoView({ block: "start" });
+    $$("[data-tvgodta],[data-tvavsla]", b).forEach(function (x) { x.addEventListener("click", async function () {
+      x.disabled = true;
+      var r = x.dataset.tvgodta ? await k.from("fotball_video").update({ spiller_ok: true }).eq("id", x.dataset.tvgodta) : await k.from("fotball_video").delete().eq("id", x.dataset.tvavsla);
+      if (r.error) { x.textContent = feilTekst(r.error); x.disabled = false; return; }
+      profilVideoer(rot, p, egen);
+    }); });
+  }
+  // Varsel på Hjem når en trener eller klubb har foreslått en video
+  async function tvForslagVarsel(el) {
+    if (!el || !meg) return;
+    try {
+      var k = await sb(), r = await k.from("fotball_video").select("id").eq("spiller", meg.id).eq("spiller_ok", false);
+      var n = (r.data || []).length; if (!n) return;
+      el.innerHTML = '<a class="pf-venter tv-varsel" href="profil.html#tv-forslag">▶ <b>' + (n === 1 ? "Du har fått et videoforslag" : "Du har fått " + n + " videoforslag") + "</b> fra en trener eller klubb. Du bestemmer selv om det skal vises på profilen din ›</a>";
+      el.hidden = false;
+    } catch (e) {}
+  }
+  // Videoer fra klubben på klubbsiden
+  async function klubbVideoer(rot, kid) {
+    var b = $("[data-klubb-tv]", rot); if (!b) return;
+    var l = []; try { l = await hentVideo({ klubb: kid, grense: 12 }); } catch (e) {}
+    if (!l.length) return;
+    var navn = await navnFor(l).catch(function () { return {}; });
+    b.innerHTML = '<h3>Videoer fra ' + esc(klubbNavnId(kid)) + '</h3>' + kinoHTML(l, { tittel: "Klubbens videoer" }) + '<a class="ar-stall-kilde" href="fotball-tv.html">Mer på Fotball-TV ›</a>';
+    b.hidden = false; koblYt(b); kinoStart($("[data-kino]", b), l, navn, {});
+  }
+  async function adminVideo(k) {
+    var r = await k.from("fotball_video").select(TV_FELT).eq("godkjent", false).order("tid").limit(100), l = r.data || [];
+    await profiler(l.map(function (v) { return v.bruker; }).concat(l.map(function (v) { return v.spiller; })).filter(Boolean)).catch(function () {});
+    return '<div class="pf-boks"><h2>Videoer som venter (' + l.length + ') <a href="fotball-tv.html#del">Legg inn video</a></h2>' + (l.length ? '<div class="tv-grid">' + l.map(function (v) {
+      var fra = (profilCache[v.bruker] || {}).navn || "?", til = v.spiller && v.spiller !== v.bruker ? (profilCache[v.spiller] || {}).navn || "?" : "";
+      return '<div>' + tvKortHTML(v, {}, { utenHandling: true }) + '<p class="pf-tom" style="font-size:.8rem">Fra <a href="profil.html?id=' + esc(v.bruker) + '">' + esc(fra) + "</a>" + (til ? " til " + esc(til) + (v.spiller_ok ? " (har sagt ja)" : " (spilleren har ikke svart)") : "") + '</p><div class="pf-handling">' +
+        '<button class="pf-knapp liten" data-tvja="' + v.id + '">Godkjenn</button><button class="pf-knapp lys liten" data-tvanb="' + v.id + '">Godkjenn og anbefal</button><button class="pf-knapp lys liten" data-tvnei="' + v.id + '" style="color:#b3261e">Slett</button></div></div>';
+    }).join("") + "</div>" : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
+  }
+
   // ---------- Start ----------
-  var SIDER = { hjem: siden_hjem, profil: siden_profil, spillere: siden_spillere, meldinger: siden_meldinger, admin: siden_admin, sok: siden_sok };
+  var SIDER = { hjem: siden_hjem, profil: siden_profil, spillere: siden_spillere, meldinger: siden_meldinger, admin: siden_admin, sok: siden_sok, tv: siden_tv };
   async function start() {
     var rot = document.getElementById("pf");
     var trengerSb = rot || harToken() || $("[data-grp]") || $("[data-stall]");
