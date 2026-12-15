@@ -378,3 +378,146 @@ html.inne body{padding-bottom:0!important}
 .lk-nrfoto span{font:900 7rem/1 system-ui,sans-serif;color:var(--lk-d1,#c2530f);-webkit-text-stroke:2px #fff;text-shadow:0 6px 18px rgba(0,0,0,.18)}
 #sp-valgt:empty{display:none}#sp-valgt{margin-bottom:14px}
 @media (max-width:600px){.pf-stallkort-grid{grid-template-columns:repeat(2,1fr)}.pf-stallkort .pf-gull{zoom:.48}}
+/* Klubbkortet som kommer opp når musa går over kartet */
+.pf-kart{position:relative}
+.pf-kartkort{position:absolute;z-index:5;width:180px;pointer-events:none;background:#fff;border-radius:14px;padding:10px 12px 10px;border:3px solid transparent;
+  background-image:linear-gradient(#fff,#fff),linear-gradient(135deg,#8a6a1f,#f6dc8e,#c99a35);background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);text-align:left;animation:pf-kk-inn .18s ease-out}
+@keyframes pf-kk-inn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.pf-kartkort b{display:block;font-size:.95rem;line-height:1.2}
+.pf-kartkort small{display:block;color:#666;font-size:.75rem}
+.pf-kk-drakt{float:right;width:38px;height:38px;margin:-2px -4px 0 6px}
+.pf-kk-drakt svg{width:100%;height:100%;fill:var(--lk-trøye,#f2792b);stroke:var(--lk-d1,#121212);stroke-width:3}
+.pf-kk-hint{display:block;clear:both;margin-top:6px;font-size:.72rem;font-weight:800;color:#c2530f}
+/* Fotball-TV */
+.tv-helt{background:radial-gradient(120% 140% at 80% 0%,#3a1d0b 0%,#121212 55%);color:#fff;padding:36px 0 30px}
+.tv-helt h1{margin:.2rem 0 .4rem;font-size:clamp(2rem,6vw,3.2rem)}
+.tv-helt p{max-width:640px;color:#d8d0c8;margin:0 0 16px}
+.tv-logo{display:inline-block;background:#f2792b;color:#121212;font-weight:900;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px}
+.tv-nav{display:flex;gap:8px;overflow-x:auto;padding-top:14px!important;padding-bottom:6px!important;scrollbar-width:none;position:sticky;top:64px;z-index:4;background:#faf7f3}
+.tv-nav a{flex:none;border:1px solid #e3d8cb;background:#fff;color:#121212;text-decoration:none;font-weight:700;font-size:.85rem;padding:.45rem .9rem;border-radius:999px}
+.tv-nav a:hover{border-color:#f2792b}
+.tv-seksjon{margin:26px 0;scroll-margin-top:120px}
+.tv-hode h2{margin:0}.tv-hode p{margin:2px 0 10px;color:#666}
+.tv-rad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,300px);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.tv-rad>*{scroll-snap-align:start}
+.tv-rad>.pf-tom{grid-column:1/-1}
+.tv-kort{background:#fff;border:1px solid #eadfd2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tv-bilde{position:relative;aspect-ratio:16/9;border:0;background:#121212 center/cover;cursor:pointer;padding:0}
+.tv-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(242,121,43,.95);color:#121212;display:grid;place-items:center;font-size:1.2rem;transition:transform .2s}
+.tv-bilde:hover .tv-play{transform:scale(1.1)}
+.tv-merke{position:absolute;left:8px;top:8px;background:#121212;color:#fff;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px}
+.tv-merke.venter{left:auto;right:8px;background:#ffeadb;color:#c2530f}
+.tv-iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.tv-tekst{padding:10px 12px}
+.tv-tekst p{margin:4px 0;font-size:.85rem;color:#444}
+.tv-tekst small{color:#777;font-size:.78rem}.tv-tekst small a{color:inherit}
+.tv-lenke{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;background:#121212;color:#fff;text-decoration:none;border-radius:16px;padding:16px;min-height:96px}
+.tv-lenke small{grid-column:1;color:#cfc6bc;font-size:.8rem}
+.tv-lenke span{grid-row:1/3;grid-column:2;color:#f2792b;font-size:1.2rem}
+.tv-lenke:hover{background:#2a2a2a}
+.ar-klubbtv{margin-top:22px}
+#pf-tv h3{margin:12px 0 6px;font-size:.95rem}
+.tv-helt h1{color:#fff!important}
+.tv-tekst b{display:block;line-height:1.3}
+.tv-tekst small{display:block;margin-top:4px}
+/* Fotball-TV v2 (15.12.2026): kategorier, filter, dagens øvelse, treningsliste, videoprofil */
+.tv-filter{position:sticky;top:64px;z-index:4;background:#faf7f3;border-bottom:1px solid #eadfd2;padding:10px 0 8px;scroll-margin-top:64px}
+.tv-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tv-chips::-webkit-scrollbar{display:none}
+.tv-chips button{flex:none;border:1px solid #e3d8cb;background:#fff;color:#121212;font:inherit;font-weight:700;font-size:.85rem;padding:.45rem .9rem;border-radius:999px;cursor:pointer}
+.tv-chips button:hover{border-color:#f2792b}
+.tv-chips button[aria-pressed=true]{background:#121212;color:#fff;border-color:#121212}
+.tv-sok{display:flex;gap:8px;margin-top:8px}
+.tv-sok input,.tv-sok select{font:inherit;font-size:.9rem;border:1px solid #e3d8cb;border-radius:999px;padding:.45rem .9rem;background:#fff;color:#121212}
+.tv-sok input{flex:1;min-width:0}
+.tv-hode{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tv-hode p{flex-basis:100%}
+.tv-alle{border:0;background:none;color:#c2530f;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;padding:0}
+.tv-seksjon .tv-rad{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));overflow:visible;scroll-snap-type:none}
+.tv-kat{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#c2530f;text-decoration:none;margin-bottom:3px}
+.tv-handling{display:flex;gap:6px;margin-top:8px}
+.tv-handling button{border:1px solid #eadfd2;background:#faf7f3;color:#121212;font:inherit;font-size:.78rem;font-weight:700;padding:.3rem .65rem;border-radius:999px;cursor:pointer}
+.tv-handling button[aria-pressed=true]{background:#ffeadb;border-color:#f2792b;color:#c2530f}
+.tv-valgt{outline:3px solid #f2792b;outline-offset:2px}
+.tv-dagens{display:grid;grid-template-columns:1fr minmax(260px,420px);gap:18px;align-items:center;background:#121212;color:#fff;border-radius:20px;padding:20px;margin:24px 0}
+.tv-dagens h2{color:#fff;margin:.5rem 0 .3rem}.tv-dagens p{color:#d8d0c8;margin:0}
+.tv-dagens .tv-kort{border-color:#333}
+@media (max-width:700px){.tv-dagens{grid-template-columns:1fr}.tv-filter{top:56px}}
+.tv-faner{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tv-faner button{border:1px solid #e3d8cb;background:#fff;font:inherit;font-weight:700;font-size:.85rem;padding:.45rem .9rem;border-radius:999px;cursor:pointer;color:#121212}
+.tv-faner button[aria-selected=true]{background:#f2792b;border-color:#f2792b}
+.tv-forslag{background:#ffeadb;border-radius:14px;padding:12px;margin:8px 0 16px;scroll-margin-top:90px}
+.tv-forslag h3{margin:0}
+.tv-forslagrad{display:grid;gap:4px;margin-top:10px;max-width:340px}
+.tv-varsel{display:block;text-decoration:none;color:inherit;margin:10px 0}
+.tv-om{font-size:.82rem;color:#777;margin:10px 0 30px}
+.tv-dagens .tv-kort{color:#121212}.tv-dagens .tv-kort p{color:#444}
+/* Fotball-TV v3 (15.12.2026): «kinoen» – stor spiller + Neste-liste, elegante kort */
+.tv-helt{padding:30px 0 26px}
+.tv-kino{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;background:linear-gradient(160deg,#1b1b1b,#101010);border-radius:24px;padding:18px;margin:22px 0 30px;color:#fff;box-shadow:0 30px 60px -28px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04) inset;scroll-margin-top:150px}
+.tv-skjerm{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;position:relative;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
+.tv-skjerm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tv-stor{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover}
+.tv-stor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
+.tv-stor .tv-play{z-index:1;width:84px;height:84px;font-size:1.7rem;background:#f2792b;color:#121212;box-shadow:0 10px 30px rgba(242,121,43,.45)}
+.tv-stor:hover .tv-play{transform:scale(1.08)}
+.tv-info{padding:16px 4px 4px}
+.tv-info .tv-kat{color:#f2792b}
+.tv-info h2{color:#fff!important;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.2;margin:.15rem 0 .45rem}
+.tv-info p{color:#cfc6bc;margin:0 0 12px;max-width:68ch;line-height:1.55}
+.tv-info-bunn{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.tv-info small{color:#a59c92}.tv-info small a{color:#f1e9e1}
+.tv-info .tv-handling{margin:0}
+.tv-info .tv-handling button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff;padding:.42rem .9rem;font-size:.82rem}
+.tv-info .tv-handling button[aria-pressed=true]{background:rgba(242,121,43,.18);border-color:#f2792b;color:#ffb27f}
+.tv-dagmerke{display:inline-block;background:#f2792b;color:#121212;font-weight:900;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .65rem;border-radius:999px;margin:0 8px 6px 0}
+.tv-liste{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tv-liste-hode{display:flex;justify-content:space-between;align-items:baseline;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tv-liste-hode b{font-size:.95rem}.tv-liste-hode small{color:#a59c92;font-size:.78rem}
+.tv-liste-rull{position:relative;overflow-y:auto;max-height:520px;padding:6px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.tv-li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:11px;align-items:start;width:100%;text-align:left;background:none;border:0;color:#fff;padding:7px;border-radius:12px;cursor:pointer;font:inherit;transition:background .15s}
+.tv-li:hover{background:rgba(255,255,255,.06)}
+.tv-li[aria-current=true]{background:rgba(242,121,43,.14);box-shadow:inset 3px 0 0 #f2792b}
+.tv-li-bilde{position:relative;aspect-ratio:16/9;border-radius:9px;background:#000 center/cover}
+.tv-li-bilde span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:6px}
+.tv-li[aria-current=true] .tv-li-bilde span{background:#f2792b;color:#121212}
+.tv-li[aria-current=true] .tv-li-bilde span::before{content:"▶ "}
+.tv-li-tekst b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;line-height:1.3;font-weight:700}
+.tv-li-tekst small{display:block;color:#a59c92;font-size:.74rem;margin-top:4px}
+@media (max-width:899px){
+  .tv-kino{grid-template-columns:1fr;padding:10px;border-radius:18px;gap:12px}
+  .tv-skjerm{border-radius:12px}
+  .tv-liste-rull{max-height:330px}
+  .tv-li{grid-template-columns:112px minmax(0,1fr)}
+  .tv-stor .tv-play{width:66px;height:66px;font-size:1.4rem}
+}
+/* Kortene under spilleren */
+.tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px}
+.tv-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * 18px) / 4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.tv-strip>*{scroll-snap-align:start}
+@media (max-width:899px){.tv-strip{grid-auto-columns:72%}.tv-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.tv-grid .tv-kort,.tv-strip .tv-kort,#pf-tv .tv-kort{background:transparent;border:0;border-radius:0;overflow:visible}
+.tv-grid .tv-bilde,.tv-strip .tv-bilde,#pf-tv .tv-bilde{border-radius:14px;overflow:hidden;box-shadow:0 8px 20px -12px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.tv-grid .tv-bilde::after,.tv-strip .tv-bilde::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
+.tv-grid .tv-kort:hover .tv-bilde,.tv-strip .tv-kort:hover .tv-bilde{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.tv-grid .tv-play,.tv-strip .tv-play{z-index:1;width:46px;height:46px;font-size:1rem;background:rgba(18,18,18,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
+.tv-grid .tv-kort:hover .tv-play,.tv-strip .tv-kort:hover .tv-play{background:#f2792b;color:#121212;border-color:#f2792b}
+.tv-grid .tv-tekst,.tv-strip .tv-tekst{padding:10px 2px 0}
+.tv-grid .tv-tekst b,.tv-strip .tv-tekst b{font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tv-grid .tv-tekst p,.tv-strip .tv-tekst p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#666}
+.tv-grid .tv-handling,.tv-strip .tv-handling{opacity:.85}
+.tv-seksjon{margin:30px 0}
+.tv-seksjon .tv-hode{margin-bottom:12px}
+.tv-seksjon .tv-hode h2{font-size:1.3rem}
+.tv-sidehode{margin-top:22px}.tv-sidehode h2{font-size:clamp(1.5rem,3vw,2rem)}.tv-sidehode p{margin:2px 0 0;color:#666}
+#pf-tv .tv-kino{margin:12px 0 14px}
+.ar-klubbtv .tv-kino{margin:12px 0}
+.tv-forslag .tv-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tv-helt{padding:22px 0 20px}
+.tv-helt .pf-wrap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 20px}
+.tv-helt .tv-logo{grid-column:1/-1;justify-self:start}
+.tv-helt h1{margin:.1rem 0 0;font-size:clamp(1.9rem,4.5vw,2.6rem);grid-column:1}
+.tv-helt p{grid-column:1;margin:0;font-size:.95rem}
+.tv-helt .pf-knapp{grid-column:2;grid-row:2/4;align-self:center}
+@media (max-width:600px){.tv-helt .pf-wrap{grid-template-columns:1fr}.tv-helt .pf-knapp{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}}
