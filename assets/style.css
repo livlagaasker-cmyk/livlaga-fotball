@@ -575,8 +575,8 @@ p { margin: 0 0 1em; }
   .bro li:nth-child(3)::before { display: none; }
 }
 /* Nytt merke (forslag C) */
-.logo .logo-merke { width: 48px; height: 48px; flex: none; }
-@media (max-width: 860px) { .logo .logo-merke { width: 40px; height: 40px; } }
+.logo .logo-merke { width: 64px; height: 64px; flex: none; }
+@media (max-width: 860px) { .logo .logo-merke { width: 52px; height: 52px; } }
 /* Om oss: hvem vi er */
 .vei-boks { background: var(--hvit); border-radius: 16px; padding: 1.4rem 1.5rem; box-shadow: 0 8px 24px rgba(11,46,35,.07); margin-bottom: 1.4rem; }
 .vei-boks h3 { margin: 0 0 .4rem; font-size: 1.25rem; color: var(--gronn-mork); }
