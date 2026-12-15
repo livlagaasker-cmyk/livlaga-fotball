@@ -76,13 +76,13 @@ main p a:not([class]):hover, .tekst a:not([class]):hover { background-size: 100%
 .lk-monster::before { content: ""; position: absolute; width: 95%; aspect-ratio: 1; right: -34%; bottom: -26%; opacity: .26;
   background: url(../assets/kort-ball.svg) center / contain no-repeat; animation: lv-snu 70s linear infinite; }
 .lk-monster::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -6%; height: 27%;
-  background: linear-gradient(90deg, #c2530f, #f2792b 55%, #ffb37d); transform: skewY(-6deg); }
+  background: linear-gradient(90deg, var(--lk-d2, #c2530f), var(--lk-d1, #f2792b) 55%, var(--lk-d1b, #ffb37d)); transform: skewY(-6deg); }
 @keyframes lv-snu { to { transform: rotate(360deg); } }
 .lk-navnefelt { background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.5)) !important; border-top-color: #f2792b !important; }
 .lk-fornavn { color: #555 !important; }
 .lk-etternavn { color: #121212 !important; }
 .lk-klubb { color: #c2530f !important; }
-.lk-skjold { background: #121212 !important; color: #fff !important; }
+.lk-skjold { background: var(--lk-d1, #121212) !important; color: #fff !important; }
 .lk-t1 b, .lk-t3 b { background: #121212 !important; }
 .lk-t2 b, .lk-t4 b { background: #f2792b !important; }
 .lk-tall div { color: #121212 !important; border: 1px solid #eee; box-shadow: 0 3px 10px rgba(0,0,0,.12) !important; }
