@@ -371,7 +371,7 @@
       '<a href="meldinger.html">' + IK.meldinger + 'Meldinger<span class="mg-tall" data-ulest hidden></span></a>' +
       '<a href="#varsler">' + IK.varsler + 'Varsler<span class="mg-tall" data-varsel hidden></span></a>' +
       '<a href="klubben-soker.html">' + IK.sok + "Klubben søker</a>" +
-      '<a href="fotball-tv.html">' + IK.tv + "Fotball-TV</a>" +
+      '<a href="fotball-tv.html">' + IK.tv + "Akademi-TV</a>" +
       '<a href="profil.html#endre">' + IK.innst + "Innstillinger</a>" +
       '<a href="om-oss.html">' + IK.om + "Om Liv Laga</a>" +
       '<a href="#" data-logg-ut>' + IK.ut + "Logg ut</a></nav></div></aside>" +
@@ -671,7 +671,7 @@
       '<div class="pf-filter" id="sp-rolle">' + SOK_ROLLER.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (r[0] === startR) + '">' + r[1] + "</button>"; }).join("") + "</div></div>" +
       finnDegSelvHTML() + '<div style="height:16px"></div>' +
       '<div class="pf-kartrad"><div><div id="sp-valgt"></div><p class="pf-tom" id="sp-info" style="margin-bottom:10px"></p><div id="sp-ekstra"></div><div class="pf-folk" id="sp-liste"></div><div id="sp-stall"></div></div>' +
-      '<div class="pf-kart"><svg id="sp-kart" viewBox="0 0 400 640" role="img" aria-label="Kart over Norge med spillere"></svg><p>Trykk på en klubb på kartet, så kommer spillerkortene til hele stallen opp. Klubbene i Eliteserien, OBOS-ligaen og 2. divisjon har klubbens farge.</p></div></div></div>';
+      '<div class="pf-kart"><svg id="sp-kart" viewBox="0 0 400 640" role="img" aria-label="Kart over Norge med spillere"></svg><p>Hver oransje prikk er en klubb. Pek eller trykk, så kommer klubbkortet opp – og med ett trykk til ser du spillerkortene til hele stallen.</p></div></div></div>';
     var k = await sb(), alle = [], rolle = startR, kom = "", fremhev = [], valgtKlubb = "";
     var r = await k.from("fotball_profiler").select("bruker,navn,rolle,posisjon,klubb,kommune,bilde,kart").order("opprettet", { ascending: false }).limit(1000);
     alle = r.data || [];
@@ -691,7 +691,7 @@
       var kl = D.klubber.filter(function (x) { return x[7] != null; }).map(function (x) {
         var pa = lys[x[0]] || valgtKlubb === x[0], st = harStall[x[0]], f = st ? draktFarger(x[0]) : null;
         return '<g class="kl' + (pa ? " pa" : "") + (st ? " st" : "") + '" data-klubb="' + esc(x[0]) + '" tabindex="' + (pa || st ? 0 : -1) + '" role="button" aria-label="' + esc(x[1]) + (st ? " – se spillerkortene" : "") + '"><title>' + esc(x[1]) + "</title>" +
-          '<circle cx="' + x[7] + '" cy="' + x[8] + '" r="' + (pa ? 8 : st ? 5.5 : 3) + '"' + (f && !pa ? ' style="fill:' + esc(f.hoved) + '"' : "") + "/>" +
+          '<circle cx="' + x[7] + '" cy="' + x[8] + '" r="' + (pa ? 8 : st ? 5 : 3.6) + '"/>' +
           (pa && (fremhev.length <= 3 || valgtKlubb === x[0]) ? '<text class="kl-navn" x="' + (x[7] + 11) + '" y="' + (x[8] + 4) + '">' + esc(x[1]) + "</text>" : "") + "</g>";
       });
       kl.sort(function (a, b) { return (a.indexOf(" pa") > 0) - (b.indexOf(" pa") > 0); });
@@ -757,29 +757,78 @@
       $("#sp-lukk").onclick = function () { valgtKlubb = ""; b.innerHTML = ""; tegnKart(); };
       b.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    function velgKom(e) { var kg = e.target.closest("[data-klubb]"); if (kg) { visKlubb(kg.dataset.klubb); return; } var g = e.target.closest("[data-kom]"); if (!g) return; kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); }
-    $("#sp-kart").addEventListener("click", velgKom);
-    // Dra musa over kartet: klubbkortet kommer opp
-    var kartKort = document.createElement("div"); kartKort.className = "pf-kartkort"; kartKort.hidden = true; $("#sp-kart").parentNode.appendChild(kartKort);
-    var sist = "";
-    $("#sp-kart").addEventListener("pointermove", function (e) {
-      var g = e.target.closest("[data-klubb]");
-      if (!g) { kartKort.hidden = true; sist = ""; return; }
-      var kid = g.dataset.klubb, x = klubbRadData(kid); if (!x) return;
+    // Kartet: finn nærmeste klubb der fingeren eller musa er (lett å treffe), og vis klubbkortet
+    var kartSvg = $("#sp-kart"), kartBoks = kartSvg.parentNode, sistType = "mouse";
+    var punkter = D.klubber.filter(function (x) { return x[7] != null; });
+    function naermest(e, grense) {
+      var m = kartSvg.getScreenCTM(); if (!m) return null;
+      var pt = kartSvg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
+      var best = null, bd = Infinity;
+      var rang = { E: 0, O: 4, "2": 8, "3": 14, "4": 18 }, harSt = {}; (D.stall || []).forEach(function (s) { harSt[s[0]] = 1; });
+      punkter.forEach(function (x) {
+        var dx = x[7] - pt.x, dy = x[8] - pt.y, d = dx * dx + dy * dy; if (d > grense * grense) return;
+        d += (harSt[x[0]] ? 0 : 10) + (x[2] in rang ? rang[x[2]] : 20);   // to klubber på samme sted: den med stall og høyest nivå først
+        if (d < bd) { bd = d; best = x; }
+      });
+      return best;
+    }
+    function lastKK() {
+      if (window.LL_KK) return Promise.resolve();
+      if (!lastKK.p) lastKK.p = new Promise(function (ok) { var sc = document.createElement("script"); sc.src = "assets/klubbkort-data.js?v=20261215d"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      return lastKK.p;
+    }
+    var kartKort = document.createElement("div"); kartKort.className = "pf-kartkort"; kartKort.hidden = true; kartBoks.appendChild(kartKort);
+    var sist = "", festet = false;
+    function visKort(kid, e) {
+      var x = klubbRadData(kid); if (!x) return;
+      var n = (D.stall || []).filter(function (s) { return s[0] === kid; }).length;
       if (sist !== kid) {
         sist = kid;
-        var f = draktFarger(kid), n = (D.stall || []).filter(function (s) { return s[0] === kid; }).length;
-        kartKort.style.setProperty("--lk-d1", f ? f.hoved : "#121212"); kartKort.style.setProperty("--lk-trøye", f ? f.trøye : "#f2792b");
-        kartKort.innerHTML = '<div class="pf-kk-drakt" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M18 8l-12 8 6 10 6-3v29h24V23l6 3 6-10-12-8c-2 4-6 6-12 6s-10-2-12-6z"/></svg></div>' +
-          "<b>" + esc(x[1]) + "</b><small>" + esc([NIVAA[x[2]], x[3]].filter(Boolean).join(" · ")) + "</small>" +
-          '<span class="pf-kk-hint">' + (n ? n + " spillerkort – trykk for å se dem" : "Trykk for å se klubben") + "</span>";
+        var kk = window.LL_KK && window.LL_KK[kid];
+        kartKort.innerHTML = '<div class="pf-kk-kort">' + (kk || '<div class="pf-kk-tom"><b>' + esc(x[1]) + "</b></div>") + "</div>" +
+          '<div class="pf-kk-knapper">' + (n ? '<button type="button" class="pf-knapp liten" data-kk-stall="' + esc(kid) + '">Se ' + n + " spillerkort</button>" : "") +
+          '<a class="pf-knapp lys liten" href="arkiv-' + esc(kid) + '.html">Til klubben ›</a></div>' +
+          '<span class="pf-kk-hint">' + (festet ? "" : n ? "Klikk for å se spillerkortene" : "Klikk for å se klubben") + "</span>";
+        kartKort.classList.remove("pf-kk-pop"); void kartKort.offsetWidth; kartKort.classList.add("pf-kk-pop");
       }
-      var r = this.parentNode.getBoundingClientRect();
-      var left = Math.min(r.width - 190, Math.max(4, e.clientX - r.left + 14)), top = Math.max(4, e.clientY - r.top - 110);
-      kartKort.style.left = left + "px"; kartKort.style.top = top + "px"; kartKort.hidden = false;
+      var r = kartBoks.getBoundingClientRect(), w = kartKort.offsetWidth || 200, h = kartKort.offsetHeight || 320;
+      var px = e.clientX - r.left, py = e.clientY - r.top;
+      var left = px > r.width / 2 ? px - w - 18 : px + 18;
+      left = Math.max(6, Math.min(r.width - w - 6, left));
+      var top = Math.max(6, Math.min(r.height - h - 6, py - h / 2));
+      kartKort.style.left = left + "px"; kartKort.style.top = top + "px";
+      kartKort.classList.toggle("festet", festet); kartKort.hidden = false;
+      $$("#sp-kart .kl.hover").forEach(function (g) { g.classList.remove("hover"); });
+      var g = $('#sp-kart [data-klubb="' + kid + '"]'); if (g) g.classList.add("hover");
+    }
+    function skjulKort() { kartKort.hidden = true; sist = ""; festet = false; $$("#sp-kart .kl.hover").forEach(function (g) { g.classList.remove("hover"); }); }
+    kartSvg.addEventListener("pointerdown", function (e) { sistType = e.pointerType || "mouse"; });
+    kartSvg.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch" || festet) return;
+      var x = naermest(e, 14);
+      if (!x) { kartKort.hidden = true; sist = ""; $$("#sp-kart .kl.hover").forEach(function (g) { g.classList.remove("hover"); }); kartSvg.style.cursor = ""; return; }
+      kartSvg.style.cursor = "pointer";
+      lastKK().then(function () { if (!festet) visKort(x[0], e); });
     });
-    $("#sp-kart").addEventListener("pointerleave", function () { kartKort.hidden = true; sist = ""; });
-    $("#sp-kart").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); velgKom(e); } });
+    kartSvg.addEventListener("pointerleave", function () { if (!festet) skjulKort(); });
+    kartSvg.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-kom]");
+      if (g) { kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); return; }
+      var x = naermest(e, sistType === "touch" ? 24 : 14);
+      if (!x) { skjulKort(); return; }
+      if (sistType === "touch") { festet = true; sist = ""; lastKK().then(function () { visKort(x[0], e); }); }
+      else { skjulKort(); visKlubb(x[0]); }
+    });
+    kartKort.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-kk-stall]"); if (b) { e.preventDefault(); var kid = b.dataset.kkStall; skjulKort(); visKlubb(kid); }
+    });
+    document.addEventListener("click", function (e) { if (festet && !kartBoks.contains(e.target)) skjulKort(); });
+    kartSvg.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault();
+      var kg = e.target.closest("[data-klubb]"); if (kg) { visKlubb(kg.dataset.klubb); return; }
+      var g = e.target.closest("[data-kom]"); if (g) { kom = kom === g.dataset.kom ? "" : g.dataset.kom; tegnKart(); vis(); }
+    });
+    setTimeout(lastKK, 1200);
     tegnKart(); vis(); kobleFinnDegSelv();
   }
 
@@ -1358,15 +1407,16 @@
     vis();
   }
 
-  // ---------- Fotball-TV (15.12.2026): YouTube spilles inne på siden, ingen videofiler lagres ----------
-  var TV_KAT = { keeper: "Keepertrening", pasning: "Pasningstrening", skudd: "Skuddtrening", forstetouch: "Førstetouch", ballkontroll: "Ballkontroll og teknikk",
+  // ---------- Akademi-TV (15.12.2026): YouTube spilles inne på siden, ingen videofiler lagres ----------
+  var TV_KAT = { eliteserien: "Tippeligaen og Eliteserien", obos: "OBOS-ligaen", cupen: "Cupfinaler og cupeventyr", keeper: "Keepertrening", pasning: "Pasningstrening", skudd: "Skuddtrening", forstetouch: "Førstetouch", ballkontroll: "Ballkontroll og teknikk",
     finter: "Finter og 1 mot 1", fysisk: "Fysisk trening", mental: "Mental trening", akademiet: "Akademiet", bredde: "Breddefotball", historier: "Spillerhistorier",
     trener: "Trenerutvikling", spiller: "Fra spillerne" };
-  var TV_REKKE = ["keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk", "mental", "akademiet", "bredde", "historier", "trener"];
+  var TV_REKKE = ["eliteserien", "obos", "cupen", "keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk", "mental", "akademiet", "bredde", "historier", "trener"];
   var TV_OVELSE = ["keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk"];
   var TV_TYPE = { highlight: "Highlights", trening: "Trening", kamp: "Kamp" };
   var TV_ALDER = { barn: "Barn", ungdom: "Ungdom", voksen: "Voksen" };
   var TV_ADMIN = "livlagaasker@gmail.com";
+  function tvKanFjerne(v) { return !!(meg && (String(meg.email || "").toLowerCase() === TV_ADMIN || v.bruker === meg.id || v.spiller === meg.id)); }
   function tvLagret() { try { return JSON.parse(localStorage.getItem("livlaga.tv.lagret") || "[]"); } catch (e) { return []; } }
   function tvLagre(l) { try { localStorage.setItem("livlaga.tv.lagret", JSON.stringify(l.slice(0, 200))); } catch (e) {} }
   function tvKortHTML(v, navn, o) {
@@ -1409,7 +1459,7 @@
       '<a class="tv-kat" href="fotball-tv.html#kat=' + esc(v.kategori) + '">' + esc(TV_KAT[v.kategori] || "") + (v.type ? " · " + esc(TV_TYPE[v.type]) : "") + (v.alder ? " · " + esc(TV_ALDER[v.alder]) : "") + "</a>" +
       "<h2>" + esc(v.tittel) + "</h2>" + (v.tekst ? "<p>" + esc(v.tekst) + "</p>" : "") +
       '<div class="tv-info-bunn"><small>' + (hvem ? '<a href="profil.html?id=' + esc(v.spiller || v.bruker) + '">' + esc(hvem) + "</a>" : "") + (hvem && klubb ? " · " : "") + (klubb ? '<a href="arkiv-' + esc(v.klubb_id) + '.html">' + esc(klubb) + "</a>" : "") + "</small>" +
-      '<div class="tv-handling"><button type="button" data-tvlagre="' + v.id + '" aria-pressed="' + lagret + '">' + (lagret ? "★ Lagret" : "☆ Lagre") + '</button><button type="button" data-tvdel="' + v.id + '" data-tittel="' + esc(v.tittel) + '">🔗 Del</button></div></div>';
+      '<div class="tv-handling"><button type="button" data-tvlagre="' + v.id + '" aria-pressed="' + lagret + '">' + (lagret ? "★ Lagret" : "☆ Lagre") + '</button><button type="button" data-tvdel="' + v.id + '" data-tittel="' + esc(v.tittel) + '">🔗 Del</button>' + (tvKanFjerne(v) ? '<button type="button" data-tvfjern="' + v.id + '">🗑 Fjern</button>' : "") + "</div></div>";
     $$("[data-kino-id]", kino).forEach(function (b) {
       var p = +b.dataset.kinoId === v.id; b.setAttribute("aria-current", p);
       if (p) { var r = b.parentNode; if (b.offsetTop < r.scrollTop || b.offsetTop + b.offsetHeight > r.scrollTop + r.clientHeight) r.scrollTop = b.offsetTop - 6; }
@@ -1432,14 +1482,25 @@
         else spillYt(yt);
         return;
       }
-      var l = e.target.closest("[data-tvlagre]"), d = e.target.closest("[data-tvdel]");
+      var l = e.target.closest("[data-tvlagre]"), d = e.target.closest("[data-tvdel]"), fj = e.target.closest("[data-tvfjern]");
+      if (fj) {
+        if (!fj.dataset.bekreft) { fj.dataset.bekreft = 1; fj.textContent = "Trykk igjen for å fjerne"; return; }
+        fj.disabled = true;
+        sb().then(function (k) { return k.from("fotball_video").delete().eq("id", fj.dataset.tvfjern); }).then(function (r) {
+          if (r && r.error) { fj.textContent = feilTekst(r.error); return; }
+          var kort = fj.closest(".tv-kino") || fj.closest(".tv-kort"); if (kort) { kort.style.opacity = ".35"; }
+          fj.textContent = "✓ Fjernet";
+          setTimeout(function () { location.reload(); }, 600);
+        });
+        return;
+      }
       if (l) {
         var id = +l.dataset.tvlagre, ls = tvLagret(), i = ls.indexOf(id);
         if (i >= 0) ls.splice(i, 1); else ls.unshift(id); tvLagre(ls);
         $$('[data-tvlagre="' + id + '"]').forEach(function (b) { b.setAttribute("aria-pressed", i < 0); b.textContent = i < 0 ? "★ Lagret" : "☆ Lagre"; });
       }
       if (d) {
-        var url = "https://livlagafotball.no/fotball-tv.html#v-" + d.dataset.tvdel, t = d.closest(".tv-kort"), tittel = d.dataset.tittel || (t ? $("b", t).textContent : "Fotball-TV");
+        var url = "https://livlagafotball.no/fotball-tv.html#v-" + d.dataset.tvdel, t = d.closest(".tv-kort"), tittel = d.dataset.tittel || (t ? $("b", t).textContent : "Akademi-TV");
         if (navigator.share) navigator.share({ title: tittel, url: url }).catch(function () {});
         else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { d.textContent = "✓ Lenken er kopiert"; setTimeout(function () { d.textContent = "🔗 Del"; }, 2500); });
       }
@@ -1496,8 +1557,8 @@
     var erAdmin = !!(meg && String(meg.email || "").toLowerCase() === TV_ADMIN);
     var kanForeslaa = !!(minProfil && minProfil.godkjent && ["trener", "leder", "klubb"].indexOf(minProfil.rolle) >= 0);
     var erSpiller = !!(minProfil && minProfil.rolle === "spiller");
-    rot.innerHTML = '<div class="tv-helt"><div class="pf-wrap"><span class="tv-logo">▶ Fotball-TV</span><h1>Fotball-TV</h1>' +
-      "<p>Øvelser, spillerhistorier og trenerutvikling – plukket ut og samlet på ett sted. Videoene spilles rett her på siden, fra YouTube.</p>" +
+    rot.innerHTML = '<div class="tv-helt"><div class="pf-wrap"><span class="tv-logo">▶ Akademi-TV</span><h1>Akademi-TV</h1>' +
+      "<p>Tippeligaen, OBOS-ligaen, cupfinaler, øvelser og spillerhistorier – plukket ut og samlet på ett sted. Videoene spilles rett her på siden, fra YouTube.</p>" +
       '<a class="pf-knapp" href="#del">＋ Legg inn video</a></div></div>' +
       '<div class="tv-filter"><div class="pf-wrap"><nav class="tv-chips" aria-label="Kategorier"><button type="button" data-tvkat="" aria-pressed="true">Alle</button>' +
       TV_REKKE.map(function (x) { return '<button type="button" data-tvkat="' + x + '" aria-pressed="false">' + esc(TV_KAT[x]) + "</button>"; }).join("") +
@@ -1505,7 +1566,7 @@
       '<div class="tv-sok"><input type="search" id="tv-sok" placeholder="Søk i videoene" aria-label="Søk i videoene"><select id="tv-alder" aria-label="Alder"><option value="">Alle aldre</option><option value="barn">Barn</option><option value="ungdom">Ungdom</option><option value="voksen">Voksen</option></select></div></div></div>' +
       '<div class="pf-wrap"><div id="tv-innhold"><p class="pf-tom">Henter …</p></div>' +
       '<section class="pf-boks tv-del" id="del"><h2>Legg inn video</h2><div id="tv-skjema"></div><div id="tv-mine"></div></section>' +
-      '<p class="tv-om">Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Fotball-TV">Si fra</a>.</p></div>';
+      '<p class="tv-om">Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Akademi-TV">Si fra</a>.</p></div>';
     var alle = []; try { alle = await hentVideo({ grense: 400 }); } catch (e) {}
     var navn = await navnFor(alle).catch(function () { return {}; });
     var kat = "", alder = "", sok = "";
@@ -1570,16 +1631,16 @@
       return;
     }
     var faner = [];
-    if (erAdmin) faner.push(["adm", "Ny video i Fotball-TV"]);
+    if (erAdmin) faner.push(["adm", "Ny video i Akademi-TV"]);
     if (erSpiller) faner.push(["meg", "Min videoprofil"]);
-    if (kanForeslaa) faner.push(["ovelse", "Foreslå en øvelse"], ["tilspiller", "Video til en spiller"]);
+    if (kanForeslaa) faner.push(["ovelse", "Legg inn en øvelse"], ["tilspiller", "Video til en spiller"]);
     if (!erAdmin && !kanForeslaa && !erSpiller) faner.push(["meg", "Min videoprofil"]);
     sk.innerHTML = (faner.length > 1 ? '<div class="tv-faner" role="tablist">' + faner.map(function (f, i) { return '<button type="button" role="tab" data-tvfane="' + f[0] + '" aria-selected="' + (i === 0) + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" : "") +
       faner.map(function (f, i) {
         var h = f[0] === "adm" ? tvSkjema("tvadm", TV_REKKE, { anbefal: true, knapp: "Legg inn", notis: "Vises med en gang." })
-          : f[0] === "meg" ? tvSkjema("tvmeg", null, { knapp: "Legg til i videoprofilen", notis: "Highlights, trening og kamp fra YouTube vises på profilen din når Liv Laga har sett over. Del bare videoer du har lov til å dele." })
-          : f[0] === "ovelse" ? tvSkjema("tvov", TV_REKKE, { knapp: "Send forslaget", notis: "Liv Laga ser over forslaget før det vises." })
-          : tvSkjema("tvsp", null, { spillervalg: true, knapp: "Send til spilleren", notis: "Spilleren får forslaget og bestemmer selv. Videoen vises på profilen først når spilleren har sagt ja – og Liv Laga har sett over." });
+          : f[0] === "meg" ? tvSkjema("tvmeg", null, { knapp: "Legg til i videoprofilen", notis: "Highlights, trening og kamp fra YouTube vises på profilen din med en gang. Del bare videoer du har lov til å dele." })
+          : f[0] === "ovelse" ? tvSkjema("tvov", TV_REKKE, { knapp: "Legg inn øvelsen", notis: "Øvelsen vises i Akademi-TV med en gang. Del bare videoer du har lov til å dele." })
+          : tvSkjema("tvsp", null, { spillervalg: true, knapp: "Send til spilleren", notis: "Spilleren får forslaget og bestemmer selv. Videoen vises på profilen når spilleren har sagt ja." });
         return '<div data-tvpanel="' + f[0] + '"' + (i ? " hidden" : "") + ">" + h + "</div>";
       }).join("");
     $$("[data-tvfane]", sk).forEach(function (b) { b.addEventListener("click", function () {
@@ -1608,12 +1669,12 @@
       var knapp = $("#" + id + "-send"); if (!knapp) return;
       knapp.addEventListener("click", async function () {
         var e = ekstra(); if (!e) return;
-        if (await tvSend(id, e)) { status($("#" + id + "-status"), ok); mine(); if (id === "tvadm") { alle = await hentVideo({ grense: 400 }); vis(); } }
+        if (await tvSend(id, e)) { status($("#" + id + "-status"), ok); mine(); if (id !== "tvsp") { alle = await hentVideo({ grense: 400 }); navn = await navnFor(alle).catch(function () { return navn; }); vis(); } }
       });
     }
-    kobl("tvadm", function () { return {}; }, "✓ Lagt inn og vises i Fotball-TV.");
-    kobl("tvmeg", function () { return { kategori: "spiller", spiller: meg.id, klubb_id: minProfil.klubb_id || klubbId(minProfil.klubb) || null }; }, "✓ Takk! Videoen vises på profilen når Liv Laga har sett over.");
-    kobl("tvov", function () { return {}; }, "✓ Takk! Liv Laga ser over forslaget.");
+    kobl("tvadm", function () { return {}; }, "✓ Lagt inn og vises i Akademi-TV.");
+    kobl("tvmeg", function () { return { kategori: "spiller", spiller: meg.id, klubb_id: minProfil.klubb_id || klubbId(minProfil.klubb) || null }; }, "✓ Videoen ligger nå på profilen din.");
+    kobl("tvov", function () { return {}; }, "✓ Øvelsen ligger nå i Akademi-TV.");
     kobl("tvsp", function () {
       var id = spillere[$("#tvsp-spiller").value]; if (!id) { status($("#tvsp-status"), "Velg spilleren fra lista.", true); return null; }
       return { kategori: "spiller", spiller: id, klubb_id: minProfil.klubb_id || klubbId(minProfil.klubb) || null };
@@ -1635,7 +1696,7 @@
     var navn = forslag.length ? await profiler(forslag.map(function (v) { return v.bruker; })).then(function () { var m = {}; forslag.forEach(function (v) { m[v.bruker] = (profilCache[v.bruker] || {}).navn || "En trener"; }); return m; }).catch(function () { return {}; }) : {};
     var rek = { highlight: 0, kamp: 1, trening: 2 };
     var kinoL = l.slice().sort(function (x, y) { return (rek[x.type] || 0) - (rek[y.type] || 0); });
-    b.innerHTML = '<h2>Videoprofil <a href="fotball-tv.html">Fotball-TV</a></h2>' +
+    b.innerHTML = '<h2>Videoprofil <a href="fotball-tv.html">Akademi-TV</a></h2>' +
       (forslag.length ? '<div class="tv-forslag" id="tv-forslag"><h3>Forslag til videoprofilen din (' + forslag.length + ")</h3><p class=\"pf-tom\">Du bestemmer selv. Ingenting vises før du sier ja.</p><div class=\"tv-grid\">" + forslag.map(function (v) {
         return '<div class="tv-forslagrad">' + tvKortHTML(v, {}, { utenKat: true, utenHandling: true }) + '<p class="pf-tom">Fra ' + esc(navn[v.bruker] || "en trener") + '</p><div class="pf-handling"><button class="pf-knapp liten" type="button" data-tvgodta="' + v.id + '">Ja, vis på profilen min</button><button class="pf-knapp lys liten" type="button" data-tvavsla="' + v.id + '">Nei takk</button></div></div>';
       }).join("") + "</div></div>" : "") +
@@ -1667,7 +1728,7 @@
     var l = []; try { l = await hentVideo({ klubb: kid, grense: 12 }); } catch (e) {}
     if (!l.length) return;
     var navn = await navnFor(l).catch(function () { return {}; });
-    b.innerHTML = '<h3>Videoer fra ' + esc(klubbNavnId(kid)) + '</h3>' + kinoHTML(l, { tittel: "Klubbens videoer" }) + '<a class="ar-stall-kilde" href="fotball-tv.html">Mer på Fotball-TV ›</a>';
+    b.innerHTML = '<h3>Videoer fra ' + esc(klubbNavnId(kid)) + '</h3>' + kinoHTML(l, { tittel: "Klubbens videoer" }) + '<a class="ar-stall-kilde" href="fotball-tv.html">Mer på Akademi-TV ›</a>';
     b.hidden = false; koblYt(b); kinoStart($("[data-kino]", b), l, navn, {});
   }
   async function adminVideo(k) {
