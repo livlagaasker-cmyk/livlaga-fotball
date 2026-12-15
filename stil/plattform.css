@@ -183,7 +183,7 @@ html.inne .kun-ute,html:not(.inne) .kun-inne{display:none!important}
 .pf-kart .prikk.valgt{fill:#121212}
 .pf-kart text{font:800 9px var(--font,sans-serif);fill:#121212;pointer-events:none}
 .pf-kart p{margin:6px 4px 2px;font-size:.82rem;color:#666}
-@media (max-width:900px){.pf-kartrad{grid-template-columns:1fr}.pf-kart{position:static;order:-1}.pf-kart svg{max-height:46vh}}
+@media (max-width:900px){.pf-kartrad{grid-template-columns:1fr}.pf-kart{position:static;order:2}.pf-kart svg{max-height:46vh}}
 
 /* ---------- Meldinger ---------- */
 .pf-msg{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;height:calc(100vh - 190px);min-height:460px}
@@ -250,3 +250,60 @@ html.inne .kun-ute,html:not(.inne) .kun-inne{display:none!important}
 
 .pf-venter{background:#fff4e6;border:1px solid #f6c48f;color:#5a2a08;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:.92rem}
 .pf-adm-profil{display:flex;gap:14px;align-items:flex-start}
+/* Innlogging: Google, lenke og kode (15.12.2026) */
+.pf-google{width:100%;gap:10px;padding:.75rem 1rem;font-size:.98rem}
+.pf-eller{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:#777;font-size:.82rem}
+.pf-eller::before,.pf-eller::after{content:"";flex:1;height:1px;background:var(--pf-linje)}
+.pf-inn #pf-send{width:100%}
+.pf-sendt{margin:14px 0 4px;padding:10px 12px;border-radius:12px;background:#ffeadb;color:#5a2a08;font-size:.9rem}
+/* Nytt 15.12.2026: ferdig-måler, del, klubben søker, varsler, følg klubb, signert */
+.pf-ferdig-topp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pf-ferdig-bar{height:10px;border-radius:99px;background:#f1e7dc;overflow:hidden}
+.pf-ferdig-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb37d,#f2792b);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pf-ferdig .pf-tom{margin:8px 0 0;font-size:.85rem}
+.pf-delrad{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pf-delrad a,.pf-delrad button{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--pf-linje);background:#fff;color:#121212;border-radius:999px;padding:.45rem .9rem;text-decoration:none;cursor:pointer}
+.pf-delrad a:hover,.pf-delrad button:hover{border-color:var(--pf-oransje)}
+.pf-ingress{color:#555;margin:0 0 14px;max-width:640px}
+.pf-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pf-filter .pf-chip{border:1px solid var(--pf-linje);background:#fff;cursor:pointer;font:inherit;font-weight:700;font-size:.85rem;padding:.4rem .85rem;border-radius:999px}
+.pf-filter .pf-chip.pa{background:#121212;color:#fff;border-color:#121212}
+.pf-sokliste{display:grid;gap:10px;margin-bottom:18px}
+.pf-sokkort{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--pf-linje);border-radius:16px;padding:12px 14px;transition:border-color .3s,box-shadow .3s}
+.pf-sokkort.passer{border-color:#f2792b;box-shadow:0 0 0 3px #ffeadb}
+.pf-sokkort.lys-opp{box-shadow:0 0 0 4px #f2792b}
+.pf-sokkort p{margin:4px 0;font-size:.9rem;color:#333}
+.pf-sokkort small{color:#777;font-size:.75rem}
+.pf-sokkort a{color:inherit}
+.pf-sokhva{min-width:84px;text-align:center;font-weight:900;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:#121212;color:#fff;border-radius:10px;padding:10px 8px}
+.pf-sokkort.passer .pf-sokhva{background:#f2792b;color:#121212}
+.pf-passer{display:inline-block;font-size:.68rem;font-weight:800;background:#ffeadb;color:#c2530f;border-radius:999px;padding:2px 8px;margin-left:4px}
+.pf-sokliste.smal .pf-sokkort{grid-template-columns:1fr;gap:6px}
+.pf-sokliste.smal .pf-sokhva{min-width:0;justify-self:start;padding:5px 8px}
+@media (max-width:640px){.pf-sokkort{grid-template-columns:1fr auto}.pf-sokhva{grid-column:1/-1;justify-self:start;padding:5px 9px}}
+.pf-minesok{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--pf-linje);font-size:.9rem}
+.pf-varsler{display:grid;gap:4px}
+.pf-varsel{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;color:#121212;text-decoration:none;transition:background .2s}
+.pf-varsel:hover{background:#faf3ec}
+.pf-varsel.ny{background:#ffeadb}
+.pf-varsel small{display:block;color:#777;font-size:.75rem}
+.pf-vik{font-size:1.15rem;line-height:1.2}
+.pf-sett{margin:0 0 10px;font-size:.95rem}.pf-sett b{font-size:1.4rem;color:#c2530f}.pf-sett span{color:#bbb;margin:0 4px}
+.pf-merke.pf-signert{background:#121212;color:#fff}
+.lk-kontrakt.lk-signert{position:absolute;top:22px;right:16px;z-index:3;font-size:.55rem;font-weight:900;letter-spacing:.1em;background:#121212!important;color:#fff!important;padding:.25rem .5rem;border-radius:4px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-klubbfolg{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ar-klubbsok{margin-top:22px}
+.mg-bjelle{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:inherit;margin-right:4px}
+.mg-bjelle svg{width:22px;height:22px}
+.mg-bjelle:hover{background:rgba(242,121,43,.15)}
+.mg-bjelle .mg-tall{position:absolute;top:2px;right:0}
+.pf-tall{flex-wrap:wrap;row-gap:8px}
+.pf-tall .pf-merke{white-space:nowrap}
+/* Søket på Spillere (15.12.2026) */
+.pf-klubbliste{display:grid;gap:8px;margin:10px 0 16px}
+.pf-klubbrad{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--pf-linje);border-radius:14px;padding:10px 14px;color:#121212;text-decoration:none}
+.pf-klubbrad a{color:inherit;text-decoration:none;min-width:0}
+.pf-klubbrad small{display:block;color:#666;font-size:.8rem}
+a.pf-klubbrad:hover,.pf-klubbrad:hover{border-color:var(--pf-oransje)}
+.pf-sp-h{margin:18px 0 6px;font-size:1rem}
+.pf-friv{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffeadb;border-color:#ffd2b0}
