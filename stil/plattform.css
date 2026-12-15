@@ -521,3 +521,30 @@ html.inne body{padding-bottom:0!important}
 .tv-helt p{grid-column:1;margin:0;font-size:.95rem}
 .tv-helt .pf-knapp{grid-column:2;grid-row:2/4;align-self:center}
 @media (max-width:600px){.tv-helt .pf-wrap{grid-template-columns:1fr}.tv-helt .pf-knapp{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}}
+/* Kartet på Spillere (15.12.2026 kveld): svart kart, oransje klubbprikker, klubbkortet kommer opp */
+.pf-kart{background:radial-gradient(120% 90% at 30% 20%,#1e1e1e,#0d0d0d);border-color:#1f1f1f;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.pf-kart .land{fill:#262626}
+.pf-kart p{color:#a59c92}
+#sp-kart .kl circle{fill:#f2792b;stroke:none;filter:drop-shadow(0 0 3px rgba(242,121,43,.55));transition:r .15s,fill .15s}
+#sp-kart .kl.st circle{fill:#ff8f45}
+#sp-kart .kl.hover circle{fill:#fff;r:7.5;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+#sp-kart .kl.pa circle{fill:#fff;stroke:#f2792b;stroke-width:3}
+#sp-kart .kl-navn{fill:#fff!important;paint-order:stroke;stroke:#0d0d0d;stroke-width:3px}
+#sp-kart .prikk{fill:#fff;stroke:#f2792b;stroke-width:2}
+#sp-kart .prikk.valgt{fill:#f2792b;stroke:#fff}
+#sp-kart text{fill:#121212}
+.pf-kartkort{width:206px;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:none;animation:none}
+.pf-kartkort.festet{pointer-events:auto}
+.pf-kartkort.pf-kk-pop{animation:pf-kk-pop .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pf-kk-pop{from{opacity:0;transform:translateY(8px) scale(.9) rotate(-2deg)}}
+.pf-kk-kort{container-type:inline-size;width:100%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.pf-kk-kort .kk{pointer-events:none}
+.pf-kartkort.festet .pf-kk-kort .kk{pointer-events:auto}
+.pf-kk-tom{aspect-ratio:5/7;border-radius:14px;background:#f2792b;display:grid;place-items:center;color:#121212;padding:12px;text-align:center}
+.pf-kk-knapper{display:none;gap:6px;margin-top:8px}
+.pf-kartkort.festet .pf-kk-knapper{display:flex;flex-wrap:wrap}
+.pf-kk-knapper .pf-knapp{flex:1;justify-content:center;text-align:center}
+.pf-kk-hint{display:block;margin-top:6px;text-align:center;font-size:.72rem;font-weight:800;color:#ffb27f;text-shadow:0 1px 4px #000}
+.pf-kartkort.festet .pf-kk-hint{display:none}
+@media (max-width:900px){.pf-kart svg{max-height:70vh}.pf-kartkort{width:180px}}
+.pf-kk-knapper .pf-knapp{font-size:.78rem;padding:.5rem .7rem;white-space:nowrap;min-height:0}
