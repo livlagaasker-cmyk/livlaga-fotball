@@ -774,7 +774,7 @@
     }
     function lastKK() {
       if (window.LL_KK) return Promise.resolve();
-      if (!lastKK.p) lastKK.p = new Promise(function (ok) { var sc = document.createElement("script"); sc.src = "assets/klubbkort-data.js?v=20261215d"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      if (!lastKK.p) lastKK.p = new Promise(function (ok) { var sc = document.createElement("script"); sc.src = "assets/klubbkort-data.js?v=20261216"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
       return lastKK.p;
     }
     var kartKort = document.createElement("div"); kartKort.className = "pf-kartkort"; kartKort.hidden = true; kartBoks.appendChild(kartKort);
@@ -1408,11 +1408,11 @@
   }
 
   // ---------- Akademi-TV (15.12.2026): YouTube spilles inne på siden, ingen videofiler lagres ----------
-  var TV_KAT = { eliteserien: "Tippeligaen og Eliteserien", obos: "OBOS-ligaen", cupen: "Cupfinaler og cupeventyr", keeper: "Keepertrening", pasning: "Pasningstrening", skudd: "Skuddtrening", forstetouch: "Førstetouch", ballkontroll: "Ballkontroll og teknikk",
-    finter: "Finter og 1 mot 1", fysisk: "Fysisk trening", mental: "Mental trening", akademiet: "Akademiet", bredde: "Breddefotball", historier: "Spillerhistorier",
-    trener: "Trenerutvikling", spiller: "Fra spillerne" };
-  var TV_REKKE = ["eliteserien", "obos", "cupen", "keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk", "mental", "akademiet", "bredde", "historier", "trener"];
-  var TV_OVELSE = ["keeper", "pasning", "skudd", "forstetouch", "ballkontroll", "finter", "fysisk"];
+  var TV_KAT = { ballkontroll: "Ballkontroll", forstetouch: "Førstetouch", pasning: "Pasninger", finter: "Finter og 1 mot 1", mental: "Selvtillit med ball",
+    egentrening: "Egentrening", akademiet: "Akademiet", trener: "For trenere", historier: "Spillerhistorier", keeper: "Keepertrening",
+    skudd: "Skuddtrening", fysisk: "Fysisk trening", bredde: "Breddefotball", eliteserien: "Tippeligaen og Eliteserien", obos: "OBOS-ligaen", cupen: "Cupfinaler og cupeventyr", spiller: "Fra spillerne" };
+  var TV_REKKE = ["ballkontroll", "forstetouch", "pasning", "finter", "mental", "egentrening", "akademiet", "trener", "historier", "keeper"];
+  var TV_OVELSE = ["ballkontroll", "forstetouch", "pasning", "finter", "egentrening"];
   var TV_TYPE = { highlight: "Highlights", trening: "Trening", kamp: "Kamp" };
   var TV_ALDER = { barn: "Barn", ungdom: "Ungdom", voksen: "Voksen" };
   var TV_ADMIN = "livlagaasker@gmail.com";
@@ -1433,6 +1433,14 @@
       "</div></article>";
   }
   // «Kinoen»: stor spiller med tittel og tekst, og «Neste»-liste ved siden av (som på SportsRecruits)
+  // Bakgrunnsfilm i toppen: Coerver «The inside Cut», uten lyd og uten knapper
+  var TV_BG = "Ve_r-lvf_wI";
+  function tvBakgrunn() {
+    var bilde = ' style="background-image:url(https://i.ytimg.com/vi/' + TV_BG + '/hqdefault.jpg)"';
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return '<div class="tv-bg" aria-hidden="true"' + bilde + "></div>";
+    return '<div class="tv-bg" aria-hidden="true"' + bilde + '><iframe src="https://www.youtube-nocookie.com/embed/' + TV_BG + "?autoplay=1&mute=1&loop=1&playlist=" + TV_BG +
+      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3" title="Bakgrunnsfilm" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>';
+  }
   function kinoHTML(l, o) {
     o = o || {}; if (!l.length) return "";
     return '<div class="tv-kino" data-kino><div class="tv-scene"><div class="tv-skjerm" data-kino-skjerm></div><div class="tv-info" data-kino-info></div></div>' +
@@ -1557,17 +1565,21 @@
     var erAdmin = !!(meg && String(meg.email || "").toLowerCase() === TV_ADMIN);
     var kanForeslaa = !!(minProfil && minProfil.godkjent && ["trener", "leder", "klubb"].indexOf(minProfil.rolle) >= 0);
     var erSpiller = !!(minProfil && minProfil.rolle === "spiller");
-    rot.innerHTML = '<div class="tv-helt"><div class="pf-wrap"><span class="tv-logo">▶ Akademi-TV</span><h1>Akademi-TV</h1>' +
-      "<p>Tippeligaen, OBOS-ligaen, cupfinaler, øvelser og spillerhistorier – plukket ut og samlet på ett sted. Videoene spilles rett her på siden, fra YouTube.</p>" +
-      '<a class="pf-knapp" href="#del">＋ Legg inn video</a></div></div>' +
+    rot.classList.add("tv-side");
+    if (!$("#tv-font")) { var fl = document.createElement("link"); fl.id = "tv-font"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500..900&display=swap"; document.head.appendChild(fl); }
+    rot.innerHTML = '<div class="tv-helt">' + tvBakgrunn() + '<div class="pf-wrap tv-helt-inn"><span class="tv-eyebrow">Liv Laga Fotball · Akademi-TV</span><h1>Akademi-TV</h1>' +
+      "<p>Ballkontroll, førstetouch, pasninger, finter og selvtillit med ball – øvelser fra Coerver Coaching, som har jobbet med spillerutvikling i over 40 år. Videoene spilles rett her på siden.</p>" +
+      '<div class="tv-helt-bunn"><span class="tv-pille" id="tv-antall">Videoer</span><span class="tv-pille">Coerver Coaching</span><span class="tv-pille">Gratis</span><a class="tv-legg" href="#del">＋ Legg inn video</a></div></div></div>' +
+      '<div class="pf-wrap tv-kinowrap"><div id="tv-kinoplass"><div class="tv-kino tv-laster"></div></div></div>' +
       '<div class="tv-filter"><div class="pf-wrap"><nav class="tv-chips" aria-label="Kategorier"><button type="button" data-tvkat="" aria-pressed="true">Alle</button>' +
       TV_REKKE.map(function (x) { return '<button type="button" data-tvkat="' + x + '" aria-pressed="false">' + esc(TV_KAT[x]) + "</button>"; }).join("") +
       '<button type="button" data-tvkat="spiller" aria-pressed="false">Fra spillerne</button><button type="button" data-tvkat="lagret" aria-pressed="false">★ Min treningsliste</button></nav>' +
       '<div class="tv-sok"><input type="search" id="tv-sok" placeholder="Søk i videoene" aria-label="Søk i videoene"><select id="tv-alder" aria-label="Alder"><option value="">Alle aldre</option><option value="barn">Barn</option><option value="ungdom">Ungdom</option><option value="voksen">Voksen</option></select></div></div></div>' +
-      '<div class="pf-wrap"><div id="tv-innhold"><p class="pf-tom">Henter …</p></div>' +
+      '<div class="pf-wrap"><div id="tv-innhold"></div>' +
       '<section class="pf-boks tv-del" id="del"><h2>Legg inn video</h2><div id="tv-skjema"></div><div id="tv-mine"></div></section>' +
-      '<p class="tv-om">Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Akademi-TV">Si fra</a>.</p></div>';
+      '<p class="tv-om">Øvelsene er fra <a href="https://www.youtube.com/@PlayGreatSoccer/videos" target="_blank" rel="noopener">Coerver Coaching på YouTube</a> og er på engelsk. Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Akademi-TV">Si fra</a>.</p></div>';
     var alle = []; try { alle = await hentVideo({ grense: 400 }); } catch (e) {}
+    if ($("#tv-antall")) $("#tv-antall").textContent = alle.length + " videoer";
     var navn = await navnFor(alle).catch(function () { return {}; });
     var kat = "", alder = "", sok = "";
     function filtrert(kt) {
@@ -1583,12 +1595,12 @@
     var dagensId = null;
     function vis(forst) {
       $$("[data-tvkat]", rot).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.tvkat === kat); });
-      var inn = $("#tv-innhold"), h = "", kinoL = [], merke = {};
+      var inn = $("#tv-innhold"), kp = $("#tv-kinoplass"), h = "", kh = "", kinoL = [], merke = {};
       if (kat || sok) {
         kinoL = filtrert(kat);
-        h = '<div class="tv-hode tv-sidehode"><h2>' + esc(kat === "lagret" ? "Min treningsliste" : kat ? TV_KAT[kat] : "Søk: " + sok) + "</h2><p>" + kinoL.length + (kinoL.length === 1 ? " video" : " videoer") + (kat === "lagret" ? " · lagret på denne enheten" : "") + "</p></div>" +
-          (kinoL.length ? kinoHTML(kinoL, { tittel: kat === "lagret" ? "Treningslista" : "Neste" }) + (kinoL.length > 1 ? '<section class="tv-seksjon"><div class="tv-hode"><h2>Alle i ' + esc(kat === "lagret" ? "treningslista" : kat ? TV_KAT[kat].toLowerCase() : "søket") + "</h2></div>" + rad(kinoL) + "</section>" : "")
-            : '<p class="pf-tom">' + (kat === "lagret" ? "Trykk ☆ Lagre på en video, så havner den her." : "Ingen videoer her ennå.") + "</p>");
+        kh = '<div class="tv-sidehode"><span class="tv-eyebrow">' + esc(kat === "lagret" ? "Lagret på denne enheten" : sok ? "Søk" : "Kategori") + "</span><h2>" + esc(kat === "lagret" ? "Min treningsliste" : kat ? TV_KAT[kat] : sok) + "</h2><p>" + kinoL.length + (kinoL.length === 1 ? " video" : " videoer") + "</p></div>" +
+          (kinoL.length ? kinoHTML(kinoL, { tittel: kat === "lagret" ? "Treningslista" : "Neste" }) : '<p class="pf-tom tv-tom">' + (kat === "lagret" ? "Trykk ☆ Lagre på en video, så havner den her." : "Ingen videoer her ennå.") + "</p>");
+        if (kinoL.length > 1) h = '<section class="tv-seksjon"><div class="tv-hode"><h2>Alle i ' + esc(kat === "lagret" ? "treningslista" : kat ? TV_KAT[kat].toLowerCase() : "søket") + "</h2></div>" + rad(kinoL) + "</section>";
       } else {
         var alleF = filtrert("");
         var ov = alleF.filter(function (v) { return TV_OVELSE.indexOf(v.kategori) >= 0; }).sort(function (a, b) { return a.id - b.id; });
@@ -1596,20 +1608,20 @@
         var anb = alleF.filter(function (v) { return v.anbefalt && (!dagens || v.id !== dagens.id); });
         dagensId = dagens ? dagens.id : null;
         kinoL = (dagens ? [dagens] : []).concat(anb).concat(alleF.filter(function (v) { return !v.anbefalt && (!dagens || v.id !== dagens.id); }));
-        if (dagens) merke[dagens.id] = "⚽ Dagens øvelse";
-        anb.forEach(function (v) { merke[v.id] = "★ Anbefalt"; });
-        h = kinoHTML(kinoL, { tittel: "Neste" });
+        if (dagens) merke[dagens.id] = "Dagens øvelse";
+        anb.forEach(function (v) { merke[v.id] = "Anbefalt"; });
+        kh = kinoHTML(kinoL, { tittel: "Neste" });
         TV_REKKE.concat(["spiller"]).forEach(function (x) {
           var l = filtrert(x); if (!l.length) return;
-          h += '<section class="tv-seksjon"><div class="tv-hode"><h2>' + esc(TV_KAT[x]) + '</h2><button type="button" class="tv-alle" data-tvkat="' + x + '">' + (l.length > 1 ? "Se alle " + l.length + " ›" : "Åpne ›") + "</button></div>" + rad(l, "tv-strip") + "</section>";
+          h += '<section class="tv-seksjon"><div class="tv-hode"><h2>' + esc(TV_KAT[x]) + '</h2><button type="button" class="tv-alle" data-tvkat="' + x + '">' + (l.length > 1 ? "Se alle " + l.length + " →" : "Åpne →") + "</button></div>" + rad(l, "tv-strip") + "</section>";
         });
-        if (!kinoL.length) h = '<p class="pf-tom">Ingen videoer ennå.</p>';
+        if (!kinoL.length) kh = '<p class="pf-tom tv-tom">Ingen videoer ennå.</p>';
       }
-      inn.innerHTML = h; koblYt(rot);
-      kinoStart($("[data-kino]", inn), kinoL, navn, { merke: merke, forst: forst });
+      kp.innerHTML = kh; inn.innerHTML = h; koblYt(rot);
+      kinoStart($("[data-kino]", kp), kinoL, navn, { merke: merke, forst: forst });
     }
     function fraHash() {
-      var m = location.hash.match(/^#kat=([a-z]+)/); if (m) { kat = TV_KAT[m[1]] || m[1] === "lagret" ? m[1] : ""; vis(); $(".tv-filter").scrollIntoView({ block: "start" }); return; }
+      var m = location.hash.match(/^#kat=([a-z]+)/); if (m) { kat = TV_KAT[m[1]] || m[1] === "lagret" ? m[1] : ""; vis(); $("#tv-kinoplass").scrollIntoView({ block: "start" }); return; }
       var v = location.hash.match(/^#v-(\d+)/);
       if (v) {
         var x = alle.filter(function (y) { return y.id === +v[1]; })[0];
@@ -1619,10 +1631,11 @@
     rot.addEventListener("click", function (e) {
       var b = e.target.closest("[data-tvkat]"); if (!b) return;
       kat = b.dataset.tvkat; history.replaceState(null, "", kat ? "#kat=" + kat : location.pathname); vis();
-      if (b.classList.contains("tv-alle")) $(".tv-filter").scrollIntoView({ block: "start" });
+      if (b.classList.contains("tv-alle")) $("#tv-kinoplass").scrollIntoView({ block: "start" });
     });
     var tid; $("#tv-sok").addEventListener("input", function () { var s = this; clearTimeout(tid); tid = setTimeout(function () { sok = s.value.trim().toLowerCase(); vis(); }, 200); });
     $("#tv-alder").addEventListener("change", function () { alder = this.value; vis(); });
+    $$(".tv-chips [data-tvkat]", rot).forEach(function (b) { var k = b.dataset.tvkat; if (k && k !== "lagret" && !alle.some(function (v) { return v.kategori === k; })) b.hidden = true; });
     vis(); fraHash(); window.addEventListener("hashchange", fraHash);
     // Legg inn video
     var sk = $("#tv-skjema");
