@@ -1568,7 +1568,7 @@
     rot.classList.add("tv-side");
     if (!$("#tv-font")) { var fl = document.createElement("link"); fl.id = "tv-font"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500..900&display=swap"; document.head.appendChild(fl); }
     rot.innerHTML = '<div class="tv-helt">' + tvBakgrunn() + '<div class="pf-wrap tv-helt-inn"><span class="tv-eyebrow">Liv Laga Fotball · Akademi-TV</span><h1>Akademi-TV</h1>' +
-      "<p>Ballkontroll, førstetouch, pasninger, finter og selvtillit med ball – øvelser fra Coerver Coaching, som har jobbet med spillerutvikling i over 40 år. Videoene spilles rett her på siden.</p>" +
+      "<p>Ballkontroll, førstetouch, pasninger, finter og selvtillit med ball.</p>" +
       '<div class="tv-helt-bunn"><span class="tv-pille" id="tv-antall">Videoer</span><span class="tv-pille">Coerver Coaching</span><span class="tv-pille">Gratis</span><a class="tv-legg" href="#del">＋ Legg inn video</a></div></div></div>' +
       '<div class="pf-wrap tv-kinowrap"><div id="tv-kinoplass"><div class="tv-kino tv-laster"></div></div></div>' +
       '<div class="tv-filter"><div class="pf-wrap"><nav class="tv-chips" aria-label="Kategorier"><button type="button" data-tvkat="" aria-pressed="true">Alle</button>' +
