@@ -687,3 +687,26 @@ html.inne body{padding-bottom:0!important}
 .sp-tre li{background:#fff;border-radius:6px;padding:18px;border:1px solid var(--pf-linje,#e6ddd2)}
 .sp-tre h3{margin:0 0 6px;font-size:1.05rem}
 .sp-tre p{margin:0;color:#444}
+
+/* Medlemskap og digitalt medlemskort (18.12.2026) */
+.pf-medvalg{border:1px solid var(--pf-linje,#e6ddd2);border-left:4px solid #f2792b;border-radius:6px;padding:10px 12px;margin:6px 0 12px;background:#fff}
+.pf-medvalg .pf-sjekk{align-items:flex-start}
+.pf-medvalg .pf-sjekk span small{display:block;color:#666;font-weight:400;margin-top:2px}
+.pf-medvalg-under{margin-left:26px;margin-top:6px}
+.pf-medvalg-under:has(input:disabled){opacity:.5}
+.pf-mkort{position:relative;max-width:420px;aspect-ratio:85.6/54;border-radius:12px;padding:18px 20px;color:#fff;background:#121212;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.pf-mkort::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,121,43,.55),rgba(242,121,43,0) 70%)}
+.pf-mkort::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#f2792b}
+.pf-mkort>*{position:relative}
+.pf-mkort-topp{display:flex;align-items:center;gap:10px}
+.pf-mkort-topp img{width:40px;height:40px;border-radius:50%;background:#fff}
+.pf-mkort-topp span{font-weight:800;letter-spacing:.06em;line-height:1.05;font-size:.95rem}
+.pf-mkort-topp span b{display:block;font-weight:600;font-size:.72rem;letter-spacing:.3em;color:#f2a066}
+.pf-mkort-topp em{margin-left:auto;font-style:normal;font-weight:800;font-size:.7rem;letter-spacing:.18em;background:#f2792b;color:#121212;padding:4px 8px;border-radius:3px}
+.pf-mkort-navn{font-size:clamp(1.15rem,3.6vw,1.45rem);font-weight:800;letter-spacing:-.01em}
+.pf-mkort-bunn{display:flex;gap:22px;padding-bottom:6px}
+.pf-mkort-bunn small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
+.pf-mkort-bunn b{font-size:1rem;letter-spacing:.04em}
+.pf-adm-tab{overflow-x:auto}
+.pf-adm-tab table{border-collapse:collapse;width:100%;font-size:.88rem}
+.pf-adm-tab th,.pf-adm-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--pf-linje,#e6ddd2);white-space:nowrap}
