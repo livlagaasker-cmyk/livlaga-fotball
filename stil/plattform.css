@@ -646,3 +646,44 @@ html.inne body{padding-bottom:0!important}
 .tv-side .tv-om{border-top:1px solid #ececec;padding-top:16px}
 .pf.tv-side{padding-top:0;background:#fff}
 .tv-side .tv-helt .pf-wrap{max-width:1180px}
+
+/* Stallen som ferdige spillerkort (Eliteserien 2026, 18.12.2026) */
+.ar-spk-grid{grid-template-columns:1fr}
+.ar-spk-gr{border-radius:6px;padding:16px}
+.ar-spk-gr h3 small{font-weight:700;color:#999;margin-left:4px}
+.ar-spk-gr ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ar-spk-gr li.ar-spk{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:10px;padding:12px;border:1px solid var(--pf-linje);border-top:4px solid var(--pf-oransje);border-radius:6px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.ar-spk-gr li.ar-spk:first-child{border-top:4px solid var(--pf-oransje)}
+.ar-spk-gr li.ar-spk:target{background:var(--pf-lys)}
+.ar-spk-topp{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center}
+.ar-spk-topp .nr{background:#121212;color:#fff;border-radius:4px;font-weight:800;text-align:center;padding:.45rem 0;font-size:.95rem}
+.ar-spk-navn b{display:block;font-size:1rem;line-height:1.2}
+.ar-spk-navn small{display:block;color:#666;font-size:.78rem;margin-top:2px}
+.ar-spk-tall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.ar-spk-tall div{background:var(--pf-lys,#ffeadb);border-radius:4px;padding:6px 4px;text-align:center}
+.ar-spk-tall dt{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2530f}
+.ar-spk-tall dd{margin:2px 0 0;font-size:1.25rem;font-weight:800;color:#121212}
+.ar-spk-inn{color:#777;font-size:.75rem;margin-top:-4px}
+.ar-spk .hvem:empty{display:none}
+
+/* Trener- og frivilligkortet (18.12.2026) */
+.pf-tf-klar{display:inline-block;margin:0 0 12px;background:#121212;color:#fff;font-weight:800;font-size:.85rem;padding:.35rem .7rem;border-radius:4px}
+.pf-tf-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.pf-tf-liste div{background:var(--pf-lys,#ffeadb);border-radius:6px;padding:8px 10px}
+.pf-tf-liste dt{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2530f}
+.pf-tf-liste dd{margin:2px 0 0;font-weight:800;font-size:1.05rem}
+.pf-tf-h{font-size:.95rem;margin:14px 0 6px}
+.pf-tf-epost{margin-top:16px;padding-top:12px;border-top:1px solid var(--pf-linje)}
+.pf-tf-valg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;margin-bottom:10px}
+.pf-tf-klarvalg{background:var(--pf-lys,#ffeadb);border-radius:6px;padding:10px;margin:6px 0 10px}
+.lk-kontrakt.lk-klar{background:#f2792b!important;color:#121212!important}
+
+/* Partnere og sponsorer (18.12.2026) – logoene kommer senere */
+.sp-liste{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sp-kort{display:flex;align-items:center;justify-content:center;min-height:96px;background:#fff;border:1px solid var(--pf-linje,#e6ddd2);border-top:4px solid #f2792b;border-radius:6px;padding:18px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.05)}
+.sp-navn{font-weight:800;font-size:1.25rem;color:#121212;letter-spacing:-.01em}
+.sp-merk{color:#555;margin:16px 0 0}
+.sp-tre{list-style:none;margin:18px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sp-tre li{background:#fff;border-radius:6px;padding:18px;border:1px solid var(--pf-linje,#e6ddd2)}
+.sp-tre h3{margin:0 0 6px;font-size:1.05rem}
+.sp-tre p{margin:0;color:#444}

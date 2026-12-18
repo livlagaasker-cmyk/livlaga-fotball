@@ -1,0 +1,77 @@
+/* Bakgrunnsfilm og lyst glass i toppen (eierens valg A, 18.12.2026).
+   Filmen vises klar, uten sort skjær. Teksten står på et blankt, lyst glasskort. */
+.film-topp{position:relative;overflow:hidden;background:#3a3a3a var(--film-bilde,none) center/cover no-repeat!important;color:#1d1d1d}
+.film-topp>.bg-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1}
+.film-topp>*:not(.bg-film):not(.nf-yt){position:relative;z-index:1}
+.film-topp::before,.film-topp::after{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;z-index:0!important;pointer-events:none}
+@media (max-width:900px){.film-topp::before,.film-topp::after{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04))!important}}
+
+/* Glasskortet */
+.film-topp .glass,.tv-side .tv-glass,
+.nf-helt.film-topp .nf-wrap>div:first-child,
+.lek-topp.film-topp .lek-topp-wrap>div:first-child,
+.ar-klubb-helt.film-topp .ar-klubb-wrap>:last-child{
+  background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(255,255,255,.58));
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+  border:1px solid rgba(255,255,255,.88);border-radius:6px;
+  box-shadow:0 20px 50px rgba(0,0,0,.18),inset 0 1px 0 #fff;
+  padding:clamp(20px,3vw,38px);color:#1d1d1d}
+.film-topp .glass{max-width:660px}
+
+/* Mørk tekst på det lyse glasset */
+.film-topp .glass h1,.film-topp .glass h2,
+.nf-helt.film-topp h1,.lek-topp.film-topp h1,.ar-klubb-helt.film-topp h1{color:#121212!important}
+.film-topp .glass p,.film-topp .glass li,
+.nf-helt.film-topp p.under,.lek-topp.film-topp .filo-ingress,.ar-klubb-helt.film-topp .ar-klubb-wrap>:last-child p{color:#2b2b2b!important}
+.film-topp .stikkord,.ar-klubb-helt.film-topp .stikkord{color:#c2530f!important}
+.nf-helt.film-topp h1 em{color:#c2530f!important}
+.nf-helt.film-topp .liten{color:#555!important}
+.nf-helt.film-topp .tag{background:#fff!important;color:#c2530f!important;border-color:#f6c29d!important}
+.film-topp .knapp-glass,.film-topp .knapp-ramme,.film-topp .knapp-ramme-mork,.nf-helt.film-topp .nf-linje{background:rgba(255,255,255,.6)!important;color:#121212!important;border:2px solid #121212!important}
+.nf-kortplass figcaption{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+
+/* Filmen på forsiden (YouTube eller vår egen) i full styrke */
+.nf-helt.film-topp .nf-yt video,.nf-helt.film-topp .nf-yt.spiller iframe{opacity:1}
+.nf-helt.film-topp{background:#3a3a3a!important}
+
+/* Vår filosofi */
+.lek-topp.film-topp .hand-ord,.lek-topp.film-topp .hand-linje em{color:#c2530f!important}
+.lek-topp.film-topp .hand-linje{color:#2b2b2b!important}
+.lek-topp.film-topp .lek-topp-hand{color:#2f6f3a!important}
+
+/* Klubbarkivet */
+.ar-topp.film-topp{padding:clamp(48px,7vw,90px) 0!important}
+.ar-topp.film-topp .ar-stikk li{background:#fff;color:#1d1d1d;border-color:#ddd}
+.ar-klubb-helt.film-topp .ar-klubb-wrap>:last-child{border-top:4px solid var(--k1,#f2792b)}
+.ar-klubb-helt.film-topp .ar-sti{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px 12px;border-radius:4px;color:#2b2b2b!important}
+.ar-klubb-helt.film-topp .ar-sti a,.ar-klubb-helt.film-topp .ar-sti span{color:#2b2b2b!important}
+.ar-klubb-helt.film-topp .ar-sti a:hover{color:#c2530f!important}
+.ar-klubb-helt.film-topp .ar-klubb-kort button,.ar-klubb-helt.film-topp .ar-klubb-kort .knapp{background:rgba(255,255,255,.85)!important;color:#121212!important;border-color:#121212!important}
+.ar-klubb-helt.film-topp .ar-klubb-wrap>:last-child :is(li,summary,label,span,small,strong,b,em,dt,dd){color:#2b2b2b}
+.ar-klubb-helt.film-topp .ar-klubb-wrap>:last-child a:not(.knapp){color:#c2530f}
+.ar-klubb-helt.film-topp .ar-fakta-merker li{background:rgba(255,255,255,.8);border:1px solid #e3e3e3}
+.ar-klubb-helt.film-topp details{background:rgba(255,255,255,.55)!important;border-color:#ddd!important}
+
+/* Spillerprofiler: filmen bak kortene, med en lys hinne */
+.lk-seksjon.film-topp::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28)!important;z-index:0!important}
+.lk-seksjon.film-topp .lk-hint,.lk-seksjon.film-topp .lk-hint *{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+
+@media (prefers-reduced-motion:reduce){.film-topp>.bg-film{display:none}}
+
+/* Akademi-TV: lyst glass i toppen, filmen klar */
+.tv-side .tv-helt::after{background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 50%,rgba(255,255,255,.35) 100%)!important}
+.tv-side .tv-helt{background:#3a3a3a}
+.tv-bg iframe{opacity:0;transition:opacity .8s}
+.tv-bg.spiller iframe{opacity:1}
+.tv-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-side .tv-glass{max-width:760px;margin-bottom:0}
+.tv-side .tv-glass h1{margin-top:10px!important}
+.tv-side .tv-glass h1{color:#121212!important}
+.tv-side .tv-glass p{color:#2b2b2b!important}
+.tv-side .tv-glass .tv-eyebrow{color:#c2530f}
+.tv-side .tv-glass .tv-eyebrow::before{background:#c2530f}
+.tv-side .tv-glass .tv-pille{color:#121212;border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.7)}
+.tv-side .tv-glass .tv-pille:first-child{background:#f2792b;border-color:#f2792b}
+.tv-side .tv-glass .tv-legg{background:#121212;color:#fff!important}
+.tv-side .tv-glass .tv-legg:hover{background:#f2792b;color:#121212!important}
+@media (prefers-reduced-motion:reduce){.tv-bg video{display:none}}
