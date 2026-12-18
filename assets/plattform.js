@@ -38,7 +38,11 @@
     return '<span class="pf-ava' + (liten ? " liten" : "") + '"' + (u ? ' style="background-image:url(\'' + esc(u) + '\')"' : "") + ">" + (u ? "" : esc(initialer(p && p.navn))) + "</span>";
   }
   function klubbNavn(p) { return p.klubb || ""; }
-  function underlinje(p) { return [ROLLER[p.rolle] || "", p.posisjon, klubbNavn(p), p.kommune].filter(Boolean).join(" · "); }
+  function underlinje(p) { return [ROLLER[p.rolle] || "", p.posisjon, klubbNavn(p), p.kommune, erTF(p) && p.stat && p.stat.klar ? "Klar for nye utfordringer" : ""].filter(Boolean).join(" · "); }
+  // Trenere, ledere og frivillige lager sitt eget kort med år i fotballen, roller og om de er klare for nye utfordringer (18.12.2026)
+  var TF_ROLLER = ["Hovedtrener", "Assistenttrener", "Keepertrener", "Fysisk trener", "Lagleder", "Materialforvalter", "Dommer", "Styremedlem", "Kampvert", "Sjåfør", "Kiosk og arrangement", "Mentor"];
+  function erTF(p) { return !!p && ["trener", "leder", "frivillig"].indexOf(p.rolle) >= 0; }
+  function tfRoller(p) { var r = (p.stat && p.stat.roller) || []; return Array.isArray(r) ? r.filter(function (x) { return TF_ROLLER.indexOf(x) >= 0; }) : []; }
   function feilTekst(e) {
     var m = (e && (e.message || e.error_description)) || "Noe gikk galt. Prøv igjen.";
     if (/rate limit|security purposes/i.test(m)) return "Vent litt før du ber om en ny kode.";
@@ -218,12 +222,16 @@
       '<div class="lk-monster" aria-hidden="true"></div>' +
       (u ? '<img class="lk-foto" src="' + esc(u) + '" alt="' + esc(p.navn) + '" width="600" height="800">' : '<div class="lk-foto pf-ini" aria-hidden="true">' + esc(initialer(p.navn)) + "</div>") +
       '<img class="lk-logo" src="assets/merke.svg?v=20261215" alt="" width="54" height="54">' +
-      (p.signert_klubb ? '<span class="lk-kontrakt lk-signert">✍️ SIGNERT · ' + esc(p.signert_klubb) + "</span>" : "") +
+      (p.signert_klubb ? '<span class="lk-kontrakt lk-signert">✍️ SIGNERT · ' + esc(p.signert_klubb) + "</span>" : (erTF(p) && s.klar ? '<span class="lk-kontrakt lk-signert lk-klar">KLAR FOR NYE UTFORDRINGER</span>' : "")) +
       '<div class="lk-navnefelt"><span class="lk-skjold" aria-hidden="true">' + esc(initialer(p.klubb || "LL")) + '</span>' +
       '<div class="lk-navn"><span class="lk-fornavn">' + esc(fornavn) + '</span><span class="lk-etternavn">' + esc(etter) + '</span><span class="lk-klubb">' + esc(p.klubb || ROLLER[p.rolle] || "") + "</span></div></div>" +
-      '<div class="lk-tall"><div class="lk-t1"><b>KAMPER</b><span>' + t(s.kamper) + '</span></div><div class="lk-t2"><b>MÅL</b><span>' + t(s.mal) + '</span></div>' +
-      '<div class="lk-t3"><b>ÅR</b><span>' + t(s.aar) + '</span></div><div class="lk-t4"><b>GLEDE</b><span>' + (s.glede ? esc(s.glede) + "<small>/10</small>" : "–") + "</span></div></div>" +
-      '<div class="lk-pos"><span>' + esc(p.posisjon || ROLLER[p.rolle] || "") + "</span></div>" +
+      (erTF(p)
+        ? '<div class="lk-tall"><div class="lk-t1"><b>ÅR</b><span>' + t(s.aar) + '</span></div><div class="lk-t2"><b>ROLLER</b><span>' + (tfRoller(p).length || "–") + '</span></div>' +
+          '<div class="lk-t3"><b>KLUBBER</b><span>' + ((p.reise || []).length || "–") + '</span></div><div class="lk-t4"><b>KLAR</b><span>' + (s.klar ? "✓" : "–") + "</span></div></div>" +
+          '<div class="lk-pos"><span>' + esc(tfRoller(p)[0] || ROLLER[p.rolle] || "") + "</span></div>"
+        : '<div class="lk-tall"><div class="lk-t1"><b>KAMPER</b><span>' + t(s.kamper) + '</span></div><div class="lk-t2"><b>MÅL</b><span>' + t(s.mal) + '</span></div>' +
+          '<div class="lk-t3"><b>ÅR</b><span>' + t(s.aar) + '</span></div><div class="lk-t4"><b>GLEDE</b><span>' + (s.glede ? esc(s.glede) + "<small>/10</small>" : "–") + "</span></div></div>" +
+          '<div class="lk-pos"><span>' + esc(p.posisjon || ROLLER[p.rolle] || "") + "</span></div>") +
       '<span class="lk-glans" aria-hidden="true"></span></div></div></div>';
   }
   function personHTML(p) {
@@ -427,6 +435,37 @@
     }).catch(function () {});
   }
 
+  // ---------- Trener- og frivilligkortet ----------
+  function tfBoksHTML(p, egen) {
+    var s = p.stat || {}, r = tfRoller(p), kId = p.klubb_id || klubbId(p.klubb);
+    return '<div class="pf-boks pf-tf"><h2>' + esc(p.rolle === "frivillig" ? "Frivillig" : p.rolle === "leder" ? "Leder" : "Trener") + '</h2>' +
+      (s.klar ? '<p class="pf-tf-klar">✓ Klar for nye utfordringer</p>' : "") +
+      '<dl class="pf-tf-liste"><div><dt>År i fotballen</dt><dd>' + esc(s.aar || "–") + "</dd></div>" +
+      "<div><dt>Klubb nå</dt><dd>" + (p.klubb ? (kId ? '<a href="arkiv-' + esc(kId) + '.html">' + esc(p.klubb) + "</a>" : esc(p.klubb)) : "–") + "</dd></div>" +
+      (p.trener ? "<div><dt>Utdanning</dt><dd>" + esc(p.trener) + "</dd></div>" : "") + "</dl>" +
+      (r.length ? '<h3 class="pf-tf-h">Roller</h3><div class="pf-chips">' + r.map(function (x) { return '<span class="pf-chip">' + esc(x) + "</span>"; }).join("") + "</div>" : (egen ? '<p class="pf-tom">Velg rollene dine under «Endre profil».</p>' : "")) +
+      (s.onsker ? '<h3 class="pf-tf-h">Det jeg ser etter</h3><p style="margin:0;white-space:pre-wrap">' + esc(s.onsker) + "</p>" : "") +
+      (egen && s.klar ? '<div class="pf-tf-epost"><h3 class="pf-tf-h">Send e-post til en klubb</h3><p class="pf-tom">Velg klubben. E-posten åpnes i ditt eget e-postprogram, med en lenke til kortet ditt.</p>' +
+        '<label class="pf-felt">Klubb<input id="tf-klubb" list="tf-klubbliste" placeholder="Skriv klubbnavn" autocomplete="off"></label>' +
+        '<datalist id="tf-klubbliste">' + D.klubber.filter(function (x) { return x[5]; }).map(function (x) { return '<option value="' + esc(x[1]) + '">'; }).join("") + "</datalist>" +
+        '<div class="pf-handling"><button class="pf-knapp" type="button" id="tf-send">✉️ Skriv e-post</button></div><p class="pf-status" id="tf-status" role="status"></p></div>' : "") +
+      "</div>";
+  }
+  function kobleTfEpost(rot, p) {
+    var b = $("#tf-send", rot); if (!b) return;
+    b.addEventListener("click", function () {
+      var n = $("#tf-klubb", rot).value.trim().toLowerCase();
+      var k = D.klubber.filter(function (x) { return x[1].toLowerCase() === n && x[5]; })[0];
+      if (!k) { status($("#tf-status", rot), "Velg en klubb fra lista.", true); return; }
+      var s = p.stat || {}, r = tfRoller(p);
+      var tekst = "Hei " + k[1] + "!\n\nJeg heter " + p.navn + " og er klar for nye utfordringer som " + (r.length ? r.join(", ").toLowerCase() : (ROLLER[p.rolle] || "").toLowerCase()) + "." +
+        (s.aar ? "\nJeg har vært i fotballen i " + s.aar + " år." : "") + (p.klubb ? "\nKlubb nå: " + p.klubb + "." : "") + (p.trener ? "\nUtdanning: " + p.trener + "." : "") +
+        (s.onsker ? "\n\n" + s.onsker : "") + "\n\nHer er kortet mitt i Liv Laga Fotball:\nhttps://livlagafotball.no/profil.html?id=" + p.bruker + "\n\nVennlig hilsen\n" + p.navn;
+      location.href = "mailto:" + k[5] + "?subject=" + encodeURIComponent((ROLLER[p.rolle] || "Trener") + " – klar for nye utfordringer") + "&body=" + encodeURIComponent(tekst);
+      status($("#tf-status", rot), "E-posten er åpnet i e-postprogrammet ditt.");
+    });
+  }
+
   // ---------- Profil ----------
   async function siden_profil(rot) {
     var id = param("id");
@@ -483,13 +522,15 @@
       }).join("") + "</div></div>" : "") +
       '<div class="pf-boks" id="pf-tv" hidden></div>' +
       "</div><div>" +
-      '<div class="pf-boks"><h2>Statistikk</h2><div class="pf-statgrid"><div><b>' + esc(s.kamper || "–") + "</b><small>KAMPER</small></div><div><b>" + esc(s.mal || "–") + "</b><small>MÅL</small></div><div><b>" + esc(s.assist || "–") + "</b><small>ASSIST</small></div><div><b>" + esc(s.aar || "–") + "</b><small>ÅR</small></div></div></div>" +
+      (erTF(p) ? tfBoksHTML(p, egen) :
+      '<div class="pf-boks"><h2>Statistikk</h2><div class="pf-statgrid"><div><b>' + esc(s.kamper || "–") + "</b><small>KAMPER</small></div><div><b>" + esc(s.mal || "–") + "</b><small>MÅL</small></div><div><b>" + esc(s.assist || "–") + "</b><small>ASSIST</small></div><div><b>" + esc(s.aar || "–") + "</b><small>ÅR</small></div></div></div>") +
       (fav.length ? '<div class="pf-boks"><h2>Favorittlag</h2><div class="pf-chips">' + fav.map(function (f) { return '<span class="pf-chip">' + esc(f) + "</span>"; }).join("") + "</div></div>" : "") +
       (egen ? '<div class="pf-boks"><h2>Synlighet</h2><p class="pf-tom">' + (p.synlig ? "Andre medlemmer kan se profilen din." : "Profilen din er skjult.") + (p.kart ? " Du vises på kartet i " + esc(p.kommune || "kommunen din") + "." : " Du vises ikke på kartet.") + "</p></div>" : "") +
       "</div></div>" +
       '<div id="pf-endre" hidden></div></div>';
 
     kobleDel(p);
+    if (egen) kobleTfEpost(rot, p);
     profilVideoer(rot, p, egen);
     if (!egen && meg) k.rpc("fotball_sett_profil", { p: p.bruker }).then(function () {}, function () {});
     $$("[data-yt]", rot).forEach(function (b) {
@@ -556,7 +597,13 @@
       '<label class="pf-felt">Om meg<textarea id="e-om" rows="4" maxlength="600">' + esc(p.om) + "</textarea></label>" +
       '<div class="pf-rad"><label class="pf-felt">Favorittlag 1<input id="e-fav1" maxlength="40" value="' + esc(fav[0]) + '"></label><label class="pf-felt">Favorittlag 2<input id="e-fav2" maxlength="40" value="' + esc(fav[1]) + '"></label></div></fieldset>' +
       '<fieldset><legend>Fotballreisen</legend><div id="e-reise">' + ((p.reise || []).length ? p.reise.map(reiseRad).join("") : reiseRad()) + '</div><button class="pf-knapp lys liten" type="button" id="e-nyreise">＋ Legg til klubb</button></fieldset>' +
-      '<fieldset><legend>Statistikk</legend><div class="pf-rad3">' +
+      '<fieldset id="e-tf"><legend>Trener- og frivilligkortet</legend>' +
+      '<div class="pf-rad"><label class="pf-felt">År i fotballen<input id="e-tf-aar" inputmode="numeric" maxlength="2" value="' + esc(s.aar) + '"></label></div>' +
+      '<p class="pf-tom" style="margin:4px 0 6px">Rollene dine <small>(velg alle som passer)</small></p><div class="pf-tf-valg">' +
+      TF_ROLLER.map(function (x) { return '<label class="pf-sjekk"><input type="checkbox" class="e-tf-rolle" value="' + esc(x) + '"' + (tfRoller(p).indexOf(x) >= 0 ? " checked" : "") + "> " + esc(x) + "</label>"; }).join("") + "</div>" +
+      '<label class="pf-sjekk pf-tf-klarvalg"><input type="checkbox" id="e-tf-klar"' + (s.klar ? " checked" : "") + "> <b>Klar for nye utfordringer</b> – klubber kan se det, og du kan sende e-post til klubber fra profilen din</label>" +
+      '<label class="pf-felt">Det jeg ser etter <small>(valgfritt)</small><textarea id="e-tf-onsker" rows="3" maxlength="300">' + esc(s.onsker) + "</textarea></label></fieldset>" +
+      '<fieldset id="e-stat"><legend>Statistikk</legend><div class="pf-rad3">' +
       '<label class="pf-felt">Kamper<input id="e-kamper" maxlength="7" value="' + esc(s.kamper) + '"></label><label class="pf-felt">Mål<input id="e-mal" maxlength="7" value="' + esc(s.mal) + '"></label>' +
       '<label class="pf-felt">Assist<input id="e-assist" maxlength="7" value="' + esc(s.assist) + '"></label><label class="pf-felt">År i fotballen<input id="e-aar" maxlength="4" value="' + esc(s.aar) + '"></label></div>' +
       '<label class="pf-felt" style="max-width:220px">Fotballglede (1–10)<input id="e-glede" type="number" min="1" max="10" value="' + esc(s.glede) + '"></label></fieldset>' +
@@ -571,6 +618,8 @@
       "</div>" + kommuneListe() + klubbListe() + "</div>";
     boks.scrollIntoView({ behavior: "smooth", block: "start" });
     var st = $("#e-status"), nyttBilde = null;
+    function visTF() { var tf = ["trener", "leder", "frivillig"].indexOf($("#e-rolle").value) >= 0; $("#e-tf").hidden = !tf; $("#e-stat").hidden = tf; }
+    $("#e-rolle").addEventListener("change", visTF); visTF();
     $("#e-nyreise").addEventListener("click", function () { if ($$(".pf-reiserad", boks).length < 15) $("#e-reise").insertAdjacentHTML("beforeend", reiseRad()); });
     boks.addEventListener("click", function (e) { var f = e.target.closest("[data-fjern]"); if (f) f.closest(".pf-reiserad").remove(); });
     $("#e-avbryt").addEventListener("click", function () { boks.hidden = true; $("#pf-innhold", rot).hidden = false; });
@@ -608,6 +657,14 @@
           var o = {}; $$("[data-r]", r).forEach(function (i) { var v = i.value.trim(); if (v) o[i.dataset.r] = v; }); return o;
         }).filter(function (o) { return o.klubb; });
         var stat = {}; [["kamper", "e-kamper"], ["mal", "e-mal"], ["assist", "e-assist"], ["aar", "e-aar"], ["glede", "e-glede"]].forEach(function (x) { var v = $("#" + x[1]).value.trim(); if (v) stat[x[0]] = v; });
+        if (["trener", "leder", "frivillig"].indexOf($("#e-rolle").value) >= 0) {
+          var aar = $("#e-tf-aar").value.trim(); if (aar && !/^\d{1,2}$/.test(aar)) throw new Error("Skriv år i fotballen som et tall.");
+          if (aar) stat.aar = aar; else delete stat.aar;
+          var rl = $$(".e-tf-rolle", boks).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+          if (rl.length) stat.roller = rl;
+          if ($("#e-tf-klar").checked) stat.klar = true;
+          var on = $("#e-tf-onsker").value.trim(); if (on) stat.onsker = on;
+        }
         var klubb = $("#e-klubb").value.trim();
         var ny = {
           navn: $("#e-navn").value.trim(), rolle: $("#e-rolle").value, posisjon: $("#e-pos").value.trim() || null,
@@ -1075,9 +1132,9 @@
   function ferdigListe(p) {
     var s = p.stat || {};
     return [
-      [!!p.bilde, "Legg inn et bilde"], [!!p.posisjon, "Skriv posisjonen din"], [!!p.klubb, "Skriv klubben din"],
+      [!!p.bilde, "Legg inn et bilde"], erTF(p) ? [tfRoller(p).length > 0, "Velg rollene dine"] : [!!p.posisjon, "Skriv posisjonen din"], [!!p.klubb, "Skriv klubben din"],
       [!!p.kommune, "Skriv kommunen din"], [!!p.om, "Skriv litt om deg selv"], [(p.reise || []).length > 0, "Legg inn fotballreisen"],
-      [!!(s.kamper || s.aar), "Legg inn statistikk"], [(p.video || []).length > 0, "Legg inn en video"]
+      erTF(p) ? [!!s.aar, "Skriv hvor mange år du har vært i fotballen"] : [!!(s.kamper || s.aar), "Legg inn statistikk"], erTF(p) ? [!!(p.trener || s.onsker), "Skriv utdanning eller hva du ser etter"] : [(p.video || []).length > 0, "Legg inn en video"]
     ];
   }
   function ferdigHTML(p) {
@@ -1439,7 +1496,26 @@
     var bilde = ' style="background-image:url(https://i.ytimg.com/vi/' + TV_BG + '/hqdefault.jpg)"';
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return '<div class="tv-bg" aria-hidden="true"' + bilde + "></div>";
     return '<div class="tv-bg" aria-hidden="true"' + bilde + '><iframe src="https://www.youtube-nocookie.com/embed/' + TV_BG + "?autoplay=1&mute=1&loop=1&playlist=" + TV_BG +
-      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3" title="Bakgrunnsfilm" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>';
+      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" title="Bakgrunnsfilm" tabindex="-1" allow="autoplay; encrypted-media"></iframe></div>';
+  }
+  // Bakgrunnsfilmen vises først når YouTube faktisk spiller. Starter den ikke (Safari, iPhone, iPad, strømsparing), brukes vår egen film.
+  function bgVakt(boks) {
+    var f = boks && boks.querySelector("iframe"); if (!f) return;
+    var ok = false, t;
+    function svar(e) {
+      if (e.source !== f.contentWindow) return; var d;
+      try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (d && d.info && (d.info.playerState === 1 || d.info.currentTime > 0)) { ok = true; boks.classList.add("spiller"); clearInterval(t); removeEventListener("message", svar); }
+    }
+    addEventListener("message", svar);
+    function lytt() { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "tvbg", channel: "widget" }), "*"); } catch (x) {} }
+    f.addEventListener("load", lytt); t = setInterval(lytt, 700);
+    setTimeout(function () {
+      clearInterval(t); if (ok) return; removeEventListener("message", svar);
+      var v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.poster = "assets/film-dribling.jpg"; v.src = "assets/film-dribling.mp4";
+      boks.style.backgroundImage = "url(assets/film-dribling.jpg)"; f.remove(); boks.appendChild(v); var p = v.play && v.play(); if (p && p.catch) p.catch(function () {});
+    }, 4500);
   }
   function kinoHTML(l, o) {
     o = o || {}; if (!l.length) return "";
@@ -1567,9 +1643,9 @@
     var erSpiller = !!(minProfil && minProfil.rolle === "spiller");
     rot.classList.add("tv-side");
     if (!$("#tv-font")) { var fl = document.createElement("link"); fl.id = "tv-font"; fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500..900&display=swap"; document.head.appendChild(fl); }
-    rot.innerHTML = '<div class="tv-helt">' + tvBakgrunn() + '<div class="pf-wrap tv-helt-inn"><span class="tv-eyebrow">Liv Laga Fotball · Akademi-TV</span><h1>Akademi-TV</h1>' +
+    rot.innerHTML = '<div class="tv-helt">' + tvBakgrunn() + '<div class="pf-wrap tv-helt-inn"><div class="glass tv-glass"><span class="tv-eyebrow">Liv Laga Fotball · Akademi-TV</span><h1>Akademi-TV</h1>' +
       "<p>Ballkontroll, førstetouch, pasninger, finter og selvtillit med ball.</p>" +
-      '<div class="tv-helt-bunn"><span class="tv-pille" id="tv-antall">Videoer</span><span class="tv-pille">Coerver Coaching</span><span class="tv-pille">Gratis</span><a class="tv-legg" href="#del">＋ Legg inn video</a></div></div></div>' +
+      '<div class="tv-helt-bunn"><span class="tv-pille" id="tv-antall">Videoer</span><span class="tv-pille">Coerver Coaching</span><span class="tv-pille">Gratis</span><a class="tv-legg" href="#del">＋ Legg inn video</a></div></div></div></div>' +
       '<div class="pf-wrap tv-kinowrap"><div id="tv-kinoplass"><div class="tv-kino tv-laster"></div></div></div>' +
       '<div class="tv-filter"><div class="pf-wrap"><nav class="tv-chips" aria-label="Kategorier"><button type="button" data-tvkat="" aria-pressed="true">Alle</button>' +
       TV_REKKE.map(function (x) { return '<button type="button" data-tvkat="' + x + '" aria-pressed="false">' + esc(TV_KAT[x]) + "</button>"; }).join("") +
@@ -1578,6 +1654,7 @@
       '<div class="pf-wrap"><div id="tv-innhold"></div>' +
       '<section class="pf-boks tv-del" id="del"><h2>Legg inn video</h2><div id="tv-skjema"></div><div id="tv-mine"></div></section>' +
       '<p class="tv-om">Øvelsene er fra <a href="https://www.youtube.com/@PlayGreatSoccer/videos" target="_blank" rel="noopener">Coerver Coaching på YouTube</a> og er på engelsk. Liv Laga lagrer ingen videofiler. Alt ligger på YouTube, og vi viser bare videoer som er offentlige der. Ser du noe som ikke hører hjemme her? <a href="mailto:livlagaasker@gmail.com?subject=Akademi-TV">Si fra</a>.</p></div>';
+    bgVakt(rot.querySelector(".tv-bg"));
     var alle = []; try { alle = await hentVideo({ grense: 400 }); } catch (e) {}
     if ($("#tv-antall")) $("#tv-antall").textContent = alle.length + " videoer";
     var navn = await navnFor(alle).catch(function () { return {}; });
