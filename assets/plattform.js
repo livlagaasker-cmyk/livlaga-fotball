@@ -277,12 +277,15 @@
       '<label class="pf-felt">Kommune<input id="ny-kommune" list="pf-kommuner" maxlength="60"></label></div>' +
       '<label class="pf-felt">Fødselsår<input id="ny-fodt" inputmode="numeric" maxlength="4" placeholder="1990"></label>' +
       '<label class="pf-sjekk"><input type="checkbox" id="ny-18"> Jeg er 18 år eller eldre</label>' +
+      '<div class="pf-medvalg"><label class="pf-sjekk"><input type="checkbox" id="ny-medlem"> <span><b>Bli medlem i Liv Laga – gratis</b><small>Du får et digitalt medlemskort med eget medlemsnummer på Min side.</small></span></label>' +
+      '<label class="pf-sjekk pf-medvalg-under"><input type="checkbox" id="ny-nyhetsbrev" disabled> <span>Send meg nyhetsbrev på e-post<small>Du kan melde deg av når du vil.</small></span></label></div>' +
       '<button class="pf-knapp" type="button" id="ny-lag">Lag spillerkortet</button><p class="pf-status" id="ny-status" role="status"></p>' +
       "</div>" + kommuneListe() + klubbListe() + "</div>";
   }
   function kobleNyProfil(ferdig) {
     var st = $("#ny-status"), ut = lesUtkast();
     if (ut) { if (ut.navn) $("#ny-navn").value = ut.navn; if (ut.klubb) $("#ny-klubb").value = ut.klubb; if (ut.posisjon) $("#ny-pos").value = ut.posisjon; }
+    $("#ny-medlem").addEventListener("change", function () { var n = $("#ny-nyhetsbrev"); n.disabled = !this.checked; if (!this.checked) n.checked = false; });
     $("#ny-lag").addEventListener("click", async function () {
       var navn = $("#ny-navn").value.trim(), fodt = parseInt($("#ny-fodt").value, 10);
       if (navn.length < 2) return status(st, "Skriv navnet ditt.", true);
@@ -298,6 +301,7 @@
         }).select().single();
         if (r.error) throw r.error;
         minProfil = r.data;
+        if ($("#ny-medlem").checked) { try { await k.from("fotball_medlem").insert({ bruker: meg.id, nyhetsbrev: $("#ny-nyhetsbrev").checked }); } catch (e) {} }
         if (ut && ut.stall && ut.stall.k) { try { await k.from("fotball_stall_krav").insert({ klubb_id: ut.stall.k, navn: ut.stall.navn, nr: ut.stall.nr || null }); } catch (e) {} }
         try { localStorage.removeItem(UTKAST); } catch (e) {}
         await synkGrupper();
@@ -358,6 +362,52 @@
   }
 
   // ---------- Hjem ----------
+  // ---------- Medlemskap (gratis, 18.12.2026) ----------
+  function medlemNr(n) { return "LL " + String(n).padStart(6, "0"); }
+  function medlemDato(t) { try { return new Date(t).toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
+  function medlemskortHTML(p, m) {
+    return '<div class="pf-mkort" role="img" aria-label="Medlemskort for ' + esc(p.navn) + ", medlemsnummer " + esc(medlemNr(m.nr)) + '">' +
+      '<div class="pf-mkort-topp"><img src="assets/merke.svg" alt=""><span>LIV LAGA<b>FOTBALL</b></span><em>MEDLEM</em></div>' +
+      '<div class="pf-mkort-navn">' + esc(p.navn) + "</div>" +
+      '<div class="pf-mkort-bunn"><div><small>Medlemsnummer</small><b>' + esc(medlemNr(m.nr)) + "</b></div><div><small>Medlem siden</small><b>" + esc(medlemDato(m.siden)) + "</b></div></div></div>";
+  }
+  function medlemBoksHTML(p, m) {
+    if (!m) return '<div class="pf-boks pf-medlem" id="medlem"><h2>Bli medlem i Liv Laga</h2>' +
+      '<p style="margin:0 0 10px">Medlemskapet er gratis. Du får et digitalt medlemskort med eget medlemsnummer, og kan få nyhetsbrev på e-post hvis du vil.</p>' +
+      '<label class="pf-sjekk"><input type="checkbox" id="md-nyhetsbrev"> Send meg nyhetsbrev på e-post</label>' +
+      '<div class="pf-handling"><button class="pf-knapp" type="button" id="md-bli">Bli medlem – gratis</button></div><p class="pf-status" id="md-status" role="status"></p></div>';
+    return '<div class="pf-boks pf-medlem" id="medlem"><h2>Medlemskortet ditt</h2>' + medlemskortHTML(p, m) +
+      '<label class="pf-sjekk" style="margin-top:12px"><input type="checkbox" id="md-nyhetsbrev"' + (m.nyhetsbrev ? " checked" : "") + "> Send meg nyhetsbrev på e-post</label>" +
+      '<p class="pf-tom" style="margin:6px 0 0">Vi lagrer medlemsnummeret, datoen du ble medlem og om du vil ha nyhetsbrev. Du kan avslutte når du vil.</p>' +
+      '<div class="pf-handling"><button class="pf-knapp lys liten" type="button" id="md-avslutt">Avslutt medlemskapet</button></div><p class="pf-status" id="md-status" role="status"></p></div>';
+  }
+  async function visMedlem(rot, p) {
+    var plass = $("#hj-medlem", rot); if (!plass) return;
+    var k = await sb(), m = null;
+    try { var r = await k.from("fotball_medlem").select("nr,siden,nyhetsbrev").eq("bruker", meg.id).maybeSingle(); m = r.data || null; } catch (e) {}
+    plass.innerHTML = medlemBoksHTML(p, m);
+    var st = $("#md-status", plass);
+    var bli = $("#md-bli", plass);
+    if (bli) bli.addEventListener("click", async function () {
+      bli.disabled = true; status(st, "Melder deg inn …");
+      var r = await k.from("fotball_medlem").insert({ bruker: meg.id, nyhetsbrev: $("#md-nyhetsbrev", plass).checked }).select().single();
+      if (r.error) { bli.disabled = false; return status(st, "Det gikk ikke. Prøv igjen.", true); }
+      visMedlem(rot, p);
+    });
+    var nb = $("#md-nyhetsbrev", plass);
+    if (m && nb) nb.addEventListener("change", async function () {
+      var r = await k.from("fotball_medlem").update({ nyhetsbrev: nb.checked }).eq("bruker", meg.id);
+      status(st, r.error ? "Det gikk ikke. Prøv igjen." : nb.checked ? "Du får nyhetsbrev på e-post." : "Du får ikke nyhetsbrev lenger.", !!r.error);
+    });
+    var av = $("#md-avslutt", plass);
+    if (av) av.addEventListener("click", async function () {
+      if (!av.dataset.sikker) { av.dataset.sikker = "1"; av.textContent = "Trykk igjen for å avslutte"; return; }
+      var r = await k.from("fotball_medlem").delete().eq("bruker", meg.id);
+      if (r.error) return status(st, "Det gikk ikke. Prøv igjen.", true);
+      visMedlem(rot, p);
+    });
+  }
+
   async function siden_hjem(rot) {
     if (!meg) {
       kreverInnlogging(rot, "Logg inn", null);
@@ -387,6 +437,7 @@
       '<h1 class="pf-hei">Hei, ' + esc(fornavn) + "!</h1>" +
       (p.godkjent ? "" : '<div class="pf-venter">⏳ <b>Venter på godkjenning.</b> Liv Laga sjekker bilde og opplysninger. Så snart profilen er godkjent, kan andre se den.</div>') +
       ferdigHTML(p) +
+      '<div id="hj-medlem"></div>' +
       '<div id="hj-tvforslag" hidden></div>' +
       '<div class="pf-tiles" style="margin:12px 0 16px">' +
       '<a class="pf-tile" href="spillere.html">' + IK.spillere + "<b>Finn spillere</b><small>Se hvem som er i Liv Laga</small></a>" +
@@ -405,6 +456,7 @@
       '<div class="pf-boks"><h2>Dine grupper <a href="grupper.html">Alle</a></h2><div class="pf-grp" id="hj-grp"></div></div>' +
       "</aside></div>";
     tvForslagVarsel($("#hj-tvforslag"));
+    visMedlem(rot, p);
     $("#hj-klubbsok").addEventListener("submit", function (e) {
       e.preventDefault();
       var id = klubbId($("#hj-klubb").value);
@@ -1082,7 +1134,19 @@
         '<div class="pf-handling"><button class="pf-knapp liten" data-godkjenn="' + x.id + '">Godkjenn</button><button class="pf-knapp lys liten" data-avsla="' + x.id + '">Avslå</button></div></div>';
     }).join("") : '<p class="pf-tom">Ingen venter.</p>') + "</div>";
     var sokHTMLadm = await adminSok(k), tvHTMLadm = await adminVideo(k);
-    rot.innerHTML = '<div class="pf-wrap">' + venterHTML + tvHTMLadm + sokHTMLadm + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
+    var mr = await k.rpc("fotball_medlemmer_admin"); var med = (mr && mr.data) || [];
+    var nbl = med.filter(function (x) { return x.nyhetsbrev && x.epost; });
+    var medHTML = '<div class="pf-boks" id="adm-medlemmer"><h2>Medlemmer (' + med.length + ") · nyhetsbrev " + nbl.length + "</h2>" +
+      (med.length ? '<div class="pf-handling" style="margin:0 0 10px"><button class="pf-knapp liten" type="button" id="adm-nb-csv"' + (nbl.length ? "" : " disabled") + '>Last ned e-postliste for nyhetsbrev</button></div>' +
+        '<div class="pf-adm-tab"><table><thead><tr><th>Nr</th><th>Navn</th><th>E-post</th><th>Medlem siden</th><th>Nyhetsbrev</th></tr></thead><tbody>' +
+        med.slice(0, 300).map(function (x) { return "<tr><td>" + esc(medlemNr(x.nr)) + "</td><td>" + esc(x.navn || "–") + "</td><td>" + esc(x.epost || "") + "</td><td>" + esc(medlemDato(x.siden)) + "</td><td>" + (x.nyhetsbrev ? "Ja" : "–") + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : '<p class="pf-tom">Ingen medlemmer ennå.</p>') + "</div>";
+    if (!rot.dataset.nbcsv) { rot.dataset.nbcsv = "1"; rot.addEventListener("click", function (e) {
+      if (!e.target.closest("#adm-nb-csv")) return;
+      var csv = "medlemsnummer;navn;e-post;medlem siden\n" + nbl.map(function (x) { return [medlemNr(x.nr), x.navn || "", x.epost, medlemDato(x.siden)].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";"); }).join("\n");
+      var a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a2.download = "nyhetsbrev-liv-laga.csv"; document.body.appendChild(a2); a2.click(); a2.remove();
+    }); }
+    rot.innerHTML = '<div class="pf-wrap">' + venterHTML + medHTML + tvHTMLadm + sokHTMLadm + kravHTML + '<div class="pf-boks"><h2>Meld fra (' + l.length + ")</h2>" + (l.length ? l.map(function (m) {
       var om = profilCache[m.om_bruker] || {}, fra = profilCache[m.fra] || {};
       return '<div class="pf-boks"' + (m.ferdig ? ' style="opacity:.55"' : "") + "><p style=\"margin:0 0 6px\"><b>Om:</b> " + (m.om_bruker ? '<a href="profil.html?id=' + esc(m.om_bruker) + '">' + esc(om.navn || m.om_bruker) + "</a>" : "–") +
         " · <b>Fra:</b> " + esc(fra.navn || m.fra) + " · " + esc(new Date(m.tid).toLocaleString("no-NO")) + "</p><p style=\"margin:0 0 10px;white-space:pre-wrap\">" + esc(m.grunn) + "</p>" +
